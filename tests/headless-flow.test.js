@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const CANVAS_PATH = process.argv[2] || process.env.NESTOR_CANVAS_PATH || path.join(__dirname, ".." , "vibe", "nestor-menu-courses", "CANVAS.md");
+const CANVAS_PATH = process.env.NESTOR_CANVAS_PATH || path.join(__dirname, "..", "vibe", "nestor-menu-courses", "CANVAS.md");
 
 // ---------- JSX transform ----------
 function transform(src) {
@@ -336,7 +336,9 @@ const navigatorStub = { clipboard: { writeText: async () => {} } };
 const fetchStub = async () => { throw new Error("no network in harness"); };
 class BlobStub { constructor(parts, opts) { this.parts = parts; this.opts = opts; } }
 const urlStub = { createObjectURL: () => "blob:stub", revokeObjectURL() {} };
-class FileReaderStub { readAsDataURL() { if (this.onerror) this.onerror(new Error("stub")); } }
+class FileReaderStub { readAsDataURL() { if (this.onerror) this.onerror(new Error("stub")); } readAsText(file) { this.result = file && file.content !== undefined ? file.content : "{}"; if (this.onload) this.onload(); } }
+const storageData = new Map();
+const localStorageStub = { getItem: k => (storageData.has(k) ? storageData.get(k) : null), setItem: (k, v) => storageData.set(k, String(v)), removeItem: k => storageData.delete(k), clear: () => storageData.clear() };
 
 const motion = new Proxy({}, { get: () => "div" });
 const useMotionValue = v => ({ set() {}, get: () => v });
@@ -346,10 +348,10 @@ const moduleObj = { exports: {} };
 const fn = new Function(
   "React", "useState", "useMemo", "useRef", "useEffect",
   "window", "document", "navigator", "fetch", "Blob", "URL", "FileReader",
-  "motion", "useMotionValue", "useTransform", "module", "exports",
+  "motion", "useMotionValue", "useTransform", "module", "exports", "localStorage", "FileReader",
   code
 );
-fn(React, useState, useMemo, useRef, useEffect, windowStub, documentStub, navigatorStub, fetchStub, BlobStub, urlStub, FileReaderStub, motion, useMotionValue, useTransform, moduleObj, moduleObj.exports);
+fn(React, useState, useMemo, useRef, useEffect, windowStub, documentStub, navigatorStub, fetchStub, BlobStub, urlStub, FileReaderStub, motion, useMotionValue, useTransform, moduleObj, moduleObj.exports, localStorageStub, FileReaderStub);
 rootType = moduleObj.exports;
 if (typeof rootType !== "function") throw new Error("no default export");
 
@@ -507,3 +509,35 @@ console.log("badge prÃªt:", hasText("PrÃªte Ã  exporter"));
   flush();
   console.log("statut copie aprÃ¨s microtasks:", hasText("Liste copiÃ©e") ? "Liste copiÃ©e OK" : "INCONNU: " + textOf(tree).match(/Liste copiÃ©e[^.]*|Copie bloquÃ©e[^.]*/)?.[0]);
 })();
+
+console.log("\n=== scÃ©nario F : panneau historique Ã  lâÃ©tape shortlist ===");
+step("reset puis shortlist", () => {
+  click(buttonByText("Recommencer"));
+  click(buttonByText("Voir ma shortlist"));
+});
+console.log("  panneau historique visible:", hasText("Historique local"));
+console.log("  entrÃ©e de semaine visible:", hasText("Semaine du"));
+console.log("  boutons export/import/effacer:", Boolean(buttonByText("Exporter lâhistorique (.json)")) && Boolean(buttonByText("Importer un historiqueâ¦")) && Boolean(buttonByText("Effacer lâhistorique local")));
+console.log("  localStorage alimentÃ©:", storageData.has("nestor.history.v1"));
+
+console.log("\n=== scÃ©nario G : effacement en deux clics ===");
+step("effacer lâhistorique (2 clics)", () => {
+  click(buttonByText("Effacer lâhistorique local"));
+  click(buttonByText("Confirmer lâeffacement ?"));
+});
+console.log("  message effacement:", hasText("Historique local effacÃ©"));
+console.log("  panneau vide:", hasText("Aucune semaine mÃ©morisÃ©e"));
+console.log("  localStorage vidÃ©:", !storageData.has("nestor.history.v1"));
+
+console.log("\n=== scÃ©nario H : import dâun historique JSON ===");
+step("importer un fichier JSON", () => {
+  const fileInputs = [];
+  walk(tree, n => { if (n.type === "input" && n.props.type === "file") fileInputs.push(n); });
+  if (!fileInputs.length) throw new Error("input fichier introuvable");
+  const payload = { app: "nestor", version: 1, weeks: [{ week: "2026-12-21", at: "2026-12-27T10:00:00.000Z", slots: [{ type: "DÃ®ner", label: "Lundi soir", recipeId: "one-pot-poulet-orzo", servings: 2 }] }] };
+  fileInputs[0].props.onChange({ target: { files: [{ content: JSON.stringify(payload) }], value: "" } });
+  flush();
+});
+console.log("  statut import:", hasText("Historique importÃ© : 1 semaine"));
+console.log("  entrÃ©e importÃ©e affichÃ©e:", hasText("21 dÃ©cembre 2026"));
+console.log("  persistance localStorage:", storageData.has("nestor.history.v1") && storageData.get("nestor.history.v1").includes("2026-12-21"));

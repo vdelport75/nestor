@@ -3,7 +3,7 @@ const path = require("path");
 const vm = require('vm');
 const assert = require('assert');
 
-const source = fs.readFileSync(process.env.NESTOR_CANVAS_PATH || path.join(__dirname, ".." , "vibe", "nestor-menu-courses", "CANVAS.md"), 'utf8');
+const source = fs.readFileSync(process.env.NESTOR_CANVAS_PATH || path.join(__dirname, "..", "vibe", "nestor-menu-courses", "CANVAS.md"), 'utf8');
 const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
 const prefix = body.split('function Pill')[0].replace(/^import .*$/gm, '');
 const handlerStart = body.indexOf('  function validateMenu() {');
@@ -13,7 +13,7 @@ const handler = body.slice(handlerStart, handlerEnd);
 
 const context = { console };
 vm.createContext(context);
-vm.runInContext(prefix + '\n' + handler + '\nthis.api = { recipes, makeSlots, chooseRecipes }; this.validateMenu = validateMenu;', context);
+vm.runInContext(prefix + '\n' + handler + '\nthis.api = { recipes, makeSlots, chooseRecipes, recordHistory, weekStartISO }; this.validateMenu = validateMenu;', context);
 
 let tested = 0;
 for (let mask = 0; mask < (1 << context.api.recipes.length); mask += 1) {
@@ -27,6 +27,10 @@ for (let mask = 0; mask < (1 << context.api.recipes.length); mask += 1) {
   let validated = false;
   let error = 'non rÃ©initialisÃ©e';
   context.slots = slots;
+  context.history = [];
+  context.currentWeek = '2026-12-28';
+  context.rememberMenu = true;
+  context.setHistory = () => {};
   context.setSlots = value => { nextSlots = value; };
   context.setStep = value => { nextStep = value; };
   context.setMenuValidated = value => { validated = value; };
@@ -45,6 +49,10 @@ for (let mask = 0; mask < (1 << context.api.recipes.length); mask += 1) {
 let emptyStep = null;
 let emptyError = '';
 context.slots = context.api.makeSlots(0, 0, 2);
+context.history = [];
+context.currentWeek = '2026-12-28';
+context.rememberMenu = true;
+context.setHistory = () => {};
 context.setSlots = () => {};
 context.setStep = value => { emptyStep = value; };
 context.setMenuValidated = () => {};

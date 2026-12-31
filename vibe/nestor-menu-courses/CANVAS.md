@@ -12,6 +12,9 @@ const SMALL_UNITS = ["cÃ s", "cÃ c", "pincÃ©e", "brins", "bouquet", "forma
 const AUTO_MAX_MINUTES = 30;
 const MAX_STARCH_REPEATS = 2;
 const MAX_PST_PER_WEEK = 1;
+const HISTORY_KEY = "nestor.history.v1";
+const HISTORY_MAX_ENTRIES = 12;
+const HISTORY_LOOKBACK_WEEKS = 2;
 
 const item = (id, name, qty, unit, category, options = {}) => ({
   id,
@@ -392,11 +395,10 @@ function isAutoEligible(recipe) {
   return Boolean(recipe.auto) && recipe.minutes <= AUTO_MAX_MINUTES && recipe.risk !== "ÃlevÃ©" && !recipe.exception;
 }
 
-function chooseRecipes(candidates, total) {
-  const available = [...candidates].sort((a, b) => Number(b.auto) - Number(a.auto) || a.minutes - b.minutes || b.reviewsCount - a.reviewsCount);
+function pickVaried(sorted, total) {
   const chosen = [];
   while (chosen.length < total) {
-    const remaining = available.filter(recipe => !chosen.some(selected => selected.id === recipe.id));
+    const remaining = sorted.filter(recipe => !chosen.some(selected => selected.id === recipe.id));
     if (!remaining.length) break;
     const varied = remaining.find(recipe => !chosen.some(selected => selected.starch === recipe.starch));
     chosen.push(varied || remaining[0]);
@@ -404,13 +406,107 @@ function chooseRecipes(candidates, total) {
   return chosen;
 }
 
-function completeMenuSlots(slots, automaticOnly = true) {
+function chooseRecipes(candidates, total) {
+  const available = [...candidates].sort((a, b) => Number(b.auto) - Number(a.auto) || a.minutes - b.minutes || b.reviewsCount - a.reviewsCount);
+  return pickVaried(available, total);
+}
+
+function weekStartISO(date) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const day = (d.getDay() + 6) % 7; // lundi = 0
+  d.setDate(d.getDate() - day);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function weekIndex(iso) {
+  const parts = String(iso).split("-").map(Number);
+  // Semaines alignÃ©es sur le lundi (lâepoch UTC dÃ©marre un jeudi : on dÃ©cale de 3 jours).
+  return Math.floor((Date.UTC(parts[0], (parts[1] || 1) - 1, parts[2] || 1) + 259200000) / 604800000);
+}
+
+function formatWeekLabel(iso) {
+  const parts = String(iso).split("-").map(Number);
+  return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function loadHistory(storage) {
+  try {
+    const store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!store) return [];
+    const raw = store.getItem(HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(entry => entry && typeof entry.week === "string" && Array.isArray(entry.slots)).slice(0, HISTORY_MAX_ENTRIES);
+  } catch (error) {
+    return [];
+  }
+}
+
+function persistHistory(next, storage) {
+  try {
+    const store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (store) store.setItem(HISTORY_KEY, JSON.stringify(next));
+  } catch (error) {
+    // Stockage indisponible (navigation privÃ©e, etc.) : lâhistorique reste en mÃ©moire.
+  }
+  return next;
+}
+
+function recordHistory(history, entry, storage) {
+  return persistHistory([entry, ...history].slice(0, HISTORY_MAX_ENTRIES), storage);
+}
+
+function replaceHistory(next, storage) {
+  const clean = (Array.isArray(next) ? next : []).filter(entry => entry && typeof entry.week === "string" && Array.isArray(entry.slots)).slice(0, HISTORY_MAX_ENTRIES);
+  return persistHistory(clean, storage);
+}
+
+function clearHistory(storage) {
+  try {
+    const store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (store) store.removeItem(HISTORY_KEY);
+  } catch (error) {
+    // idem
+  }
+  return [];
+}
+
+function recipeUsage(history, currentWeek) {
+  const usage = new Map();
+  const currentIndex = weekIndex(currentWeek);
+  history.forEach(entry => {
+    const age = currentIndex - weekIndex(entry.week);
+    (entry.slots || []).forEach(slot => {
+      if (!slot.recipeId) return;
+      const previous = usage.get(slot.recipeId) || { count: 0, lastAge: Infinity };
+      previous.count += 1;
+      previous.lastAge = Math.min(previous.lastAge, age);
+      usage.set(slot.recipeId, previous);
+    });
+  });
+  return usage;
+}
+
+function chooseWeeklyRecipes(candidates, total, history, currentWeek) {
+  if (!candidates.length) return [];
+  const usage = recipeUsage(history || [], currentWeek);
+  const offset = ((weekIndex(currentWeek) % candidates.length) + candidates.length) % candidates.length;
+  const scored = candidates.map((recipe, index) => {
+    const u = usage.get(recipe.id) || { count: 0, lastAge: Infinity };
+    const recentPenalty = u.lastAge <= HISTORY_LOOKBACK_WEEKS ? 1000 : 0;
+    const rotationBonus = ((index + offset) % candidates.length) * 0.5;
+    return { recipe, score: recentPenalty + u.count * 10 - rotationBonus };
+  }).sort((a, b) => a.score - b.score || a.recipe.minutes - b.recipe.minutes || b.recipe.reviewsCount - a.recipe.reviewsCount);
+  return pickVaried(scored.map(entry => entry.recipe), total);
+}
+
+function completeMenuSlots(slots, automaticOnly = true, history = null, currentWeek = null) {
   const next = slots.map(slot => ({ ...slot }));
   const used = new Set(next.filter(slot => slot.recipeId).map(slot => slot.recipeId));
-  const candidates = chooseRecipes(
-    recipes.filter(recipe => (!automaticOnly || isAutoEligible(recipe)) && !used.has(recipe.id)),
-    next.filter(slot => !slot.recipeId).length
-  );
+  const pool = recipes.filter(recipe => (!automaticOnly || isAutoEligible(recipe)) && !used.has(recipe.id));
+  const count = next.filter(slot => !slot.recipeId).length;
+  const candidates = history && currentWeek ? chooseWeeklyRecipes(pool, count, history, currentWeek) : chooseRecipes(pool, count);
   let cursor = 0;
   next.forEach(slot => {
     if (!slot.recipeId && candidates[cursor]) {
@@ -757,7 +853,12 @@ function AppContent() {
   const [menuValidated, setMenuValidated] = useState(false);
   const [copyStatus, setCopyStatus] = useState("");
   const [menuError, setMenuError] = useState("");
+  const [history, setHistory] = useState(() => loadHistory());
+  const [rememberMenu, setRememberMenu] = useState(true);
+  const [confirmClearHistory, setConfirmClearHistory] = useState(false);
   const contentRef = useRef(null);
+  const importRef = useRef(null);
+  const currentWeek = weekStartISO(new Date());
 
   const kept = recipes.filter(recipe => decisions[recipe.id] === "keep");
   const rawRows = useMemo(() => buildShoppingRows(slots, selectedExtras, customQuantities), [slots, selectedExtras, customQuantities]);
@@ -801,10 +902,10 @@ function AppContent() {
 
   function startMenu() {
     const total = dinners + lunches;
-    const chosen = chooseRecipes(kept, total);
+    const chosen = kept.length ? chooseWeeklyRecipes(kept, total, history, currentWeek) : [];
     const nextSlots = makeSlots(dinners, lunches, defaultServings);
     nextSlots.forEach((slot, index) => { slot.recipeId = chosen[index]?.id || null; });
-    setSlots(completeMenuSlots(nextSlots, true));
+    setSlots(completeMenuSlots(nextSlots, true, history, currentWeek));
     setMenuValidated(false);
     setMenuError("");
     setStep("menu");
@@ -820,7 +921,7 @@ function AppContent() {
   }
 
   function fillAutomatic() {
-    setSlots(previous => completeMenuSlots(previous, true));
+    setSlots(previous => completeMenuSlots(previous, true, history, currentWeek));
     setMenuValidated(false);
     setMenuError("");
   }
@@ -839,7 +940,7 @@ function AppContent() {
   }
 
   function validateMenu() {
-    const nextSlots = completeMenuSlots(slots, true);
+    const nextSlots = completeMenuSlots(slots, true, history, currentWeek);
     const error = getMenuValidationError(nextSlots);
     setSlots(nextSlots);
     setCopyStatus("");
@@ -847,9 +948,61 @@ function AppContent() {
       setMenuError(error);
       return;
     }
+    if (rememberMenu) {
+      const entry = {
+        week: currentWeek,
+        at: new Date().toISOString(),
+        slots: nextSlots.map(slot => ({ type: slot.type, label: slot.label, recipeId: slot.recipeId, servings: slot.servings })),
+      };
+      setHistory(previous => recordHistory(previous, entry));
+    }
     setMenuError("");
     setMenuValidated(true);
     setStep("courses");
+  }
+
+  function exportHistory() {
+    if (!history.length) return;
+    const blob = new Blob([JSON.stringify({ app: "nestor", version: 1, exportedAt: new Date().toISOString(), weeks: history }, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "nestor-historique.json";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    setCopyStatus("Historique exportÃ© en fichier JSON. Importe-le sur un autre appareil si besoin.");
+  }
+
+  function importHistory(event) {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const weeks = Array.isArray(parsed) ? parsed : parsed.weeks;
+        const next = replaceHistory(weeks);
+        setHistory(next);
+        setCopyStatus(next.length ? `Historique importÃ© : ${next.length} semaine${next.length > 1 ? "s" : ""} mÃ©morisÃ©e${next.length > 1 ? "s" : ""}.` : "Fichier lu, mais aucune semaine valide trouvÃ©e.");
+      } catch (error) {
+        setCopyStatus("Import impossible : le fichier nâest pas un export JSON Nestor valide.");
+      }
+    };
+    reader.onerror = () => setCopyStatus("Lecture du fichier impossible.");
+    reader.readAsText(file);
+  }
+
+  function clearLocalHistory() {
+    if (!confirmClearHistory) {
+      setConfirmClearHistory(true);
+      return;
+    }
+    setHistory(clearHistory());
+    setConfirmClearHistory(false);
+    setCopyStatus("Historique local effacÃ©. Rien nâa Ã©tÃ© envoyÃ© ailleurs.");
   }
 
   function exportBlockReason() {
@@ -919,6 +1072,29 @@ function AppContent() {
               </article>
             ))}
           </div>
+          <section className="mt-8 rounded-3xl border border-[#e5e7df] bg-white p-5 shadow-sm">
+            <h2 className="font-extrabold">Historique local Â· semaine du {formatWeekLabel(currentWeek)}</h2>
+            <p className="mt-1 text-xs leading-5 text-[#7b867e]">ConservÃ© uniquement dans ce navigateur (localStorage) : rien nâest envoyÃ© Ã  Drive, Sheets, Keep ou un autre service. Les recettes vues les {HISTORY_LOOKBACK_WEEKS} derniÃ¨res semaines sont Ã©vitÃ©es quand câest possible, pour que le menu se rÃ©invente chaque semaine.</p>
+            {history.length === 0 ? (
+              <p className="mt-3 text-sm text-[#617068]">Aucune semaine mÃ©morisÃ©e pour lâinstant. Coche Â« MÃ©moriser ce menu Â» lors de la validation pour commencer lâhistorique.</p>
+            ) : (
+              <ul className="mt-3 space-y-2">
+                {history.slice(0, 4).map(entry => (
+                  <li key={`${entry.week}|${entry.at || ""}`} className="rounded-2xl bg-[#f5f6f1] p-3">
+                    <p className="text-xs font-extrabold">Semaine du {formatWeekLabel(entry.week)}</p>
+                    <p className="mt-1 text-xs leading-5 text-[#617068]">{entry.slots.map(slot => getRecipe(slot.recipeId)?.title || slot.label).join(" Â· ")}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button type="button" onClick={exportHistory} disabled={!history.length} className="rounded-full border border-[#d8ddd3] bg-white px-4 py-2 text-xs font-bold disabled:opacity-40">Exporter lâhistorique (.json)</button>
+              <button type="button" onClick={() => importRef.current && importRef.current.click()} className="rounded-full border border-[#d8ddd3] bg-white px-4 py-2 text-xs font-bold">Importer un historiqueâ¦</button>
+              <input ref={importRef} type="file" accept="application/json,.json" className="hidden" aria-label="Importer un fichier dâhistorique JSON" onChange={importHistory} />
+              <button type="button" onClick={clearLocalHistory} disabled={!history.length} className="rounded-full border border-[#e4c9bd] bg-white px-4 py-2 text-xs font-bold text-[#a55345] disabled:opacity-40">{confirmClearHistory ? "Confirmer lâeffacement ?" : "Effacer lâhistorique local"}</button>
+            </div>
+            {copyStatus && <p role="status" aria-live="polite" className="mt-3 text-xs font-semibold text-[#2f6652]">{copyStatus}</p>}
+          </section>
           <section className="mt-8 rounded-3xl border border-[#d8ddd3] bg-white p-5 shadow-xl">
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"><div><h2 className="font-extrabold">Passer au menu de la semaine</h2><p className="mt-1 text-sm text-[#617068]">{dinners} dÃ®ners + {lunches} dÃ©jeuners pour {defaultServings} parts. Tu pourras ajuster chaque repas.</p></div><button type="button" onClick={startMenu} className="rounded-full bg-[#2f6652] px-6 py-3 font-extrabold text-white">Assembler le menu â</button></div>
           </section>
@@ -973,6 +1149,7 @@ function AppContent() {
                 <p className="mt-1 text-sm leading-6 text-[#617068]">{readyCount}/{slots.length} repas prÃªts. Le clic complÃ¨te les {autoFillCount} repas vide{autoFillCount > 1 ? "s" : ""}, confirme les adaptations affichÃ©es{exceptionSlots.length > 0 ? " et les exceptions listÃ©es" : ""}, puis ouvre les courses.</p>
                 {exceptionSlots.length > 0 && <p className="mt-2 text-xs leading-5 text-[#8b5545]">Exceptions : {exceptionSlots.map(slot => `${slot.label} Â· ${getRecipe(slot.recipeId).title}`).join(" | ")}</p>}
                 {businessWarnings.length > 0 && <div role="status" className="mt-3 rounded-2xl bg-[#fff7ee] p-3 text-xs leading-5 text-[#8b5a3d]"><p className="font-extrabold">Ã noter avant validation :</p>{businessWarnings.map(warning => <p key={warning}>Â· {warning}</p>)}</div>}
+                <label className="mt-3 flex items-center gap-2 text-xs font-bold text-[#425348]"><input type="checkbox" checked={rememberMenu} onChange={event => setRememberMenu(event.target.checked)} className="h-4 w-4 accent-[#2f6652]" /> MÃ©moriser ce menu dans lâhistorique local de ce navigateur (rien nâest envoyÃ© en ligne)</label>
               </div>
               <div className="flex w-full flex-col items-stretch sm:w-auto sm:items-end">
                 <button type="button" onClick={validateMenu} className="shrink-0 rounded-full bg-[#2f6652] px-6 py-3 font-extrabold text-white shadow-lg">Valider et ouvrir les courses â</button>

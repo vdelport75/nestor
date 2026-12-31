@@ -7,6 +7,13 @@ Application franÃ§aise de planification de menus et de courses pour la famille
 - `index.html` : prototype autonome initial de prÃ©sÃ©lection par swipe. Ouvrir directement dans un navigateur, sans build.
 - `vibe/nestor-menu-courses/CANVAS.md` : version avancÃ©e actuellement utilisÃ©e dans le Canvas Vibe. Elle enchaÃ®ne le swipe, lâassemblage de 5 dÃ®ners et 2 dÃ©jeuners pour 2, la validation globale du menu, le calcul des quantitÃ©s, la gestion des stocks, des magasins, des prix facultatifs et lâexport au format Google Keep.
 
+## v3 (0.4.0) : rÃ©invention hebdomadaire et historique local
+
+- **Historique local** : chaque menu validÃ© peut Ãªtre mÃ©morisÃ© (case Â« MÃ©moriser ce menu Â», cochÃ©e par dÃ©faut) dans le **localStorage du navigateur uniquement**. Rien nâest envoyÃ© Ã  Drive, Sheets, Keep, Knowledge ou un autre service.
+- **Anti-rÃ©pÃ©tition** : les recettes vues les 2 derniÃ¨res semaines sont Ã©vitÃ©es autant que possible ; une rotation dÃ©terministe par semaine (lundi ISO) fait varier les propositions dâune semaine Ã  lâautre.
+- **Gestion de lâhistorique** : panneau Ã  lâÃ©tape shortlist (semaines prÃ©cÃ©dentes, recettes affichÃ©es), export/import en fichier JSON manuel, effacement en deux clics. PlafonnÃ© Ã  12 semaines.
+- Le calcul de semaine est alignÃ© sur les lundis (ISO), testÃ© aux changements de mois et dâannÃ©e.
+
 ## AmÃ©liorations de la v2 (qualitÃ©, UX/UI, sÃ©curitÃ©)
 
 - **Robustesse** : `ErrorBoundary` React (Ã©cran dâerreur propre au lieu dâun Ã©cran blanc), bouton de validation testÃ© sur 4 096 scÃ©narios, boutons dâexport qui expliquent toujours pourquoi lâexport est bloquÃ© au lieu dâÃªtre silencieux, focus dÃ©placÃ© sur le contenu Ã  chaque changement dâÃ©tape.
@@ -23,7 +30,8 @@ Les tests ne nÃ©cessitent aucune dÃ©pendance externe :
 node tests/menu-courses.test.js   # couche donnÃ©es (recettes, agrÃ©gation, stocks, export Keep)
 node tests/click-test.js          # gestionnaire rÃ©el du bouton de validation, 4 096 scÃ©narios
 node tests/quality-v2.test.js     # rÃ¨gles mÃ©tier v2 (Ã©ligibilitÃ© auto, avertissements, vrac, AUCUN ACHAT)
-node tests/headless-flow.test.js  # flux complet simulÃ© de bout en bout (swipe -> menu -> courses -> copie)
+node tests/headless-flow.test.js  # flux complet simulÃ© de bout en bout (swipe -> menu -> courses -> copie -> historique)
+node tests/history.test.js        # semaines ISO, stockage local, anti-rÃ©pÃ©tition, rotation hebdomadaire
 ```
 
 Ou :
@@ -32,7 +40,7 @@ Ou :
 npm test
 ```
 
-Ils couvrent les recettes, la mise Ã  lâÃ©chelle des portions, lâagrÃ©gation, la soustraction des stocks, les magasins, lâexport Keep, 4 096 scÃ©narios de shortlist, le gestionnaire rÃ©el du bouton de validation et un parcours utilisateur complet simulÃ© sans navigateur.
+Ils couvrent les recettes, la mise Ã  lâÃ©chelle des portions, lâagrÃ©gation, la soustraction des stocks, les magasins, lâexport Keep, 4 096 scÃ©narios de shortlist, le gestionnaire rÃ©el du bouton de validation un parcours utilisateur complet simulÃ© sans navigateur, et la couche historique (semaine ISO, anti-rÃ©pÃ©tition, rotation).
 
 ## Limites connues
 

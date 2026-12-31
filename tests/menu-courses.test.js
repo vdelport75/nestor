@@ -3,7 +3,7 @@ const path = require("path");
 const vm = require('vm');
 const assert = require('assert');
 
-const file = process.env.NESTOR_CANVAS_PATH || path.join(__dirname, ".." , "vibe", "nestor-menu-courses", "CANVAS.md");
+const file = process.env.NESTOR_CANVAS_PATH || path.join(__dirname, "..", "vibe", "nestor-menu-courses", "CANVAS.md");
 const source = fs.readFileSync(file, 'utf8');
 const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
 const prefix = body.split('function Pill')[0].replace(/^import .*$/gm, '');
