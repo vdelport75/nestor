@@ -1,26 +1,33 @@
-# Nestor Menus
+# Nestor
 
-Prototype français de présélection visuelle de recettes pour Nestor : 12 cartes à faire glisser, une shortlist éditable et les liens vers les recettes sources.
+Application française de planification de menus et de courses pour la famille.
 
-## Version autonome
+## Versions disponibles
 
-Ouvrir `index.html` dans un navigateur récent. Aucun build ni serveur n’est nécessaire.
+- `index.html` : prototype autonome initial de présélection par swipe. Ouvrir directement dans un navigateur, sans build.
+- `vibe/nestor-menu-courses/CANVAS.md` : version avancée actuellement utilisée dans le Canvas Vibe. Elle enchaîne le swipe, l’assemblage de 5 dîners et 2 déjeuners pour 2, la validation globale du menu, le calcul des quantités, la gestion des stocks, des magasins, des prix facultatifs et l’export au format Google Keep.
 
-- Glisser une carte à droite pour la retenir, à gauche pour l’écarter.
-- Utiliser les boutons ou les flèches du clavier comme alternatives.
-- Relire et modifier la shortlist à la fin.
-- Ouvrir ou copier le lien de la recette source depuis chaque carte.
+## Tests
 
-## Source du canvas Vibe
+Les tests ne nécessitent aucune dépendance externe :
 
-`vibe/CANVAS.md` contient la version React destinée au runtime Canvas de Vibe, avec Framer Motion et les classes Tailwind utilisées par le prototype.
+```bash
+node tests/menu-courses.test.js
+node tests/click-test.js
+```
 
-## État actuel des photos
+Ou :
 
-Les photos sont chargées depuis leurs URLs d’origine. La preview Vibe peut bloquer ces images distantes pour des raisons de CSP ou de CORS ; le prototype tente alors de les télécharger et de les incorporer dans la page. Si cela échoue, un message explicite s’affiche et le lien source reste disponible.
+```bash
+npm test
+```
 
-L’affichage des photos dans la preview Vibe n’est pas encore validé. Aucun fichier image local n’est inclus dans ce dépôt.
+Ils couvrent les recettes, la mise à l’échelle des portions, l’agrégation, la soustraction des stocks, les magasins, l’export Keep, 4 096 scénarios de shortlist et le gestionnaire réel du bouton de validation.
 
-## Données et confidentialité
+## Limites connues
 
-Le swipe n’écrit dans aucun service externe : pas d’envoi vers Google Drive, Google Sheets, Google Keep ou Knowledge. Les décisions restent dans l’état local de la page. Le menu final, l’historisation et la liste de courses nécessitent une validation ultérieure.
+- Les photos proviennent d’URLs distantes ; un navigateur ou une preview peut les bloquer pour des raisons de CSP ou de CORS. Le lien source reste alors disponible.
+- Aucune donnée n’est envoyée automatiquement vers Drive, Sheets, Keep ou un autre service.
+- Les quantités explicitement inconnues restent bloquées avant l’export et doivent être saisies.
+- Aucun prix n’est inventé ; le budget n’apparaît que si l’utilisateur saisit les prix.
+- La racine GitHub Pages continue de servir l’ancien prototype autonome ; la version avancée est fournie comme source React destinée au runtime Canvas de Vibe.
