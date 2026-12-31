@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nestor : le swipe des menus</title>
+  <style>
+    :root{--ink:#25332d;--muted:#718074;--paper:#f7f5ef;--accent:#d97745;--green:#2f6652;--line:#e2e6dc}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,a{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+    .shell{max-width:1180px;margin:0 auto;padding:24px}
+    .header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;max-width:1180px;margin:0 auto}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:var(--accent);color:white;font-size:23px;font-weight:900;box-shadow:0 8px 20px #e7b99d}
+    .brand-name{font-weight:850;letter-spacing:-.03em}
+    .brand-sub{font-size:12px;color:var(--muted);margin-top:2px}
+    .local-note{text-align:right;font-size:12px;line-height:1.5;color:var(--muted)}
+    .main{padding-top:8px;padding-bottom:44px}
+    .hero{display:flex;align-items:end;justify-content:space-between;gap:20px}
+    .eyebrow{font-size:12px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:#b45f36}
+    h1{font-size:36px;line-height:1.08;letter-spacing:-.045em;margin:8px 0 0}
+    .counter{font-size:14px;font-weight:750;color:var(--muted);white-space:nowrap}
+    .progress{height:8px;background:#e3e7de;border-radius:99px;overflow:hidden;margin:20px 0 28px}
+    .progress > div{height:100%;background:var(--accent);border-radius:99px;transition:width .25s ease}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+    .deck{width:100%;max-width:430px;margin:0 auto}
+    .card{position:relative;height:620px;background:white;border:1px solid rgba(255,255,255,.8);border-radius:32px;overflow:hidden;box-shadow:0 22px 50px #d8d4c8;touch-action:none;user-select:none;cursor:grab;will-change:transform,opacity}
+    .card:active{cursor:grabbing}
+    .photo{position:relative;height:57%;overflow:hidden;background:#dfe5d8}
+    .photo:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.04) 58%,rgba(0,0,0,.28))}
+    .photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+    .photo-fallback{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px;text-align:center;color:white;background:linear-gradient(135deg,#53705f,#d97745);font-size:14px;line-height:1.5}
+    .photo-fallback strong{font-size:20px}
+    .badges{position:absolute;z-index:3;top:20px;left:20px;right:20px;display:flex;flex-wrap:wrap;gap:8px}
+    .badge{display:inline-flex;align-items:center;border-radius:99px;padding:6px 11px;background:#edf0e8;color:#425348;font-size:12px;font-weight:750;line-height:1.2}
+    .badge.dark{background:rgba(255,255,255,.16);color:white;backdrop-filter:blur(10px)}
+    .photo-title{position:absolute;z-index:3;left:20px;right:20px;bottom:20px;color:white}
+    .source{font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:7px}
+    .photo-title h2{font-size:30px;line-height:1.08;letter-spacing:-.04em;margin:0}
+    .stamp{position:absolute;z-index:4;top:82px;padding:8px 14px;border:4px solid;border-radius:15px;background:rgba(0,0,0,.12);font-size:23px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:0;pointer-events:none}
+    .stamp.keep{left:24px;color:#b8f5d0;border-color:#b8f5d0;transform:rotate(-12deg)}
+    .stamp.skip{right:24px;color:#ffd0c7;border-color:#ffd0c7;transform:rotate(12deg)}
+    .card-body{height:43%;padding:20px;display:flex;flex-direction:column;background:white}
+    .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+    .meta-box{padding:12px 7px;border-radius:17px;background:#f5f6f1;min-width:0}
+    .meta-value{font-size:17px;font-weight:850;line-height:1.25;overflow-wrap:anywhere}
+    .meta-label{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.25}
+    .ingredients{margin:16px 0 0;color:#617068;font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .card-footer{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .source-link{color:#b45f36;font-size:14px;font-weight:800;text-decoration:underline;text-decoration-color:#d9a58d;text-underline-offset:4px}
+    .drag-hint{font-size:12px;color:#9aa39b;white-space:nowrap}
+    .actions{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px}
+    .btn{border:0;border-radius:99px;padding:16px 24px;font-weight:850;transition:transform .15s ease,background .15s ease,opacity .15s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn:disabled{opacity:.5;cursor:wait;transform:none}
+    .btn-skip{border:1px solid #e4c9bd;background:white;color:#a55345;box-shadow:0 3px 10px #eadfd8}
+    .btn-skip:hover{background:#fff7f3}
+    .btn-keep{background:var(--green);color:white;box-shadow:0 10px 22px #b9d4c7}
+    .btn-keep:hover{background:#285944}
+    .keyboard-hint{text-align:center;color:#8a948c;font-size:12px;margin:16px 0 0}
+    .aside{display:grid;gap:20px}
+    .panel{border:1px solid var(--line);border-radius:28px;background:white;padding:24px;box-shadow:0 4px 14px rgba(37,51,45,.04)}
+    .panel-dark{border:0;background:var(--ink);color:white;box-shadow:none}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .panel h2{font-size:21px;line-height:1.2;letter-spacing:-.025em;margin:16px 0 0}
+    .panel h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+    .panel-dark h2{margin:0;font-size:19px}
+    .tag-list{display:flex;flex-wrap:wrap;gap:7px}
+    .adaptation{margin-top:20px;padding:16px;border-radius:18px;background:#fff5ee}
+    .adaptation h3{color:#b45f36;margin:0 0 8px}
+    .adaptation p{margin:0;color:#725c50;font-size:14px;line-height:1.6}
+    .panel-link{display:inline-block;margin-top:20px;color:var(--green);font-size:14px;font-weight:800;text-decoration:underline;text-decoration-color:#a8c5b8;text-underline-offset:4px}
+    .gesture-list{display:grid;gap:12px;margin-top:18px;color:rgba(255,255,255,.72);font-size:14px;line-height:1.5}
+    .gesture-list span{color:#d9b49d;font-weight:850;margin-right:8px}
+    .fine-print{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;margin-top:20px;color:rgba(255,255,255,.52);font-size:12px;line-height:1.55}
+    .mini-panel{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.7)}
+    .mini-label{font-size:12px;color:var(--muted)}
+    .mini-count{font-size:26px;font-weight:900;line-height:1.1}
+    .avatars{display:flex;padding-left:8px}
+    .avatars img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid white;margin-left:-8px;background:#dfe5d8}
+    .review-hero{border-radius:32px;background:var(--ink);color:white;padding:36px;box-shadow:0 18px 40px #d4d7ce}
+    .review-hero .eyebrow{color:#d9b49d}
+    .review-hero h1{max-width:700px;font-size:44px}
+    .review-hero p{max-width:700px;color:rgba(255,255,255,.7);font-size:15px;line-height:1.65;margin:18px 0 0}
+    .review-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:26px 0 20px}
+    .tabs{display:flex;padding:4px;border-radius:99px;background:#e9ede4}
+    .tab{border:0;border-radius:99px;padding:10px 18px;background:transparent;color:var(--muted);font-size:14px;font-weight:800}
+    .tab.active{background:white;color:var(--ink);box-shadow:0 2px 8px rgba(37,51,45,.08)}
+    .btn-outline{border:1px solid #d8ddd3;background:white;color:var(--ink);padding:11px 18px;font-size:14px}
+    .review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .review-card{overflow:hidden;border:1px solid var(--line);border-radius:26px;background:white;box-shadow:0 4px 14px rgba(37,51,45,.04)}
+    .review-photo{position:relative;height:180px;overflow:hidden;background:#dfe5d8}
+    .review-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .review-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.68),transparent 65%);pointer-events:none}
+    .review-photo-title{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;display:flex;align-items:end;justify-content:space-between;gap:12px;color:white}
+    .review-photo-title h3{font-size:18px;line-height:1.15;margin:0}
+    .review-time{flex-shrink:0;border-radius:99px;padding:5px 9px;background:rgba(255,255,255,.2);font-size:11px;backdrop-filter:blur(8px)}
+    .review-body{padding:20px}
+    .review-body p{color:#617068;font-size:14px;line-height:1.6;min-height:68px;margin:16px 0}
+    .review-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+    .btn-small{border:1px solid #d8ddd3;border-radius:99px;background:white;color:#425348;padding:9px 13px;font-size:12px;font-weight:800}
+    .btn-small:hover{background:#f2f4ee}
+    .empty{padding:44px 24px;border:1px dashed #cfd6c9;border-radius:26px;background:rgba(255,255,255,.6);text-align:center;color:var(--muted)}
+    .next-step{margin-top:28px;padding:24px;border:1px solid #e1e5db;border-radius:26px;background:#eef1e9}
+    .next-step h2{font-size:19px;margin:0 0 8px}
+    .next-step p{max-width:850px;color:#5f6f64;font-size:14px;line-height:1.65;margin:0}
+    .source-button{border:0;background:transparent;padding:0;text-align:left;cursor:pointer}
+    .source-modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(20,30,25,.55)}
+    .source-dialog{width:100%;max-width:560px;border-radius:26px;background:white;padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.25)}
+    .source-dialog h2{margin:0;font-size:23px;letter-spacing:-.03em}
+    .source-dialog p{color:#617068;font-size:14px;line-height:1.55}
+    .source-url{width:100%;margin:14px 0;padding:12px;border:1px solid #e4c9bd;border-radius:12px;color:#5f4a42;background:#fffaf7;font:12px ui-monospace,SFMono-Regular,Consolas,monospace}
+    .source-dialog-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .source-status{font-size:12px;color:#2f6652;min-height:18px;margin:12px 0 0}
+    .photo-note{margin:14px 0 0;text-align:center;color:#8a948c;font-size:11px;line-height:1.5}
+    @media(max-width:980px){.layout{grid-template-columns:1fr}.aside{width:100%;max-width:430px;margin:0 auto}.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){.shell,.header{padding:16px}.local-note{display:none}.hero{align-items:start;flex-direction:column;gap:10px}h1{font-size:31px}.counter{align-self:flex-end}.card{height:570px;border-radius:26px}.photo{height:53%}.card-body{height:47%;padding:16px}.photo-title h2{font-size:26px}.meta-value{font-size:14px}.meta-box{padding:10px 5px}.actions{gap:10px}.btn{padding:15px 18px}.review-hero{padding:26px}.review-hero h1{font-size:34px}.review-grid{grid-template-columns:1fr}.review-body p{min-height:0}.panel{padding:20px}}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const recipes = [{"id":"one-pot-poulet-orzo","title":"One pot crémeux au poulet & orzo","image":"https://static.jow.fr/1024x1024/recipes/WAEv3Zg6MaIWZw.jpg","url":"https://jow.fr/recipes/one-pot-cremeux-au-poulet-et-orzo-98h7lm8p5kbvmb4n0y1f","source":"Jow","time":"19 min","servings":"1 part · base Jow","rating":"4,5/5","reviews":"331 notes","tags":["one-pot","rapide","à adapter"],"ingredients":["Orzo","Poulet","Épinards","Tomates séchées","Crème fraîche","Ail","Bouillon"],"adaptation":"Retirer l’ail, vérifier le bouillon et remplacer la crème par une alternative validée."},{"id":"one-pot-feta-brocoli","title":"One pot pâtes, feta & brocolis","image":"https://static.jow.fr/1024x1024/recipes/AHu0Mlk6hu8g1A.jpg","url":"https://jow.fr/recipes/one-pot-pates-feta-et-brocolis-8t3odbbv2fc30y0l07zk","source":"Jow","time":"35 min","servings":"1 part · base Jow","rating":"4,6/5","reviews":"292 notes","tags":["one-pot","four","> 30 min"],"ingredients":["Penne","Feta","Brocoli","Oignon rouge","Lardons","Crème liquide"],"adaptation":"Retirer l’oignon et les lardons ; feta et crème à valider. Les 35 min demandent une exception explicite."},{"id":"one-pot-rigatoni","title":"One pot de rigatoni à l’arrabbiata","image":"https://static.jow.fr/1024x1024/recipes/34rOJDgBv4gcvQ.jpg","url":"https://jow.fr/recipes/one-pot-de-rigatoni-a-l-arrabbiata-8xtd9k6sb1mo03ey1615","source":"Jow","time":"19 min","servings":"1 part · base Jow","rating":"4,4/5","reviews":"273 notes","tags":["one-pot","relevé","à adapter"],"ingredients":["Rigatoni","Sauce arrabbiata","Petits pois","Échalote","Crème fraîche","Parmesan"],"adaptation":"Retirer l’échalote, vérifier la sauce arrabbiata et adapter la crème et le parmesan."},{"id":"galette-complete","title":"Galette complète","image":"https://static.jow.fr/1024x1024/recipes/W40exe5YldaZmA.jpg","url":"https://jow.fr/recipes/galette-complete-81pfd91j1lkg00ws06qy","source":"Jow","time":"8 min","servings":"1 part · base Jow","rating":"4,8/5","reviews":"4 495 notes","tags":["galette","dépannage","signature"],"ingredients":["Galette bretonne","Œuf","Jambon blanc","Fromage râpé","Beurre"],"adaptation":"Plat de dépannage à valider : œuf, fromage, beurre et composition de la galette à vérifier."},{"id":"galette-poulet","title":"Galette complète au blanc de poulet","image":"https://static.jow.fr/1024x1024/recipes/dCzW0PjSdbtN9w.jpg","url":"https://jow.fr/recipes/galette-complete-au-blanc-de-poulet-8xqlk0fz7pg003h608na","source":"Jow","time":"8 min","servings":"1 part · base Jow","rating":"4,8/5","reviews":"642 notes","tags":["galette","dépannage","rapide"],"ingredients":["Galette bretonne","Blanc de poulet","Œuf","Fromage râpé","Beurre"],"adaptation":"Variante de dépannage à valider : œuf, fromage, beurre et galette de sarrasin à vérifier."},{"id":"galette-chevre-epinards","title":"Galette chèvre, épinards & œuf","image":"https://static.jow.fr/1024x1024/recipes/w00pPpf5J335vg.jpg","url":"https://jow.fr/recipes/galette-chevre-epinards-et-oeuf-9d3ngcv4mf6f6e7m14h2","source":"Jow","time":"19 min","servings":"1 part · base Jow","rating":"4,7/5","reviews":"17 notes","tags":["galette","signature","à adapter"],"ingredients":["Galette bretonne","Chèvre","Épinards","Œuf","Échalote","Ail","Crème fraîche"],"adaptation":"Retirer l’ail et l’échalote ; tester la crème de soja et valider le chèvre et l’œuf."},{"id":"lasagnes-epinards-chevre","title":"Lasagnes aux épinards & au chèvre frais","image":"https://jevaisvouscuisiner.com/wp-content/uploads/2026/09/lasagnes-epinards-bechamel.jpg","url":"https://jevaisvouscuisiner.com/lasagnes-epinards-et-chevre-frais/04/2015/","source":"Je vais vous cuisiner","time":"70 min","servings":"6 à 8 parts","rating":"Note non indiquée","reviews":"Recette de blog","tags":["signature","lasagnes","à adapter"],"ingredients":["Lasagnes","Épinards","Chèvre frais","Béchamel","Crème fraîche","Gruyère"],"adaptation":"Plat signature à retravailler : béchamel, crème et gruyère à adapter, portions à réduire et blé à surveiller."},{"id":"quiche-chevre-epinards","title":"Quiche chèvre & épinards","image":"https://static.jow.fr/1024x1024/recipes/WgXg1IF7xibdPw.jpg","url":"https://jow.fr/recipes/quiche-chevre-epinards-89nzh3fuhktx84vm06ld","source":"Jow","time":"66 min","servings":"1 quiche · base Jow","rating":"4,6/5","reviews":"2 047 notes","tags":["quiche","signature","exception"],"ingredients":["Pâte brisée","Œufs","Crème fraîche","Chèvre","Épinards"],"adaptation":"Tester la crème de soja ; chèvre et pâte brisée à valider. Les 66 min demandent une exception."},{"id":"curry-courgettes-riz","title":"Curry de courgettes & riz","image":"https://static.jow.fr/1024x1024/recipes/gYxrOwNXH1IiKw.jpg","url":"https://jow.fr/recipes/curry-de-courgettes-et-riz-901oeplgfupc02s40wii","source":"Jow","time":"19 min","servings":"1 part · base Jow","rating":"4,5/5","reviews":"1 379 notes","tags":["base validée","curry","riz limité"],"ingredients":["Courgette","Riz","Curry","Lait de coco","Cacahuète","Menthe"],"adaptation":"Version Nestor validée : ajouter du tofu ferme et passer à 4 parts ; garder un seul repas avec riz."},{"id":"crevettes-courgettes","title":"Riz cantonais, crevettes & courgettes","image":"https://static.jow.fr/1024x1024/recipes/O2YXVaRzoJVZuw.jpg","url":"https://jow.fr/recipes/riz-cantonais-crevettes-et-courgettes-8ztl7xvuffdc02y7116k","source":"Jow","time":"15 min","servings":"1 part · base Jow","rating":"4,5/5","reviews":"484 notes","tags":["base validée","crevettes","quinoa"],"ingredients":["Riz cantonais","Crevettes","Courgette","Sauce soja sucrée","Sésame"],"adaptation":"Version Nestor validée : remplacer le riz cantonais par du quinoa et vérifier la sauce soja."},{"id":"cabillaud-moutarde","title":"Cabillaud, écrasé & sauce moutarde","image":"https://static.jow.fr/1024x1024/recipes/sfZR9MyBF06iPA.jpg","url":"https://jow.fr/recipes/ecrase-de-pommes-de-terre-et-cabillaud-sauce-moutarde-8q6kifzlc0wi9yb103q1","source":"Jow","time":"27 min","servings":"1 part · base Jow","rating":"4,6/5","reviews":"239 notes","tags":["poisson","sauce","à adapter"],"ingredients":["Pommes de terre","Cabillaud","Vin blanc","Crème liquide","Moutarde","Persil"],"adaptation":"Remplacer le vin et la crème par une sauce citron-moutarde validée ; la purée Picard reste une option."},{"id":"poulet-legumes-verts","title":"Poulet & poêlée de légumes verts","image":"https://static.jow.fr/1024x1024/recipes/eYprBR1JrRtUsw.jpg","url":"https://jow.fr/recipes/poulet-et-poelee-de-legumes-verts-8nplly4cg5xf70hj0hr6","source":"Jow","time":"17 min","servings":"1 part · base Jow","rating":"4,4/5","reviews":"259 notes","tags":["poulet","légumes","rapide"],"ingredients":["Poulet","Courgette","Petits pois","Artichauts marinés","Basilic"],"adaptation":"Ajouter une sauce simple maison, vérifier les artichauts marinés et choisir le féculent pour varier."}];
+    const app = document.getElementById('app');
+    let index = 0;
+    let decisions = {};
+    let finished = false;
+    let reviewTab = 'keep';
+    let animating = false;
+    let sourceFallback = '';
+    let sourceCopied = false;
+
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function(char) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
+      });
+    }
+    function pills(items, dark) {
+      return items.map(function(item){return '<span class="badge'+(dark?' dark':'')+'">'+esc(item)+'</span>';}).join('');
+    }
+    function headerView() {
+      return '<header class="header"><div class="brand"><div class="brand-mark">n</div><div><div class="brand-name">nestor</div><div class="brand-sub">Le swipe des menus</div></div></div><div class="local-note">Prototype local<br>Aucun envoi Drive · Sheets · Keep</div></header>';
+    }
+    function keptRecipes() { return recipes.filter(function(r){return decisions[r.id]==='keep';}); }
+    function skippedRecipes() { return recipes.filter(function(r){return decisions[r.id]==='skip';}); }
+    function metaView(r) {
+      return '<div class="meta"><div class="meta-box"><div class="meta-value">'+esc(r.time)+'</div><div class="meta-label">Temps total</div></div><div class="meta-box"><div class="meta-value">'+esc(r.servings)+'</div><div class="meta-label">Portions</div></div><div class="meta-box"><div class="meta-value">'+esc(r.rating)+'</div><div class="meta-label">'+esc(r.reviews)+'</div></div></div>';
+    }
+    function deckView() {
+      const r = recipes[index];
+      const kept = keptRecipes();
+      const progress = ((index + 1) / recipes.length) * 100;
+      return headerView() + '<main class="shell main"><div class="hero"><div><div class="eyebrow">À toi de choisir</div><h1>Qu’est-ce qui donne envie ?</h1></div><div class="counter">Carte '+(index+1)+' sur '+recipes.length+'</div></div><div class="progress"><div style="width:'+progress+'%"></div></div><div class="layout"><section class="deck"><div class="card" id="card"><div class="photo"><img data-recipe-image src="'+esc(r.image)+'" alt="'+esc(r.title)+'" referrerpolicy="no-referrer" draggable="false"><div class="badges">'+pills(r.tags,true)+'</div><div class="stamp keep" id="keepStamp">Retenir</div><div class="stamp skip" id="skipStamp">Écarter</div><div class="photo-title"><div class="source">'+esc(r.source)+'</div><h2>'+esc(r.title)+'</h2></div></div><div class="card-body">'+metaView(r)+'<p class="ingredients">'+esc(r.ingredients.join(' · '))+'</p><div class="card-footer"><button class="source-link source-button" data-action="open-source" data-url="'+esc(r.url)+'">Voir la recette source</button><span class="drag-hint">Glisser ↔</span></div></div></div><div class="actions"><button class="btn btn-skip" data-action="left" aria-label="Écarter cette recette">← Écarter</button><button class="btn btn-keep" data-action="right" aria-label="Retenir cette recette">Retenir →</button></div><p class="keyboard-hint">Astuce : les flèches ← et → du clavier fonctionnent aussi.</p><p class="photo-note">Photos chargées depuis leurs sources en ligne. Si l’une ne s’affiche pas, le lien de la recette reste disponible.</p></section><aside class="aside"><section class="panel"><div class="panel-head"><div class="eyebrow">Fiche express</div><span class="badge">'+esc(r.source)+'</span></div><h2>'+esc(r.title)+'</h2><h3>Ingrédients de la source</h3><div class="tag-list">'+pills(r.ingredients,false)+'</div><div class="adaptation"><h3>Adaptation à valider</h3><p>'+esc(r.adaptation)+'</p></div><button class="panel-link source-button" data-action="open-source" data-url="'+esc(r.url)+'">Ouvrir la fiche complète ↗</button></section><section class="panel panel-dark"><h2>Le geste Nestor</h2><div class="gesture-list"><div><span>→</span>À droite : je retiens l’idée.</div><div><span>←</span>À gauche : je l’écarte.</div><div><span>✓</span>Je relis la shortlist à la fin.</div></div><div class="fine-print">Les plats signatures ne sont pas réputés compatibles par défaut. Chaque adaptation reste à valider avant le menu final.</div></section><section class="mini-panel"><div><div class="mini-label">Déjà retenues</div><div class="mini-count">'+kept.length+'</div></div><div class="avatars">'+kept.slice(-4).map(function(item){return '<img data-recipe-image src="'+esc(item.image)+'" alt="" referrerpolicy="no-referrer">';}).join('')+'</div></section></aside></div></main>';
+    }
+    function reviewCard(r) {
+      const decision = decisions[r.id];
+      return '<article class="review-card"><div class="review-photo"><img data-recipe-image src="'+esc(r.image)+'" alt="'+esc(r.title)+'" referrerpolicy="no-referrer" loading="lazy"><div class="review-photo-title"><h3>'+esc(r.title)+'</h3><span class="review-time">'+esc(r.time)+'</span></div></div><div class="review-body"><div class="tag-list">'+pills(r.tags,false)+'</div><p>'+esc(r.adaptation)+'</p><div class="review-footer"><button class="source-link source-button" data-action="open-source" data-url="'+esc(r.url)+'">Voir la source</button><button class="btn-small" data-action="toggle" data-id="'+esc(r.id)+'">'+(decision==='keep'?'Écarter':'Retenir')+'</button></div></div></article>';
+    }
+    function reviewView() {
+      const kept = keptRecipes();
+      const skipped = skippedRecipes();
+      const visible = reviewTab === 'keep' ? kept : skipped;
+      return headerView() + '<main class="shell main"><section class="review-hero"><div class="eyebrow">Shortlist terminée</div><h1>'+kept.length+' idée'+(kept.length>1?'s':'')+' à faire mûrir.</h1><p>Tu as écarté '+skipped.length+' recette'+(skipped.length>1?'s':'')+'. Rien n’a été envoyé dans Drive, dans le Sheet ou dans Keep.</p></section><div class="review-toolbar"><div class="tabs"><button class="tab '+(reviewTab==='keep'?'active':'')+'" data-action="tab" data-tab="keep">Retenues · '+kept.length+'</button><button class="tab '+(reviewTab==='skip'?'active':'')+'" data-action="tab" data-tab="skip">Écartées · '+skipped.length+'</button></div><button class="btn btn-outline" data-action="reset">Recommencer</button></div>'+(visible.length?'<section class="review-grid">'+visible.map(reviewCard).join('')+'</section>':'<div class="empty">Aucune recette dans cette vue pour le moment.</div>')+'<section class="next-step"><h2>Et ensuite ?</h2><p>Nestor assemble la shortlist en 5 dîners + 2 déjeuners pour 2, en vérifiant les féculents, les temps et les adaptations. Tu valides le menu complet avant toute historisation ou liste de courses. Les fiches retenues pourront alors être conservées dans Knowledge Nestor.</p></section></main>';
+    }
+    function sourceFallbackView() {
+      if (!sourceFallback) return '';
+      return '<div class="source-modal" role="dialog" aria-modal="true" aria-label="Lien de la recette source"><div class="source-dialog"><h2>Ouvrir la recette source</h2><p>Si le nouvel onglet est bloqué, copie ce lien puis colle-le dans ton navigateur.</p><input class="source-url" id="sourceUrl" readonly value="'+esc(sourceFallback)+'" onclick="this.select()" aria-label="URL de la recette source"><div class="source-dialog-actions"><button class="btn btn-keep" data-action="copy-source">Copier le lien</button><a class="source-link" href="'+esc(sourceFallback)+'" target="_blank" rel="noreferrer">Réessayer</a><button class="btn btn-outline" data-action="close-source">Fermer</button></div><p class="source-status">'+(sourceCopied?'Lien copié.':'Tu peux aussi sélectionner le lien manuellement.')+'</p></div></div>';
+    }
+    function openSource(url) {
+      sourceCopied = false;
+      try {
+        const opened = window.open(url, '_blank');
+        if (opened) {
+          opened.opener = null;
+          return;
+        }
+      } catch (error) {
+        // Le panneau de copie prend le relais si le navigateur bloque l’ouverture.
+      }
+      sourceFallback = url;
+      render();
+    }
+    function copySource() {
+      const finish = function(success) {
+        sourceCopied = Boolean(success);
+        render();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(sourceFallback).then(function(){ finish(true); }).catch(function(){ legacyCopy(); });
+      } else {
+        legacyCopy();
+      }
+      function legacyCopy() {
+        const textarea = document.createElement('textarea');
+        textarea.value = sourceFallback;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        let success = false;
+        try { success = document.execCommand('copy'); } catch (error) { success = false; }
+        textarea.remove();
+        finish(success);
+      }
+    }
+    function attachImageFallback(img) {
+      img.addEventListener('error', function() {
+        if (img.dataset.failed || img.dataset.embedding) return;
+        if (img.dataset.embedded) {
+          img.dataset.failed = 'true';
+          return;
+        }
+        img.dataset.embedding = 'true';
+        const originalUrl = img.src;
+        img.style.display = 'none';
+        const fallback = document.createElement('div');
+        fallback.className = 'photo-fallback';
+        fallback.innerHTML = '<strong>Incorporation de la vraie photo…</strong><span>Tentative de téléchargement direct depuis la source.</span>';
+        img.parentElement.appendChild(fallback);
+        fetch(originalUrl, { mode: 'cors', credentials: 'omit' })
+          .then(function(response) {
+            if (!response.ok) throw new Error('Photo HTTP ' + response.status);
+            return response.blob();
+          })
+          .then(function(blob) {
+            if (!blob.type.startsWith('image/')) throw new Error('Réponse non image');
+            return new Promise(function(resolve, reject) {
+              const reader = new FileReader();
+              reader.onload = function(){ resolve(reader.result); };
+              reader.onerror = function(){ reject(reader.error); };
+              reader.readAsDataURL(blob);
+            });
+          })
+          .then(function(dataUrl) {
+            fallback.remove();
+            img.dataset.embedded = 'true';
+            delete img.dataset.embedding;
+            img.src = dataUrl;
+            img.style.display = '';
+          })
+          .catch(function() {
+            img.dataset.failed = 'true';
+            delete img.dataset.embedding;
+            fallback.innerHTML = '<strong>Photo distante bloquée</strong><span>La preview ne peut pas télécharger cette image. La fiche source reste disponible.</span>';
+          });
+      });
+    }
+    function bindDrag() {
+      const card = document.getElementById('card');
+      if (!card) return;
+      let startX = null;
+      let delta = 0;
+      const keepStamp = document.getElementById('keepStamp');
+      const skipStamp = document.getElementById('skipStamp');
+      function resetCard() {
+        startX = null;
+        delta = 0;
+        card.style.transition = 'transform .2s ease, opacity .2s ease';
+        card.style.transform = '';
+        card.style.opacity = '1';
+        keepStamp.style.opacity = '0';
+        skipStamp.style.opacity = '0';
+      }
+      card.addEventListener('pointerdown', function(event) {
+        if (animating || event.target.closest('button,a,input')) return;
+        startX = event.clientX;
+        delta = 0;
+        card.style.transition = 'none';
+        card.setPointerCapture(event.pointerId);
+      });
+      card.addEventListener('pointermove', function(event) {
+        if (startX === null || animating) return;
+        delta = event.clientX - startX;
+        card.style.transform = 'translate('+delta+'px, 0) rotate('+(delta/22)+'deg)';
+        keepStamp.style.opacity = String(Math.max(0, Math.min(1, delta/140)));
+        skipStamp.style.opacity = String(Math.max(0, Math.min(1, -delta/140)));
+      });
+      card.addEventListener('pointerup', function() {
+        if (startX === null || animating) return;
+        startX = null;
+        if (Math.abs(delta) > 100) swipe(delta > 0 ? 'right' : 'left');
+        else resetCard();
+      });
+      card.addEventListener('pointercancel', resetCard);
+    }
+    function render() {
+      app.innerHTML = (finished ? reviewView() : deckView()) + sourceFallbackView();
+      app.querySelectorAll('img[data-recipe-image]').forEach(attachImageFallback);
+      if (!finished) bindDrag();
+    }
+    function swipe(direction) {
+      if (animating || finished) return;
+      animating = true;
+      const card = document.getElementById('card');
+      if (card) {
+        card.style.transition = 'transform .22s ease-in, opacity .22s ease-in';
+        card.style.transform = 'translate('+(direction==='right'?560:-560)+'px, 20px) rotate('+(direction==='right'?18:-18)+'deg)';
+        card.style.opacity = '0';
+      }
+      setTimeout(function() {
+        decisions[recipes[index].id] = direction === 'right' ? 'keep' : 'skip';
+        if (index === recipes.length - 1) finished = true;
+        else index += 1;
+        animating = false;
+        render();
+      }, 220);
+    }
+    function reset() {
+      index = 0;
+      decisions = {};
+      finished = false;
+      reviewTab = 'keep';
+      animating = false;
+      sourceFallback = '';
+      sourceCopied = false;
+      render();
+    }
+    app.addEventListener('click', function(event) {
+      const target = event.target.closest('[data-action]');
+      if (!target) return;
+      const action = target.dataset.action;
+      if (action === 'left') swipe('left');
+      if (action === 'right') swipe('right');
+      if (action === 'reset') reset();
+      if (action === 'open-source') openSource(target.dataset.url);
+      if (action === 'close-source') { sourceFallback = ''; sourceCopied = false; render(); }
+      if (action === 'copy-source') copySource();
+      if (action === 'tab') { reviewTab = target.dataset.tab; render(); }
+      if (action === 'toggle') {
+        const id = target.dataset.id;
+        decisions[id] = decisions[id] === 'keep' ? 'skip' : 'keep';
+        render();
+      }
+    });
+    document.addEventListener('keydown', function(event) {
+      if (finished) return;
+      if (event.key === 'ArrowRight') swipe('right');
+      if (event.key === 'ArrowLeft') swipe('left');
+    });
+    render();
+  </script>
+</body>
+</html>
