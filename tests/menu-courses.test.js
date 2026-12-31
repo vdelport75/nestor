@@ -4,7 +4,7 @@ const vm = require('vm');
 const assert = require('assert');
 
 const file = process.env.NESTOR_CANVAS_PATH || path.join(__dirname, "..", "vibe", "nestor-menu-courses", "CANVAS.md");
-const source = fs.readFileSync(file, 'utf8');
+const source = fs.readFileSync(process.env.NESTOR_CANVAS_PATH || path.join(__dirname, "..", "vibe", "nestor-menu-courses", "CANVAS.md"), 'utf8');
 const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
 const prefix = body.split('function Pill')[0].replace(/^import .*$/gm, '');
 const context = { console };
@@ -12,8 +12,8 @@ vm.createContext(context);
 vm.runInContext(prefix + '\nthis.api = { recipes, extras, makeSlots, chooseRecipes, completeMenuSlots, getMenuValidationError, buildShoppingRows, aggregateShopping, purchaseInfo, generateKeep };', context);
 const api = context.api;
 
-assert.strictEqual(api.recipes.length, 12, '12 recettes attendues');
-assert.strictEqual(api.recipes.filter(recipe => recipe.auto).length, 7, '7 candidates automatiques attendues');
+assert.strictEqual(api.recipes.length, 18, '18 recettes attendues (12 Jow + 6 TheMealDB)');
+assert.strictEqual(api.recipes.filter(recipe => recipe.auto).length, 11, '11 candidates automatiques attendues');
 assert.strictEqual(api.extras.length, 2);
 api.recipes.forEach(recipe => {
   assert(recipe.url.startsWith('https://'), recipe.id);

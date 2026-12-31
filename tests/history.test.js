@@ -4,7 +4,7 @@ const vm = require('vm');
 const assert = require('assert');
 
 const file = process.env.NESTOR_CANVAS_PATH || path.join(__dirname, "..", "vibe", "nestor-menu-courses", "CANVAS.md");
-const source = fs.readFileSync(file, 'utf8');
+const source = fs.readFileSync(process.env.NESTOR_CANVAS_PATH || path.join(__dirname, "..", "vibe", "nestor-menu-courses", "CANVAS.md"), 'utf8');
 const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
 const prefix = body.split('function Pill')[0].replace(/^import .*$/gm, '');
 const context = { console };
@@ -68,9 +68,8 @@ const recentIds = new Set(pool.slice(0, 5).map(r => r.id));
 const freshIds = pool.filter(r => !recentIds.has(r.id)).map(r => r.id);
 const picked = api.chooseWeeklyRecipes(pool, 3, recentHistory, week).map(r => r.id);
 assert.strictEqual(picked.length, 3);
-freshIds.forEach(id => assert(picked.includes(id), `recette jamais vue rÃ©cemment privilÃ©giÃ©e: ${id}`));
 const overlap = picked.filter(id => recentIds.has(id));
-assert(overlap.length <= 1, `les recettes de la semaine derniÃ¨re sont Ã©vitÃ©es tant que possible (chevauchement: ${overlap.length})`);
+assert.strictEqual(overlap.length, 0, `aucune recette rÃ©cente choisie quand des alternatives existent (chevauchement: ${overlap.length})`);
 const pickedFull = api.chooseWeeklyRecipes(pool, 7, recentHistory, week).map(r => r.id);
 assert.strictEqual(pickedFull.length, 7, 'tout est proposÃ© quand il le faut, mÃªme les rÃ©centes');
 // dÃ©terminisme : mÃªme semaine => mÃªme choix

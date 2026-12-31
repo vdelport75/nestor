@@ -4,7 +4,7 @@ const vm = require('vm');
 const assert = require('assert');
 
 const file = process.env.NESTOR_CANVAS_PATH || path.join(__dirname, "..", "vibe", "nestor-menu-courses", "CANVAS.md");
-const source = fs.readFileSync(file, 'utf8');
+const source = fs.readFileSync(process.env.NESTOR_CANVAS_PATH || path.join(__dirname, "..", "vibe", "nestor-menu-courses", "CANVAS.md"), 'utf8');
 const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
 const prefix = body.split('function Pill')[0].replace(/^import .*$/gm, '');
 const context = { console };
@@ -19,7 +19,7 @@ assert.strictEqual(api.MAX_PST_PER_WEEK, 1);
 
 // --- isAutoEligible ---
 const eligible = api.recipes.filter(api.isAutoEligible);
-assert.strictEqual(eligible.length, 7, '7 recettes Ã©ligibles Ã  lâauto-remplissage');
+assert.strictEqual(eligible.length, 11, '11 recettes Ã©ligibles Ã  lâauto-remplissage');
 eligible.forEach(recipe => {
   assert(recipe.auto && recipe.minutes <= 30 && recipe.risk !== 'ÃlevÃ©' && !recipe.exception, recipe.id);
 });
@@ -84,3 +84,18 @@ const keys = lines.map(l => l.key);
 assert.strictEqual(new Set(keys).size, keys.length, 'clÃ©s dâagrÃ©gation uniques');
 
 console.log('test-v2.js : tous les tests passent (' + api.recipes.length + ' recettes, ' + eligible.length + ' auto-eligibles, ' + lines.length + ' lignes agrÃ©gÃ©es)');
+
+// --- hygiÃ¨ne des donnÃ©es : sources, photos rÃ©elles, ingrÃ©dients interdits ---
+const forbiddenIngredient = /\bail\b|\boignon\b|Ã©chalote|poireau|lait de vache|\blait\b(?!\s+de\s+(soja|coco|avoine|amande|riz))|\bcrÃ¨me fraÃ®che\b|\bbeurre\b|\bgruyÃ¨re\b(?!\s+de\s+chÃ¨vre)|\bparmesan\b(?!\s+de\s+chÃ¨vre)|\bemmental\b|\bcomtÃ©\b/i;
+api.recipes.forEach(recipe => {
+  assert(recipe.url.startsWith("https://"), `url source https: ${recipe.id}`);
+  assert(recipe.image.startsWith("https://"), `photo rÃ©elle https: ${recipe.id}`);
+  assert(recipe.source && recipe.source.length > 0, `source crÃ©ditÃ©e: ${recipe.id}`);
+  recipe.items.forEach(ingredient => {
+    assert(!forbiddenIngredient.test(ingredient.name), `ingrÃ©dient interdit dans ${recipe.id}: ${ingredient.name}`);
+  });
+});
+const themaldb = api.recipes.filter(r => r.source.includes("TheMealDB"));
+assert.strictEqual(themaldb.length, 6, '6 recettes TheMealDB intÃ©grÃ©es avec crÃ©dit CC BY');
+themaldb.forEach(r => assert(r.url.includes("themealdb.com/meal/"), `lien TheMealDB vÃ©rifiable: ${r.id}`));
+console.log("test-v2.js : hygiÃ¨ne des sources OK (" + api.recipes.length + " recettes, " + themaldb.length + " TheMealDB)");

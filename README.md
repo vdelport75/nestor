@@ -1,51 +1,51 @@
-# Nestor
+# Nestor : menus & courses
 
-Application franÃ§aise de planification de menus et de courses pour la famille.
+Assistant de planification de repas pour la famille (2 parts par dÃ©faut) :
+gÃ©nÃ©ration d'un menu hebdomadaire (5 dÃ®ners + 2 dÃ©jeuners), liste de courses
+agrÃ©gÃ©e par magasin avec stocks dÃ©duits, export texte pour Google Keep, et
+historique local des menus passÃ©s avec rotation anti-rÃ©pÃ©tition.
 
-## Versions disponibles
+## Contenu
 
-- `index.html` : prototype autonome initial de prÃ©sÃ©lection par swipe. Ouvrir directement dans un navigateur, sans build.
-- `vibe/nestor-menu-courses/CANVAS.md` : version avancÃ©e actuellement utilisÃ©e dans le Canvas Vibe. Elle enchaÃ®ne le swipe, lâassemblage de 5 dÃ®ners et 2 dÃ©jeuners pour 2, la validation globale du menu, le calcul des quantitÃ©s, la gestion des stocks, des magasins, des prix facultatifs et lâexport au format Google Keep.
+- `vibe/nestor-menu-courses/CANVAS.md` â application React mono-fichier (canvas Vibe).
+- `app.html` â build autonome dÃ©ployable tel quel (voir DÃ©ploiement).
+- `tools/build-app-html.js` â rÃ©gÃ©nÃ¨re `app.html` depuis le canvas.
+- `tests/` â tests Node sans dÃ©pendance (`npm test`).
 
-## v3 (0.4.0) : rÃ©invention hebdomadaire et historique local
+## RÃ¨gles mÃ©tier codifiÃ©es
 
-- **Historique local** : chaque menu validÃ© peut Ãªtre mÃ©morisÃ© (case Â« MÃ©moriser ce menu Â», cochÃ©e par dÃ©faut) dans le **localStorage du navigateur uniquement**. Rien nâest envoyÃ© Ã  Drive, Sheets, Keep, Knowledge ou un autre service.
-- **Anti-rÃ©pÃ©tition** : les recettes vues les 2 derniÃ¨res semaines sont Ã©vitÃ©es autant que possible ; une rotation dÃ©terministe par semaine (lundi ISO) fait varier les propositions dâune semaine Ã  lâautre.
-- **Gestion de lâhistorique** : panneau Ã  lâÃ©tape shortlist (semaines prÃ©cÃ©dentes, recettes affichÃ©es), export/import en fichier JSON manuel, effacement en deux clics. PlafonnÃ© Ã  12 semaines.
-- Le calcul de semaine est alignÃ© sur les lundis (ISO), testÃ© aux changements de mois et dâannÃ©e.
+- 5 dÃ®ners + 2 dÃ©jeuners, 2 parts, ajustables.
+- Magasins : CARREFOUR, PICARD (purÃ©e prÃªte), MARCHÃ (fruits/frais).
+- Export Keep : texte brut, sections en MAJUSCULES, une ligne par article,
+  stocks soustraits, aucun prix ni quantitÃ© inventÃ©.
+- Contraintes : pas d'ail/oignon/Ã©chalote/poireau, pas de lait de vache
+  (laits vÃ©gÃ©taux OK, chÃ¨vre/feta tolÃ©rÃ©s), gluten surveillÃ©, fÃ©culents variÃ©s,
+  â¤ 30 min sauf exception explicite, pas d'omelette, max 1 repas PST/semaine.
+- Historique 100 % local (localStorage `nestor.history.v1`) : aucune donnÃ©e
+  envoyÃ©e ailleurs, aucune Ã©criture auto dans Drive/Sheets/Keep.
 
-## AmÃ©liorations de la v2 (qualitÃ©, UX/UI, sÃ©curitÃ©)
+## Source de recettes
 
-- **Robustesse** : `ErrorBoundary` React (Ã©cran dâerreur propre au lieu dâun Ã©cran blanc), bouton de validation testÃ© sur 4 096 scÃ©narios, boutons dâexport qui expliquent toujours pourquoi lâexport est bloquÃ© au lieu dâÃªtre silencieux, focus dÃ©placÃ© sur le contenu Ã  chaque changement dâÃ©tape.
-- **AccessibilitÃ©** : lien Â« Aller au contenu Â», `aria-current="step"` sur les Ã©tapes, `aria-live` sur les statuts, `role="alert"` sur les erreurs, `role="status"` sur les avertissements, `inputMode="decimal"` sur les champs numÃ©riques, focus visible renforcÃ©, respect de `prefers-reduced-motion` (swipe et animations).
-- **SÃ©curitÃ© / confidentialitÃ©** : plus aucun `fetch` CORS ni `FileReader` sur les photos (balise `<img>` directe avec `referrerPolicy="no-referrer"`, chargement paresseux), `rel="noreferrer noopener"` sur les liens externes, aucune donnÃ©e envoyÃ©e automatiquement vers Drive, Sheets, Keep ou tout autre service, aucune donnÃ©e de santÃ© stockÃ©e.
-- **RÃ¨gles mÃ©tier codifiÃ©es** : auto-remplissage limitÃ© aux recettes â¤ 30 min sans exception ni risque Ã©levÃ©, avertissements visibles avant validation (recette en double, fÃ©culent rÃ©pÃ©tÃ© plus de 2 fois, plus dâun repas PST par semaine, repas > 30 min), les recettes dÃ©jÃ  prÃ©vues sont dÃ©sactivÃ©es dans les listes dÃ©roulantes, les quantitÃ©s personnalisÃ©es sont rÃ©initialisÃ©es quand on change une recette ou les parts.
-- **Achats** : gestion des achats minimum en vrac (`minPurchase`, suffixe Â« vrac Â»), agrÃ©gation par magasin + format, export Â« AUCUN ACHAT Â» quand les stocks couvrent tout.
+18 recettes : 12 Jow + 6 [TheMealDB](https://www.themealdb.com) (base ouverte,
+photos rÃ©elles, licence CC BY, attribution affichÃ©e dans l'app). L'API publique
+utilise la clÃ© de test `1` (dÃ©veloppement uniquement) ; une clÃ© supporter est
+requise pour une diffusion publique de l'API.
 
-## Tests
+## DÃ©ploiement
 
-Les tests ne nÃ©cessitent aucune dÃ©pendance externe :
+1. **Canvas Vibe** (recommandÃ©) : ouvrir le canvas Â« Nestor : menus & courses Â»
+   et partager le lien.
+2. **GitHub Pages** : Settings â Pages â branche `main`, racine `/`, puis
+   ouvrir `https://vdelport75.github.io/nestor/app.html`. Chaque push sur
+   `main` redÃ©ploie automatiquement (~1 min).
+3. **Fichier local / hÃ©bergement statique** : ouvrir `app.html` dans un
+   navigateur, ou dÃ©poser le fichier sur Netlify Drop, Vercel, etc.
+   Les CDN (React, Tailwind, Framer Motion) sont chargÃ©s par le navigateur ;
+   les donnÃ©es restent en localStorage.
+
+## DÃ©veloppement
 
 ```bash
-node tests/menu-courses.test.js   # couche donnÃ©es (recettes, agrÃ©gation, stocks, export Keep)
-node tests/click-test.js          # gestionnaire rÃ©el du bouton de validation, 4 096 scÃ©narios
-node tests/quality-v2.test.js     # rÃ¨gles mÃ©tier v2 (Ã©ligibilitÃ© auto, avertissements, vrac, AUCUN ACHAT)
-node tests/headless-flow.test.js  # flux complet simulÃ© de bout en bout (swipe -> menu -> courses -> copie -> historique)
-node tests/history.test.js        # semaines ISO, stockage local, anti-rÃ©pÃ©tition, rotation hebdomadaire
+npm test                          # lance les 5 suites de tests
+node tools/build-app-html.js      # rÃ©gÃ©nÃ¨re app.html depuis le canvas
 ```
-
-Ou :
-
-```bash
-npm test
-```
-
-Ils couvrent les recettes, la mise Ã  lâÃ©chelle des portions, lâagrÃ©gation, la soustraction des stocks, les magasins, lâexport Keep, 4 096 scÃ©narios de shortlist, le gestionnaire rÃ©el du bouton de validation un parcours utilisateur complet simulÃ© sans navigateur, et la couche historique (semaine ISO, anti-rÃ©pÃ©tition, rotation).
-
-## Limites connues
-
-- Les photos proviennent dâURLs distantes ; un navigateur ou une preview peut les bloquer (un repli texte est prÃ©vu). Le lien source reste alors disponible.
-- Aucune donnÃ©e nâest envoyÃ©e automatiquement vers Drive, Sheets, Keep ou un autre service.
-- Les quantitÃ©s explicitement inconnues restent bloquÃ©es avant lâexport et doivent Ãªtre saisies.
-- Aucun prix nâest inventÃ© ; le budget nâapparaÃ®t que si lâutilisateur saisit les prix.
-- La racine GitHub Pages continue de servir lâancien prototype autonome ; la version avancÃ©e est fournie comme source React destinÃ©e au runtime Canvas de Vibe.
