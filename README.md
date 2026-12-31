@@ -1,19 +1,29 @@
 # Nestor
 
-Application française de planification de menus et de courses pour la famille.
+Application franÃ§aise de planification de menus et de courses pour la famille.
 
 ## Versions disponibles
 
-- `index.html` : prototype autonome initial de présélection par swipe. Ouvrir directement dans un navigateur, sans build.
-- `vibe/nestor-menu-courses/CANVAS.md` : version avancée actuellement utilisée dans le Canvas Vibe. Elle enchaîne le swipe, l’assemblage de 5 dîners et 2 déjeuners pour 2, la validation globale du menu, le calcul des quantités, la gestion des stocks, des magasins, des prix facultatifs et l’export au format Google Keep.
+- `index.html` : prototype autonome initial de prÃ©sÃ©lection par swipe. Ouvrir directement dans un navigateur, sans build.
+- `vibe/nestor-menu-courses/CANVAS.md` : version avancÃ©e actuellement utilisÃ©e dans le Canvas Vibe. Elle enchaÃ®ne le swipe, lâassemblage de 5 dÃ®ners et 2 dÃ©jeuners pour 2, la validation globale du menu, le calcul des quantitÃ©s, la gestion des stocks, des magasins, des prix facultatifs et lâexport au format Google Keep.
+
+## AmÃ©liorations de la v2 (qualitÃ©, UX/UI, sÃ©curitÃ©)
+
+- **Robustesse** : `ErrorBoundary` React (Ã©cran dâerreur propre au lieu dâun Ã©cran blanc), bouton de validation testÃ© sur 4 096 scÃ©narios, boutons dâexport qui expliquent toujours pourquoi lâexport est bloquÃ© au lieu dâÃªtre silencieux, focus dÃ©placÃ© sur le contenu Ã  chaque changement dâÃ©tape.
+- **AccessibilitÃ©** : lien Â« Aller au contenu Â», `aria-current="step"` sur les Ã©tapes, `aria-live` sur les statuts, `role="alert"` sur les erreurs, `role="status"` sur les avertissements, `inputMode="decimal"` sur les champs numÃ©riques, focus visible renforcÃ©, respect de `prefers-reduced-motion` (swipe et animations).
+- **SÃ©curitÃ© / confidentialitÃ©** : plus aucun `fetch` CORS ni `FileReader` sur les photos (balise `<img>` directe avec `referrerPolicy="no-referrer"`, chargement paresseux), `rel="noreferrer noopener"` sur les liens externes, aucune donnÃ©e envoyÃ©e automatiquement vers Drive, Sheets, Keep ou tout autre service, aucune donnÃ©e de santÃ© stockÃ©e.
+- **RÃ¨gles mÃ©tier codifiÃ©es** : auto-remplissage limitÃ© aux recettes â¤ 30 min sans exception ni risque Ã©levÃ©, avertissements visibles avant validation (recette en double, fÃ©culent rÃ©pÃ©tÃ© plus de 2 fois, plus dâun repas PST par semaine, repas > 30 min), les recettes dÃ©jÃ  prÃ©vues sont dÃ©sactivÃ©es dans les listes dÃ©roulantes, les quantitÃ©s personnalisÃ©es sont rÃ©initialisÃ©es quand on change une recette ou les parts.
+- **Achats** : gestion des achats minimum en vrac (`minPurchase`, suffixe Â« vrac Â»), agrÃ©gation par magasin + format, export Â« AUCUN ACHAT Â» quand les stocks couvrent tout.
 
 ## Tests
 
-Les tests ne nécessitent aucune dépendance externe :
+Les tests ne nÃ©cessitent aucune dÃ©pendance externe :
 
 ```bash
-node tests/menu-courses.test.js
-node tests/click-test.js
+node tests/menu-courses.test.js   # couche donnÃ©es (recettes, agrÃ©gation, stocks, export Keep)
+node tests/click-test.js          # gestionnaire rÃ©el du bouton de validation, 4 096 scÃ©narios
+node tests/quality-v2.test.js     # rÃ¨gles mÃ©tier v2 (Ã©ligibilitÃ© auto, avertissements, vrac, AUCUN ACHAT)
+node tests/headless-flow.test.js  # flux complet simulÃ© de bout en bout (swipe -> menu -> courses -> copie)
 ```
 
 Ou :
@@ -22,12 +32,12 @@ Ou :
 npm test
 ```
 
-Ils couvrent les recettes, la mise à l’échelle des portions, l’agrégation, la soustraction des stocks, les magasins, l’export Keep, 4 096 scénarios de shortlist et le gestionnaire réel du bouton de validation.
+Ils couvrent les recettes, la mise Ã  lâÃ©chelle des portions, lâagrÃ©gation, la soustraction des stocks, les magasins, lâexport Keep, 4 096 scÃ©narios de shortlist, le gestionnaire rÃ©el du bouton de validation et un parcours utilisateur complet simulÃ© sans navigateur.
 
 ## Limites connues
 
-- Les photos proviennent d’URLs distantes ; un navigateur ou une preview peut les bloquer pour des raisons de CSP ou de CORS. Le lien source reste alors disponible.
-- Aucune donnée n’est envoyée automatiquement vers Drive, Sheets, Keep ou un autre service.
-- Les quantités explicitement inconnues restent bloquées avant l’export et doivent être saisies.
-- Aucun prix n’est inventé ; le budget n’apparaît que si l’utilisateur saisit les prix.
-- La racine GitHub Pages continue de servir l’ancien prototype autonome ; la version avancée est fournie comme source React destinée au runtime Canvas de Vibe.
+- Les photos proviennent dâURLs distantes ; un navigateur ou une preview peut les bloquer (un repli texte est prÃ©vu). Le lien source reste alors disponible.
+- Aucune donnÃ©e nâest envoyÃ©e automatiquement vers Drive, Sheets, Keep ou un autre service.
+- Les quantitÃ©s explicitement inconnues restent bloquÃ©es avant lâexport et doivent Ãªtre saisies.
+- Aucun prix nâest inventÃ© ; le budget nâapparaÃ®t que si lâutilisateur saisit les prix.
+- La racine GitHub Pages continue de servir lâancien prototype autonome ; la version avancÃ©e est fournie comme source React destinÃ©e au runtime Canvas de Vibe.

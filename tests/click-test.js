@@ -1,8 +1,9 @@
 const fs = require('fs');
+const path = require("path");
 const vm = require('vm');
 const assert = require('assert');
 
-const source = fs.readFileSync(process.env.NESTOR_CANVAS_PATH || require('path').join(__dirname, '..', 'vibe', 'nestor-menu-courses', 'CANVAS.md'), 'utf8');
+const source = fs.readFileSync(process.env.NESTOR_CANVAS_PATH || path.join(__dirname, ".." , "vibe", "nestor-menu-courses", "CANVAS.md"), 'utf8');
 const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
 const prefix = body.split('function Pill')[0].replace(/^import .*$/gm, '');
 const handlerStart = body.indexOf('  function validateMenu() {');
@@ -24,19 +25,20 @@ for (let mask = 0; mask < (1 << context.api.recipes.length); mask += 1) {
   let nextSlots = null;
   let nextStep = null;
   let validated = false;
-  let error = 'non réinitialisée';
+  let error = 'non rÃ©initialisÃ©e';
   context.slots = slots;
   context.setSlots = value => { nextSlots = value; };
   context.setStep = value => { nextStep = value; };
   context.setMenuValidated = value => { validated = value; };
   context.setMenuError = value => { error = value; };
+  context.setCopyStatus = () => {};
 
   context.validateMenu();
 
-  assert.strictEqual(nextStep, 'courses', `La shortlist ${mask} ne change pas d’écran: ${error}`);
-  assert.strictEqual(validated, true, `La shortlist ${mask} n’est pas validée`);
+  assert.strictEqual(nextStep, 'courses', `La shortlist ${mask} ne change pas dâÃ©cran: ${error}`);
+  assert.strictEqual(validated, true, `La shortlist ${mask} nâest pas validÃ©e`);
   assert.strictEqual(error, '', `La shortlist ${mask} conserve une erreur`);
-  assert.strictEqual(nextSlots.filter(slot => slot.recipeId).length, 7, `La shortlist ${mask} reste incomplète`);
+  assert.strictEqual(nextSlots.filter(slot => slot.recipeId).length, 7, `La shortlist ${mask} reste incomplÃ¨te`);
   tested += 1;
 }
 
@@ -47,8 +49,9 @@ context.setSlots = () => {};
 context.setStep = value => { emptyStep = value; };
 context.setMenuValidated = () => {};
 context.setMenuError = value => { emptyError = value; };
+context.setCopyStatus = () => {};
 context.validateMenu();
-assert.strictEqual(emptyStep, null, 'Un menu de zéro repas ne doit pas ouvrir les courses');
-assert.match(emptyError, /au moins un repas/, 'Le cas zéro repas doit afficher une erreur explicite');
+assert.strictEqual(emptyStep, null, 'Un menu de zÃ©ro repas ne doit pas ouvrir les courses');
+assert.match(emptyError, /au moins un repas/, 'Le cas zÃ©ro repas doit afficher une erreur explicite');
 
-console.log(JSON.stringify({ exactClickHandlerScenarios: tested, emptyMenuBlockedWithVisibleError: true, status: 'Le gestionnaire ouvre bien les courses dans tous les scénarios testés' }, null, 2));
+console.log(JSON.stringify({ exactClickHandlerScenarios: tested, emptyMenuBlockedWithVisibleError: true, status: 'Le gestionnaire ouvre bien les courses dans tous les scÃ©narios testÃ©s' }, null, 2));
