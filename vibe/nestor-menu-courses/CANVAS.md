@@ -1640,6 +1640,27 @@ function AppContent() {
         <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5 sm:py-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start"><div><p className="text-sm font-bold uppercase tracking-[0.18em] text-[#b45f36]">Étape 3 · Les courses</p><h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Ta liste, magasin par magasin.</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-[#617068]">Les quantités sources sont mises à l’échelle des parts. Les formats d’achat sont indicatifs. Renseigne les stocks réels, ajuste les magasins et complète les quantités signalées.</p></div><button type="button" onClick={() => { setStep("menu"); setMenuValidated(false); }} className="shrink-0 rounded-full border border-[#d8ddd3] bg-white px-5 py-2.5 text-sm font-bold">Modifier le menu</button></div>
 
+          <section className="mt-6 rounded-3xl border border-[#e1e5db] bg-white p-5 shadow-sm">
+            <h2 className="font-extrabold">Menus de la semaine · pourquoi ces courses</h2>
+            <p className="mt-1 text-sm leading-6 text-[#617068]">{slots.filter(slot => getRecipe(slot.recipeId)).length} repas prévus. Chaque achat de la liste sert à l’un de ces repas.</p>
+            <ul className="mt-4 space-y-3">
+              {slots.map(slot => {
+                const recipe = getRecipe(slot.recipeId);
+                if (!recipe) return null;
+                const open = Boolean(openDetails[recipe.id]);
+                return (
+                  <li key={slot.id} className="rounded-2xl bg-[#f5f6f1] p-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div><p className="text-[11px] font-black uppercase tracking-wider text-[#b45f36]">{slot.type} · {slot.label}</p><p className="mt-0.5 text-sm font-extrabold">{recipe.title} · {slot.servings} part{slot.servings > 1 ? "s" : ""}</p></div>
+                      <button type="button" onClick={() => setOpenDetails(previous => ({ ...previous, [recipe.id]: !previous[recipe.id] }))} aria-expanded={open} className="rounded-full border border-[#d8ddd3] bg-white px-3 py-1.5 text-xs font-bold text-[#425348]">{open ? "Masquer la recette" : "Voir la recette"}</button>
+                    </div>
+                    {open && <div className="mt-3 max-h-72 overflow-y-auto rounded-2xl bg-white p-3"><RecipeDetails recipe={recipe} /></div>}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
           {sourceMissingRows.length > 0 && <section id="quantites-manquantes" tabIndex={-1} className={`mt-6 rounded-3xl border p-4 outline-none sm:p-5 ${missingRows.length > 0 ? "border-[#e4c9bd] bg-[#fff7f3]" : "border-[#9fc4ae] bg-[#eef6f0]"}`}><h2 className={`font-extrabold ${missingRows.length > 0 ? "text-[#8b5545]" : "text-[#2f6652]"}`}>{missingRows.length > 0 ? `À compléter avant l’export (${missingRows.length})` : "Quantités complétées"}</h2><p className={`mt-1 text-sm leading-6 ${missingRows.length > 0 ? "text-[#8b6a5d]" : "text-[#2f6652]"}`}>{missingRows.length > 0 ? <span>La source ne donne pas de quantité pour ces lignes et Nestor n’en invente jamais : indique le <strong>total à acheter pour la semaine</strong> (mets 0 si tu as déjà le stock). L’export vers Keep reste bloqué tant qu’une ligne est vide.</span> : <span>Toutes les lignes sans quantité source sont renseignées : tu peux copier la liste.</span>}</p><div className="mt-4 space-y-3">{sourceMissingRows.map(row => <div key={row.rowKey} className="rounded-2xl bg-white p-4"><div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_170px] sm:items-center"><div><p className="text-sm font-extrabold">{row.ingredient.name}</p><p className="mt-1 text-xs text-[#7b867e]">{row.slotLabel} · {row.recipeTitle}</p><p className="mt-2 text-xs leading-5 text-[#8b6a5d]">{row.ingredient.note}</p></div><label className="text-xs font-bold">Quantité pour la semaine<div className="mt-1 flex items-center gap-2"><input type="text" inputMode="decimal" placeholder="ex. 200 ou 0" value={customQuantities[row.rowKey] || ""} onChange={event => setCustomQuantities(previous => ({ ...previous, [row.rowKey]: event.target.value }))} className="w-full rounded-xl border border-[#e4c9bd] px-3 py-3 text-base sm:py-2 sm:text-sm" /><span className="shrink-0 text-sm font-semibold">{row.ingredient.unit}</span></div></label></div></div>)}</div></section>}
 
           <section className="mt-6 rounded-3xl border border-[#e1e5db] bg-white p-5">

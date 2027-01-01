@@ -105,3 +105,8 @@ assert(source.includes("translatedSourceUrl"), "helper translatedSourceUrl prés
 assert(source.includes("translate.goog"), "proxy Google Translate utilisé pour ouvrir la fiche source en FR");
 assert(source.includes("(FR)"), "libellés des liens source marqués (FR)");
 console.log("test-v2.js : lien source traduit en FR OK");
+
+// --- rappel des menus en haut de l’étape courses ---
+assert(source.includes("Menus de la semaine · pourquoi ces courses"), "section récap des menus présente à l’étape 3");
+assert(/Étape 3[\s\S]{0,4000}Menus de la semaine/.test(source), "le récap des menus est bien placé au début de l’étape courses");
+console.log("test-v2.js : récap des menus à l’étape courses OK");
