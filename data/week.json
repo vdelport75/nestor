@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T10:44:12.353Z",
+  "generatedAt": "2027-01-01T11:15:32.810Z",
   "weekStart": "2027-01-04",
-  "source": "embedded",
+  "source": "spoonacular",
   "dinners": 5,
   "lunches": 2,
   "meals": [
@@ -157,50 +157,271 @@
       "slot": "dinner"
     },
     {
-      "id": "galette-complete",
-      "title": "Galette complète",
-      "image": "https://static.jow.fr/1024x1024/recipes/W40exe5YldaZmA.jpg",
-      "readyInMinutes": 8,
-      "servings": 1,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "4,8/5",
-      "reviews": "4 495 notes",
-      "reviewsCount": 4495,
-      "sourceUrl": "https://jow.fr/recipes/galette-complete-81pfd91j1lkg00ws06qy",
-      "credit": "Jow",
+      "id": "sp-982371",
+      "title": "Instant Pot Quinoa Grain Bowl",
+      "image": "https://img.spoonacular.com/recipes/982371-312x231.jpg",
+      "readyInMinutes": 13,
+      "servings": 4,
+      "spoonacularScore": 96.3,
+      "aggregateLikes": 1,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.pinkwhen.com/instant-pot-quinoa-grain-bowl/",
+      "credit": "Jen West",
       "license": "",
       "ingredients": [
         {
-          "name": "Galette bretonne",
-          "original": "1 galette Galette bretonne",
-          "amount": 1,
-          "unit": "galette"
+          "name": "avocado",
+          "original": "½ ripe avocado sliced",
+          "amount": 0.5,
+          "unit": ""
         },
         {
-          "name": "Œuf",
-          "original": "1 œuf Œuf",
-          "amount": 1,
-          "unit": "œuf"
+          "name": "broccoli",
+          "original": "1 cup chopped broccoli",
+          "amount": 240,
+          "unit": "ml"
         },
         {
-          "name": "Jambon blanc",
-          "original": "1 tranche Jambon blanc",
-          "amount": 1,
-          "unit": "tranche"
+          "name": "rainbow cherry tomatoes",
+          "original": "fresh rainbow cherry tomatoes sliced",
+          "amount": 4,
+          "unit": "servings"
         },
         {
-          "name": "Fromage râpé",
-          "original": "30 g Fromage râpé",
-          "amount": 30,
-          "unit": "g"
+          "name": "clementine",
+          "original": "1 clementine peeled",
+          "amount": 1,
+          "unit": ""
+        },
+        {
+          "name": "kale",
+          "original": "2 cups of chopped kale",
+          "amount": 480,
+          "unit": "ml"
+        },
+        {
+          "name": "quinoa",
+          "original": "2 cups quinoa",
+          "amount": 480,
+          "unit": "ml"
+        },
+        {
+          "name": "salt and pepper",
+          "original": "salt and pepper to taste",
+          "amount": 4,
+          "unit": "servings"
+        },
+        {
+          "name": "baby brussell sprouts",
+          "original": "1 cup baby brussell sprouts",
+          "amount": 240,
+          "unit": "ml"
+        },
+        {
+          "name": "stock",
+          "original": "2 cups stock or broth",
+          "amount": 480,
+          "unit": "ml"
         }
       ],
-      "instructions": [],
+      "instructions": [
+        "Rinse and drain the quinoa to remove the bitter and sometimes mildly soapy taste that can linger if not rinsed.",
+        "Combine the quinoa, stock and seasonings in the Instant Pot together and then twist to lock the lid shut. Set the pot to Manual for 1 minute.",
+        "At the end of the cook time, let the pot to natural pressure release for 10 minutes before carefully releasing the remaining pressure.",
+        "Fluff the cooked quinoa with a fork. Now you have Instant Pot Quinoa!",
+        "Add fruits and vegetables over a scoop of cooked quinoa and make an amazing quinoa grain bowl."
+      ],
       "dishTypes": [
-        "galette",
-        "dépannage",
-        "signature"
+        "lunch",
+        "main course",
+        "main dish",
+        "dinner"
+      ],
+      "flags": [
+        "végétarien",
+        "vegan"
+      ],
+      "gluten": false,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "sp-1095791",
+      "title": "Quinoa Vegetable Salad",
+      "image": "https://img.spoonacular.com/recipes/1095791-312x231.jpg",
+      "readyInMinutes": 30,
+      "servings": 2,
+      "spoonacularScore": 93.7,
+      "aggregateLikes": 1,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/GF3WXNG2/quinoa-salad-with-summer-veggies",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "quinoa",
+          "original": "150 grams uncooked quinoa",
+          "amount": 150,
+          "unit": "grams"
+        },
+        {
+          "name": "iceberg lettuce",
+          "original": "1 medium size iceberg lettuce",
+          "amount": 1,
+          "unit": "medium size"
+        },
+        {
+          "name": "tomatoes",
+          "original": "1-2 medium size red tomatoes",
+          "amount": 1,
+          "unit": "medium size"
+        },
+        {
+          "name": "cucumber",
+          "original": "1 medium size fresh cucumber",
+          "amount": 1,
+          "unit": "medium size"
+        },
+        {
+          "name": "peppers",
+          "original": "1-2 medium size green peppers",
+          "amount": 1,
+          "unit": "medium size"
+        },
+        {
+          "name": "carrot",
+          "original": "1 medium size carrot",
+          "amount": 1,
+          "unit": "medium size"
+        },
+        {
+          "name": "olive tapenade",
+          "original": "50 grams olive tapenade",
+          "amount": 50,
+          "unit": "grams"
+        },
+        {
+          "name": "salt and pepper",
+          "original": "salt and pepper",
+          "amount": 2,
+          "unit": "servings"
+        },
+        {
+          "name": "extra virgin olive oil",
+          "original": "2 tablespoons extra virgin olive oil",
+          "amount": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "apple cider vinegar",
+          "original": "2 tablespoons wine or apple cider vinegar",
+          "amount": 30,
+          "unit": "ml"
+        }
+      ],
+      "instructions": [
+        "First, chop the iceberg lettuce and place in a large bowl.Wash and dice the tomatoes, cucumber, green peppers, and carrot into pieces.Ad them to the bowl with chopped lettuce.Prepare quinoa according to package instructions.",
+        "Add the cooked quinoa to the salad bowl.Season with some salt and black pepper.Next, add the olive tapenade, vinegar, and extra virgin olive oil to the bowl and to stir everything very well.",
+        "Serve."
+      ],
+      "dishTypes": [
+        "side dish",
+        "lunch",
+        "main course",
+        "salad",
+        "main dish",
+        "dinner"
+      ],
+      "flags": [],
+      "gluten": false,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "sp-642619",
+      "title": "Feta Encrusted Salmon",
+      "image": "https://img.spoonacular.com/recipes/642619-312x231.jpg",
+      "readyInMinutes": 25,
+      "servings": 4,
+      "spoonacularScore": 93.4,
+      "aggregateLikes": 1,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/PJ28JKQT/fat-free-feta-encrusted-salmon",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "dill",
+          "original": "1 teaspoon dill (chopped)",
+          "amount": 5,
+          "unit": "ml"
+        },
+        {
+          "name": "feta",
+          "original": "4 oz fat free feta",
+          "amount": 112,
+          "unit": "g"
+        },
+        {
+          "name": "juice of lemon",
+          "original": "juice from 1 lemon",
+          "amount": 1,
+          "unit": ""
+        },
+        {
+          "name": "olive oil",
+          "original": "1 tablespoon olive oil",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "panko",
+          "original": "1 cup Panko (Japanese bread crumbs)",
+          "amount": 240,
+          "unit": "ml"
+        },
+        {
+          "name": "bell pepper",
+          "original": "pepper",
+          "amount": 4,
+          "unit": "servings"
+        },
+        {
+          "name": "salmon fillets",
+          "original": "4 6 oz. salmon fillets",
+          "amount": 672,
+          "unit": "g"
+        },
+        {
+          "name": "sea salt",
+          "original": "Sea Salt",
+          "amount": 4,
+          "unit": "servings"
+        }
+      ],
+      "instructions": [
+        "Pre-",
+        "Heat oven to 350 FSeason each salmon filet with sea salt and pepper",
+        "Place on a greased sheet tray",
+        "Combine olive oil, lemon juice, Panko and chopped dill in a bowl",
+        "Fold Feta Crumbles into breadcrumb mixture",
+        "Carefully coat the top of each salmon filet with the breadcrumb mixture",
+        "Bake in the oven for 8-10 minutes until topping becomes golden brown",
+        "Serve over couscous with a sprig of dill and fresh lemon"
+      ],
+      "dishTypes": [
+        "lunch",
+        "main course",
+        "main dish",
+        "dinner"
       ],
       "flags": [
         "gluten"
@@ -211,268 +432,178 @@
       "slot": "dinner"
     },
     {
-      "id": "poulet-legumes-verts",
-      "title": "Poulet & poêlée de légumes verts",
-      "image": "https://static.jow.fr/1024x1024/recipes/eYprBR1JrRtUsw.jpg",
-      "readyInMinutes": 17,
+      "id": "sp-637162",
+      "title": "Carrot and Cabbage Salad With Coriander+cumin Dry Rub",
+      "image": "https://img.spoonacular.com/recipes/637162-312x231.jpg",
+      "readyInMinutes": 25,
       "servings": 1,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "4,4/5",
-      "reviews": "259 notes",
-      "reviewsCount": 259,
-      "sourceUrl": "https://jow.fr/recipes/poulet-et-poelee-de-legumes-verts-8nplly4cg5xf70hj0hr6",
-      "credit": "Jow",
-      "license": "",
+      "spoonacularScore": 96.4,
+      "aggregateLikes": 4,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/MB7NYM87/carrot-and-cabbage-salad-with-coriandercumin-dry-rub",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
       "ingredients": [
         {
-          "name": "Poulet (escalope)",
-          "original": "1 escalope Poulet (escalope)",
-          "amount": 1,
-          "unit": "escalope"
-        },
-        {
-          "name": "Courgette",
-          "original": "100 g Courgette",
-          "amount": 100,
-          "unit": "g"
-        },
-        {
-          "name": "Petits pois surgelés",
-          "original": "100 g Petits pois surgelés",
-          "amount": 100,
-          "unit": "g"
-        },
-        {
-          "name": "Artichauts marinés",
-          "original": "50 g Artichauts marinés",
-          "amount": 50,
-          "unit": "g"
-        },
-        {
-          "name": "Basilic frais",
-          "original": "2 brins Basilic frais",
-          "amount": 2,
-          "unit": "brins"
-        },
-        {
-          "name": "Féculent au choix",
-          "original": "g Féculent au choix",
-          "amount": null,
-          "unit": "g"
-        },
-        {
-          "name": "Sauce simple au choix",
-          "original": "format Sauce simple au choix",
-          "amount": null,
-          "unit": "format"
-        }
-      ],
-      "instructions": [],
-      "dishTypes": [
-        "poulet",
-        "légumes",
-        "rapide"
-      ],
-      "flags": [],
-      "gluten": false,
-      "pst": false,
-      "isSignature": false,
-      "slot": "dinner"
-    },
-    {
-      "id": "curry-courgettes-riz",
-      "title": "Curry de courgettes & riz",
-      "image": "https://static.jow.fr/1024x1024/recipes/gYxrOwNXH1IiKw.jpg",
-      "readyInMinutes": 19,
-      "servings": 1,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "4,5/5",
-      "reviews": "1 379 notes",
-      "reviewsCount": 1379,
-      "sourceUrl": "https://jow.fr/recipes/curry-de-courgettes-et-riz-901oeplgfupc02s40wii",
-      "credit": "Jow",
-      "license": "",
-      "ingredients": [
-        {
-          "name": "Courgette",
-          "original": "1 courgette Courgette",
-          "amount": 1,
-          "unit": "courgette"
-        },
-        {
-          "name": "Riz",
-          "original": "70 g Riz",
-          "amount": 70,
-          "unit": "g"
-        },
-        {
-          "name": "Curry en poudre",
-          "original": "0.5 càc Curry en poudre",
-          "amount": 0.5,
-          "unit": "càc"
-        },
-        {
-          "name": "Lait de coco",
-          "original": "50 ml Lait de coco",
-          "amount": 50,
+          "name": "carrots",
+          "original": "1 1/2 cups of carrots",
+          "amount": 360,
           "unit": "ml"
         },
         {
-          "name": "Cacahuètes",
-          "original": "10 g Cacahuètes",
+          "name": "cumin seed powder",
+          "original": "1/2 tsp cumin seed powder",
+          "amount": 2.5,
+          "unit": "ml"
+        },
+        {
+          "name": "coriander",
+          "original": "1 bunch of fresh coriander",
+          "amount": 1,
+          "unit": "bunch"
+        },
+        {
+          "name": "cabbage",
+          "original": "3/4 cup green cabbage",
+          "amount": 180,
+          "unit": "ml"
+        },
+        {
+          "name": "ground coriander",
+          "original": "1/2 tsp ground coriander",
+          "amount": 2.5,
+          "unit": "ml"
+        },
+        {
+          "name": "juice of lime",
+          "original": "1 Juice of lime",
+          "amount": 1,
+          "unit": ""
+        },
+        {
+          "name": "olive oil",
+          "original": "1 teaspoon of olive oil",
+          "amount": 5,
+          "unit": "ml"
+        },
+        {
+          "name": "cabbage",
+          "original": "3/4 cup red cabbage",
+          "amount": 180,
+          "unit": "ml"
+        },
+        {
+          "name": "sunflower seeds",
+          "original": "2 teaspoons of sunflower seeds",
           "amount": 10,
-          "unit": "g"
-        },
-        {
-          "name": "Menthe fraîche",
-          "original": "0.1 bouquet Menthe fraîche",
-          "amount": 0.1,
-          "unit": "bouquet"
-        },
-        {
-          "name": "Tofu ferme",
-          "original": "g Tofu ferme",
-          "amount": null,
-          "unit": "g"
+          "unit": "ml"
         }
       ],
-      "instructions": [],
-      "dishTypes": [
-        "base validée",
-        "curry",
-        "riz limité"
+      "instructions": [
+        "Chop up the carrots and the cabbage into slivers of roughly the same size.",
+        "Add the ground coriander, cumin seed, lime juice, and olive oil and massage it into the veggies.",
+        "Add the fresh coriander and sunflower seeds on top.Leave aside for a couple of hours for the spices to seep into the veggies for added flavor."
       ],
-      "flags": [],
-      "gluten": false,
-      "pst": false,
-      "isSignature": false,
-      "slot": "dinner"
-    },
-    {
-      "id": "soupe-betterave",
-      "title": "Soupe de betterave (bortsch express)",
-      "image": "https://www.themealdb.com/images/media/meals/zadvgb1699012544.jpg",
-      "readyInMinutes": 25,
-      "servings": 4,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "—",
-      "reviews": "source ouverte",
-      "reviewsCount": 0,
-      "sourceUrl": "https://www.themealdb.com/meal/53078",
-      "credit": "TheMealDB (CC BY)",
-      "license": "",
-      "ingredients": [
-        {
-          "name": "Betterave crue",
-          "original": "3 pièce Betterave crue",
-          "amount": 3,
-          "unit": "pièce"
-        },
-        {
-          "name": "Pommes de terre",
-          "original": "3 pièce Pommes de terre",
-          "amount": 3,
-          "unit": "pièce"
-        },
-        {
-          "name": "Haricots blancs en boîte",
-          "original": "400 g Haricots blancs en boîte",
-          "amount": 400,
-          "unit": "g"
-        },
-        {
-          "name": "Bouillon de volaille",
-          "original": "1 cube Bouillon de volaille",
-          "amount": 1,
-          "unit": "cube"
-        },
-        {
-          "name": "Huile d’olive",
-          "original": "4 càs Huile d’olive",
-          "amount": 4,
-          "unit": "càs"
-        },
-        {
-          "name": "Aneth frais",
-          "original": "1 bouquet Aneth frais",
-          "amount": 1,
-          "unit": "bouquet"
-        }
-      ],
-      "instructions": [],
       "dishTypes": [
-        "soupe",
+        "side dish",
+        "antipasti",
+        "salad",
+        "starter",
+        "snack",
+        "appetizer",
+        "antipasto",
+        "hor d'oeuvre"
+      ],
+      "flags": [
         "végétarien",
-        "TheMealDB"
+        "vegan"
       ],
-      "flags": [],
       "gluten": false,
       "pst": false,
       "isSignature": false,
       "slot": "lunch"
     },
     {
-      "id": "cabillaud-moutarde",
-      "title": "Cabillaud, écrasé & sauce moutarde",
-      "image": "https://static.jow.fr/1024x1024/recipes/sfZR9MyBF06iPA.jpg",
-      "readyInMinutes": 27,
-      "servings": 1,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "4,6/5",
-      "reviews": "239 notes",
-      "reviewsCount": 239,
-      "sourceUrl": "https://jow.fr/recipes/ecrase-de-pommes-de-terre-et-cabillaud-sauce-moutarde-8q6kifzlc0wi9yb103q1",
-      "credit": "Jow",
-      "license": "",
+      "id": "sp-642346",
+      "title": "Egyptain Cauliflower Side Salad",
+      "image": "https://img.spoonacular.com/recipes/642346-312x231.jpg",
+      "readyInMinutes": 25,
+      "servings": 2,
+      "spoonacularScore": 93.6,
+      "aggregateLikes": 3,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/C32D4Y44/egyptain-cauliflower-salad",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
       "ingredients": [
         {
-          "name": "Pommes de terre",
-          "original": "250 g Pommes de terre",
-          "amount": 250,
-          "unit": "g"
-        },
-        {
-          "name": "Cabillaud",
-          "original": "1 filet Cabillaud",
+          "name": "cauliflower",
+          "original": "1 small cauliflower",
           "amount": 1,
-          "unit": "filet"
+          "unit": "small"
         },
         {
-          "name": "Moutarde à l’ancienne",
-          "original": "1 càs Moutarde à l’ancienne",
-          "amount": 1,
-          "unit": "càs"
-        },
-        {
-          "name": "Crème de soja",
-          "original": "50 ml Crème de soja",
-          "amount": 50,
+          "name": "cumin",
+          "original": "1 teaspoon cumin",
+          "amount": 5,
           "unit": "ml"
         },
         {
-          "name": "Citron",
-          "original": "citron Citron",
-          "amount": null,
-          "unit": "citron"
+          "name": "parsley",
+          "original": "chopped fresh parsley",
+          "amount": 2,
+          "unit": "servings"
         },
         {
-          "name": "Persil frais",
-          "original": "0.1 bouquet Persil frais",
-          "amount": 0.1,
-          "unit": "bouquet"
+          "name": "lemon juice",
+          "original": "1 tablespoon lemon juice",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "olive oil",
+          "original": "Olive oil for drizzling",
+          "amount": 2,
+          "unit": "servings"
+        },
+        {
+          "name": "bell pepper",
+          "original": "pepper",
+          "amount": 2,
+          "unit": "servings"
+        },
+        {
+          "name": "salt",
+          "original": "Salt",
+          "amount": 2,
+          "unit": "servings"
         }
       ],
-      "instructions": [],
-      "dishTypes": [
-        "poisson",
-        "sauce",
-        "à adapter"
+      "instructions": [
+        "Separate the cauliflower into medium sized pieces.Steam in a steamer (if you don't have a steamer you can boil the cauliflower whole in water and then cut it into pieces).",
+        "Place in a bowl.",
+        "Mix the olive oil, cumin, lemon juice and salt and pepper.",
+        "Pour over the cauliflower and mix.",
+        "Garnish with parsley."
       ],
-      "flags": [],
+      "dishTypes": [
+        "side dish",
+        "antipasti",
+        "salad",
+        "starter",
+        "snack",
+        "appetizer",
+        "antipasto",
+        "hor d'oeuvre"
+      ],
+      "flags": [
+        "végétarien",
+        "vegan"
+      ],
       "gluten": false,
       "pst": false,
       "isSignature": false,
@@ -481,611 +612,819 @@
   ],
   "pool": [
     {
-      "id": "galette-poulet",
-      "title": "Galette complète au blanc de poulet",
-      "image": "https://static.jow.fr/1024x1024/recipes/dCzW0PjSdbtN9w.jpg",
-      "readyInMinutes": 8,
-      "servings": 1,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "4,8/5",
-      "reviews": "642 notes",
-      "reviewsCount": 642,
-      "sourceUrl": "https://jow.fr/recipes/galette-complete-au-blanc-de-poulet-8xqlk0fz7pg003h608na",
-      "credit": "Jow",
-      "license": "",
-      "ingredients": [
-        {
-          "name": "Galette bretonne",
-          "original": "1 galette Galette bretonne",
-          "amount": 1,
-          "unit": "galette"
-        },
-        {
-          "name": "Blanc de poulet",
-          "original": "1 tranche Blanc de poulet",
-          "amount": 1,
-          "unit": "tranche"
-        },
-        {
-          "name": "Œuf",
-          "original": "1 œuf Œuf",
-          "amount": 1,
-          "unit": "œuf"
-        },
-        {
-          "name": "Fromage râpé",
-          "original": "30 g Fromage râpé",
-          "amount": 30,
-          "unit": "g"
-        }
-      ],
-      "instructions": [],
-      "dishTypes": [
-        "galette",
-        "dépannage",
-        "rapide"
-      ],
-      "flags": [
-        "gluten"
-      ],
-      "gluten": true,
-      "pst": false,
-      "isSignature": false,
-      "slot": "dinner"
-    },
-    {
-      "id": "crevettes-courgettes",
-      "title": "Riz cantonais, crevettes & courgettes",
-      "image": "https://static.jow.fr/1024x1024/recipes/O2YXVaRzoJVZuw.jpg",
-      "readyInMinutes": 15,
-      "servings": 1,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "4,5/5",
-      "reviews": "484 notes",
-      "reviewsCount": 484,
-      "sourceUrl": "https://jow.fr/recipes/riz-cantonais-crevettes-et-courgettes-8ztl7xvuffdc02y7116k",
-      "credit": "Jow",
-      "license": "",
-      "ingredients": [
-        {
-          "name": "Quinoa",
-          "original": "g Quinoa",
-          "amount": null,
-          "unit": "g"
-        },
-        {
-          "name": "Crevettes cuites",
-          "original": "80 g Crevettes cuites",
-          "amount": 80,
-          "unit": "g"
-        },
-        {
-          "name": "Courgette",
-          "original": "1 courgette Courgette",
-          "amount": 1,
-          "unit": "courgette"
-        },
-        {
-          "name": "Sauce soja sucrée",
-          "original": "1 càs Sauce soja sucrée",
-          "amount": 1,
-          "unit": "càs"
-        },
-        {
-          "name": "Graines de sésame",
-          "original": "1 càc Graines de sésame",
-          "amount": 1,
-          "unit": "càc"
-        }
-      ],
-      "instructions": [],
-      "dishTypes": [
-        "base validée",
-        "crevettes",
-        "quinoa"
-      ],
-      "flags": [
-        "gluten"
-      ],
-      "gluten": true,
-      "pst": false,
-      "isSignature": false,
-      "slot": "dinner"
-    },
-    {
-      "id": "soupe-nouilles-saumon",
-      "title": "Soupe de nouilles de riz au saumon",
-      "image": "https://www.themealdb.com/images/media/meals/ikizdm1763760862.jpg",
-      "readyInMinutes": 15,
+      "id": "sp-1098387",
+      "title": "Quinoa Salad with Barberries & Nuts",
+      "image": "https://img.spoonacular.com/recipes/1098387-312x231.jpg",
+      "readyInMinutes": 30,
       "servings": 4,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "—",
-      "reviews": "source ouverte",
+      "spoonacularScore": 92.1,
+      "aggregateLikes": 9,
+      "rating": null,
+      "reviews": null,
       "reviewsCount": 0,
-      "sourceUrl": "https://www.themealdb.com/meal/53234",
-      "credit": "TheMealDB (CC BY)",
-      "license": "",
+      "sourceUrl": "https://www.foodista.com/recipe/PBQJCDDG/quinoa-salad-with-barberries-nuts",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
       "ingredients": [
         {
-          "name": "Bouillon liquide",
-          "original": "1000 ml Bouillon liquide",
-          "amount": 1000,
-          "unit": "ml"
-        },
-        {
-          "name": "Pâte de curry rouge thaï",
-          "original": "30 g Pâte de curry rouge thaï",
-          "amount": 30,
-          "unit": "g"
-        },
-        {
-          "name": "Nouilles de riz",
-          "original": "100 g Nouilles de riz",
-          "amount": 100,
-          "unit": "g"
-        },
-        {
-          "name": "Champignons shiitake",
-          "original": "150 g Champignons shiitake",
-          "amount": 150,
-          "unit": "g"
-        },
-        {
-          "name": "Maïs doux",
-          "original": "125 g Maïs doux",
-          "amount": 125,
-          "unit": "g"
-        },
-        {
-          "name": "Saumon frais",
-          "original": "2 pavé Saumon frais",
-          "amount": 2,
-          "unit": "pavé"
-        },
-        {
-          "name": "Citron vert",
-          "original": "2 citron vert Citron vert",
-          "amount": 2,
-          "unit": "citron vert"
-        },
-        {
-          "name": "Sauce soja",
-          "original": "15 ml Sauce soja",
-          "amount": 15,
-          "unit": "ml"
-        },
-        {
-          "name": "Sucre roux",
-          "original": "1 pincée Sucre roux",
-          "amount": 1,
-          "unit": "pincée"
-        },
-        {
-          "name": "Coriandre fraîche",
-          "original": "1 bouquet Coriandre fraîche",
-          "amount": 1,
-          "unit": "bouquet"
-        }
-      ],
-      "instructions": [],
-      "dishTypes": [
-        "soupe",
-        "saumon",
-        "asiatique",
-        "TheMealDB"
-      ],
-      "flags": [
-        "gluten"
-      ],
-      "gluten": true,
-      "pst": false,
-      "isSignature": false,
-      "slot": "dinner"
-    },
-    {
-      "id": "one-pot-rigatoni",
-      "title": "One pot de rigatoni à l’arrabbiata",
-      "image": "https://static.jow.fr/1024x1024/recipes/34rOJDgBv4gcvQ.jpg",
-      "readyInMinutes": 19,
-      "servings": 1,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "4,4/5",
-      "reviews": "273 notes",
-      "reviewsCount": 273,
-      "sourceUrl": "https://jow.fr/recipes/one-pot-de-rigatoni-a-l-arrabbiata-8xtd9k6sb1mo03ey1615",
-      "credit": "Jow",
-      "license": "",
-      "ingredients": [
-        {
-          "name": "Rigatoni",
-          "original": "100 g Rigatoni",
-          "amount": 100,
-          "unit": "g"
-        },
-        {
-          "name": "Petits pois surgelés",
-          "original": "70 g Petits pois surgelés",
-          "amount": 70,
-          "unit": "g"
-        },
-        {
-          "name": "Sauce arrabbiata",
-          "original": "150 g Sauce arrabbiata",
-          "amount": 150,
-          "unit": "g"
-        },
-        {
-          "name": "Crème de soja",
-          "original": "15 ml Crème de soja",
-          "amount": 15,
-          "unit": "ml"
-        },
-        {
-          "name": "Parmesan de chèvre",
-          "original": "40 g Parmesan de chèvre",
-          "amount": 40,
-          "unit": "g"
-        },
-        {
-          "name": "Bouillon de volaille",
-          "original": "0.25 cube Bouillon de volaille",
-          "amount": 0.25,
-          "unit": "cube"
-        }
-      ],
-      "instructions": [],
-      "dishTypes": [
-        "one-pot",
-        "relevé",
-        "à adapter"
-      ],
-      "flags": [
-        "gluten"
-      ],
-      "gluten": true,
-      "pst": false,
-      "isSignature": false,
-      "slot": "dinner"
-    },
-    {
-      "id": "galette-chevre-epinards",
-      "title": "Galette chèvre, épinards & œuf",
-      "image": "https://static.jow.fr/1024x1024/recipes/w00pPpf5J335vg.jpg",
-      "readyInMinutes": 19,
-      "servings": 1,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "4,7/5",
-      "reviews": "17 notes",
-      "reviewsCount": 17,
-      "sourceUrl": "https://jow.fr/recipes/galette-chevre-epinards-et-oeuf-9d3ngcv4mf6f6e7m14h2",
-      "credit": "Jow",
-      "license": "",
-      "ingredients": [
-        {
-          "name": "Galette bretonne",
-          "original": "1 galette Galette bretonne",
-          "amount": 1,
-          "unit": "galette"
-        },
-        {
-          "name": "Chèvre (bûche)",
-          "original": "50 g Chèvre (bûche)",
-          "amount": 50,
-          "unit": "g"
-        },
-        {
-          "name": "Épinards surgelés",
-          "original": "80 g Épinards surgelés",
-          "amount": 80,
-          "unit": "g"
-        },
-        {
-          "name": "Œuf",
-          "original": "1 œuf Œuf",
-          "amount": 1,
-          "unit": "œuf"
-        },
-        {
-          "name": "Crème de soja",
-          "original": "30 ml Crème de soja",
-          "amount": 30,
-          "unit": "ml"
-        }
-      ],
-      "instructions": [],
-      "dishTypes": [
-        "galette",
-        "signature",
-        "à adapter"
-      ],
-      "flags": [
-        "gluten"
-      ],
-      "gluten": true,
-      "pst": false,
-      "isSignature": false,
-      "slot": "dinner"
-    },
-    {
-      "id": "saumon-teriyaki",
-      "title": "Saumon teriyaki au sésame",
-      "image": "https://www.themealdb.com/images/media/meals/xxyupu1468262513.jpg",
-      "readyInMinutes": 20,
-      "servings": 2,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "—",
-      "reviews": "source ouverte",
-      "reviewsCount": 0,
-      "sourceUrl": "https://www.themealdb.com/meal/52773",
-      "credit": "TheMealDB (CC BY)",
-      "license": "",
-      "ingredients": [
-        {
-          "name": "Saumon frais",
-          "original": "450 g Saumon frais",
-          "amount": 450,
-          "unit": "g"
-        },
-        {
-          "name": "Sauce soja",
-          "original": "30 ml Sauce soja",
-          "amount": 30,
-          "unit": "ml"
-        },
-        {
-          "name": "Saké (ou bouillon)",
-          "original": "30 ml Saké (ou bouillon)",
-          "amount": 30,
-          "unit": "ml"
-        },
-        {
-          "name": "Miel",
-          "original": "1 càs Miel",
-          "amount": 1,
-          "unit": "càs"
-        },
-        {
-          "name": "Huile d’olive",
-          "original": "1 càs Huile d’olive",
-          "amount": 1,
-          "unit": "càs"
-        },
-        {
-          "name": "Graines de sésame",
-          "original": "40 g Graines de sésame",
-          "amount": 40,
-          "unit": "g"
-        },
-        {
-          "name": "Féculent au choix",
-          "original": "g Féculent au choix",
-          "amount": null,
-          "unit": "g"
-        }
-      ],
-      "instructions": [],
-      "dishTypes": [
-        "poêle",
-        "saumon",
-        "asiatique",
-        "TheMealDB"
-      ],
-      "flags": [
-        "gluten"
-      ],
-      "gluten": true,
-      "pst": false,
-      "isSignature": false,
-      "slot": "dinner"
-    },
-    {
-      "id": "aubergine-grillee-hummus",
-      "title": "Aubergine grillée façon hummus",
-      "image": "https://www.themealdb.com/images/media/meals/zub3s91764110535.jpg",
-      "readyInMinutes": 20,
-      "servings": 2,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "—",
-      "reviews": "source ouverte",
-      "reviewsCount": 0,
-      "sourceUrl": "https://www.themealdb.com/meal/53278",
-      "credit": "TheMealDB (CC BY)",
-      "license": "",
-      "ingredients": [
-        {
-          "name": "Aubergine",
-          "original": "2 pièce Aubergine",
-          "amount": 2,
-          "unit": "pièce"
-        },
-        {
-          "name": "Huile végétale",
-          "original": "2 càs Huile végétale",
-          "amount": 2,
-          "unit": "càs"
-        },
-        {
-          "name": "Pain de mie",
-          "original": "3 tranche Pain de mie",
-          "amount": 3,
-          "unit": "tranche"
-        },
-        {
-          "name": "Hummus",
-          "original": "300 g Hummus",
+          "name": "quinoa",
+          "original": "300g quinoa",
           "amount": 300,
           "unit": "g"
         },
         {
-          "name": "Noix",
-          "original": "100 g Noix",
-          "amount": 100,
-          "unit": "g"
+          "name": "water",
+          "original": "1 1/2 liters boiling water",
+          "amount": 1.5,
+          "unit": "liters"
         },
         {
-          "name": "Persil frais",
-          "original": "40 g Persil frais",
-          "amount": 40,
-          "unit": "g"
-        },
-        {
-          "name": "Tomates cerises",
-          "original": "200 g Tomates cerises",
-          "amount": 200,
-          "unit": "g"
-        },
-        {
-          "name": "Citron",
-          "original": "0.5 citron Citron",
-          "amount": 0.5,
-          "unit": "citron"
-        }
-      ],
-      "instructions": [],
-      "dishTypes": [
-        "grill",
-        "végétarien",
-        "TheMealDB"
-      ],
-      "flags": [
-        "gluten"
-      ],
-      "gluten": true,
-      "pst": false,
-      "isSignature": false,
-      "slot": "dinner"
-    },
-    {
-      "id": "salade-couscous-aubergine",
-      "title": "Salade de couscous à l’aubergine grillée",
-      "image": "https://www.themealdb.com/images/media/meals/02s6gc1763799560.jpg",
-      "readyInMinutes": 25,
-      "servings": 2,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "—",
-      "reviews": "source ouverte",
-      "reviewsCount": 0,
-      "sourceUrl": "https://www.themealdb.com/meal/53267",
-      "credit": "TheMealDB (CC BY)",
-      "license": "",
-      "ingredients": [
-        {
-          "name": "Aubergine",
-          "original": "1 pièce Aubergine",
-          "amount": 1,
-          "unit": "pièce"
-        },
-        {
-          "name": "Huile d’olive",
-          "original": "3 càs Huile d’olive",
-          "amount": 3,
-          "unit": "càs"
-        },
-        {
-          "name": "Couscous",
-          "original": "140 g Couscous",
-          "amount": 140,
-          "unit": "g"
-        },
-        {
-          "name": "Bouillon de légumes",
-          "original": "225 ml Bouillon de légumes",
-          "amount": 225,
+          "name": "salt",
+          "original": "1 tsp salt",
+          "amount": 5,
           "unit": "ml"
         },
         {
-          "name": "Tomates cerises",
-          "original": "200 g Tomates cerises",
-          "amount": 200,
-          "unit": "g"
+          "name": "olive oil",
+          "original": "2 tbsp olive oil (not extra-virgin, it will overpower other flavours)",
+          "amount": 30,
+          "unit": "ml"
         },
         {
-          "name": "Menthe fraîche",
-          "original": "10 g Menthe fraîche",
-          "amount": 10,
-          "unit": "g"
-        },
-        {
-          "name": "Fromage de chèvre frais",
-          "original": "100 g Fromage de chèvre frais",
-          "amount": 100,
-          "unit": "g"
-        },
-        {
-          "name": "Citron",
-          "original": "0.5 citron Citron",
-          "amount": 0.5,
-          "unit": "citron"
-        }
-      ],
-      "instructions": [],
-      "dishTypes": [
-        "grill",
-        "végétarien",
-        "salade",
-        "TheMealDB"
-      ],
-      "flags": [
-        "gluten"
-      ],
-      "gluten": true,
-      "pst": false,
-      "isSignature": false,
-      "slot": "dinner"
-    },
-    {
-      "id": "one-pot-feta-brocoli",
-      "title": "One pot pâtes, feta & brocolis",
-      "image": "https://static.jow.fr/1024x1024/recipes/AHu0Mlk6hu8g1A.jpg",
-      "readyInMinutes": 35,
-      "servings": 1,
-      "spoonacularScore": null,
-      "aggregateLikes": null,
-      "rating": "4,6/5",
-      "reviews": "292 notes",
-      "reviewsCount": 292,
-      "sourceUrl": "https://jow.fr/recipes/one-pot-pates-feta-et-brocolis-8t3odbbv2fc30y0l07zk",
-      "credit": "Jow",
-      "license": "",
-      "ingredients": [
-        {
-          "name": "Penne",
-          "original": "100 g Penne",
-          "amount": 100,
-          "unit": "g"
-        },
-        {
-          "name": "Feta",
-          "original": "0.5 feta Feta",
-          "amount": 0.5,
-          "unit": "feta"
-        },
-        {
-          "name": "Brocoli",
-          "original": "100 g Brocoli",
-          "amount": 100,
-          "unit": "g"
-        },
-        {
-          "name": "Crème de soja",
-          "original": "50 ml Crème de soja",
+          "name": "barberries",
+          "original": "50g barberries",
           "amount": 50,
+          "unit": "g"
+        },
+        {
+          "name": "slivered almonds",
+          "original": "4 tbsp slivered almonds",
+          "amount": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "slivered pistachios",
+          "original": "2 tbsp slivered pistachios",
+          "amount": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "coriander",
+          "original": "30g chopped coriander, chopped",
+          "amount": 30,
+          "unit": "g"
+        },
+        {
+          "name": "mint",
+          "original": "A few sprigs of mint, chopped",
+          "amount": 3,
+          "unit": "sprigs"
+        }
+      ],
+      "instructions": [
+        "Put the quinoa in a sieve and rinse under running water.",
+        "Drain.",
+        "Pour the boiling water over quinoa in a medium saucepan.",
+        "Add salt, stir well and cook over medium-low heat until quinoa is cooked through but still has a bite in the center.",
+        "Drain in a sieve.Pick over the barberries, rinse in a sieve and dry on kitchen paper.While the quinoa is cooking, heat 1 tablespoon of oil in a saucepan over medium heat and lightly toast the almond slivers.",
+        "Add the slivered pistachios, then the rest of the oil and the rinsed barberries. Cook briefly until the barberries are shiny and a little puffed.Save a tablespoon of the barberry and nut mix and a tablespoon of the chopped herbs for garnishing the finished dish.",
+        "Mix all of the remaining nut and barberry mix, herbs and quinoa. Return to the pot and place on low heat. Cover with a lid and cook for ten minutes or until completely heated through and steam is rising. Turn into a serving dish and fluff with a fork.",
+        "Add a little extra olive oil and a twist of black pepper if you wish.",
+        "Sprinkle the quinoa with the rest of the berry-nut mix and chopped herbs and serve on its own as a main dish or as a side dish."
+      ],
+      "dishTypes": [
+        "side dish",
+        "lunch",
+        "main course",
+        "salad",
+        "main dish",
+        "dinner"
+      ],
+      "flags": [
+        "végétarien",
+        "vegan"
+      ],
+      "gluten": false,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "sp-1096017",
+      "title": "Mexican Chicken & Rice Bowl",
+      "image": "https://img.spoonacular.com/recipes/1096017-312x231.jpg",
+      "readyInMinutes": 30,
+      "servings": 4,
+      "spoonacularScore": 89.4,
+      "aggregateLikes": 1,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/K6M5RCKM/mexican-chicken-rice-bowl",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "chicken breasts",
+          "original": "4 chicken breasts",
+          "amount": 4,
+          "unit": ""
+        },
+        {
+          "name": "parsley",
+          "original": "fresh chopped parsley",
+          "amount": 4,
+          "unit": "servings"
+        },
+        {
+          "name": "brown rice",
+          "original": "2 cups cooked brown rice",
+          "amount": 480,
+          "unit": "ml"
+        },
+        {
+          "name": "black beans",
+          "original": "1 can of black beans, rinsed & drained",
+          "amount": 1,
+          "unit": "can"
+        },
+        {
+          "name": "corn",
+          "original": "1 can of corn",
+          "amount": 1,
+          "unit": "can"
+        },
+        {
+          "name": "tomato",
+          "original": "2 diced fresh tomato",
+          "amount": 2,
+          "unit": ""
+        },
+        {
+          "name": "avocado",
+          "original": "2 avocado, diced",
+          "amount": 2,
+          "unit": ""
+        },
+        {
+          "name": "limes",
+          "original": "2 fresh limes",
+          "amount": 2,
+          "unit": ""
+        },
+        {
+          "name": "salsa",
+          "original": "1 cup salsa",
+          "amount": 240,
+          "unit": "ml"
+        },
+        {
+          "name": "olive oil",
+          "original": "olive oil",
+          "amount": 4,
+          "unit": "servings"
+        },
+        {
+          "name": "salt & pepper",
+          "original": "salt & pepper",
+          "amount": 4,
+          "unit": "servings"
+        }
+      ],
+      "instructions": [
+        "Place the thinly sliced chicken in a bowl.",
+        "Drizzle with enough olive oil to coat.",
+        "Sprinkle with salt, pepper and a nice amount of fresh chopped parsley.",
+        "Let sit for 20 minutes.Fire up the grill and cook the chicken for about 4 minutes per side, depending on the thickness. Set aside.Dice the avocado and toss with lime juice to coat and sprinkle with a little salt.Cook the brown rice according to package instructions.To build the bowls, start with a base of the cooked brown rice. On top of that sprinkle on some corn, drained canned black beans, and diced tomato.Once the chicken has rested a few minutes, slice on an angle.",
+        "Lay the chicken on top of the bowl.",
+        "Add a big spoonful of the avocado on top of the chicken.",
+        "Add as much store bought salsa on top as you'd like and finish with a big squeeze of lime juice."
+      ],
+      "dishTypes": [
+        "lunch",
+        "main course",
+        "main dish",
+        "dinner"
+      ],
+      "flags": [],
+      "gluten": false,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "sp-664975",
+      "title": "Wasabi & Honey Glazed-Salmon",
+      "image": "https://img.spoonacular.com/recipes/664975-312x231.jpg",
+      "readyInMinutes": 20,
+      "servings": 2,
+      "spoonacularScore": 87.2,
+      "aggregateLikes": 2,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/LFLJWRX8/wasabi-honey-glazed-salmon",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "ginger root",
+          "original": "1 teaspoon finely chopped, peeled ginger root",
+          "amount": 5,
+          "unit": "ml"
+        },
+        {
+          "name": "honey",
+          "original": "2 tablespoons honey",
+          "amount": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "soy sauce",
+          "original": "1 tablespoon reduced-sodium soy sauce",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "mirin",
+          "original": "3 tablespoons mirin (or vermouth)",
+          "amount": 45,
+          "unit": "ml"
+        },
+        {
+          "name": "rice vinegar",
+          "original": "1 tablespoon rice vinegar",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "salmon fillets",
+          "original": "2 salmon fillets (6 ounces each)",
+          "amount": 336,
+          "unit": "g"
+        },
+        {
+          "name": "wasabi paste",
+          "original": "4 teaspoons wasabi paste",
+          "amount": 20,
           "unit": "ml"
         }
       ],
-      "instructions": [],
+      "instructions": [
+        "In a small saucepan over medium-high heat, stir together mirin, vinegar, soy sauce, honey, ginger and wasabi to taste. (",
+        "Add the wasabi incrementally, tasting as you go.)Bring to a boil. Reduce the heat to medium and cook, stirring occasionally, until glaze thickens slightly, about 5-10 minutes.",
+        "Remove from the heat.Preheat oven to 425F.Lightly coat an oven-proof skillet with olive oil and heat on medium-high.Season the salmon with a little kosher salt &amp; fresh cracked pepper.When the oil is hot and begins to shimmer, add the salmon, skin side up.Sear, without moving it around for 3-4 minutes.  Turn the salmon over, skin side down.",
+        "Brush some of the glaze onto the salmon and then place the skillet of salmon into the oven for about 4 minutes.Spoon the remainder of the sauce over the salmon and serve hot."
+      ],
       "dishTypes": [
-        "one-pot",
-        "four",
-        "> 30 min"
+        "lunch",
+        "main course",
+        "main dish",
+        "dinner"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "sp-1095894",
+      "title": "Salmon Amaranth Burgers with Radish Slaw",
+      "image": "https://img.spoonacular.com/recipes/1095894-312x231.jpg",
+      "readyInMinutes": 26,
+      "servings": 6,
+      "spoonacularScore": 84.5,
+      "aggregateLikes": 1,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/JN6QMFDT/salmon-amaranth-burgers-with-radish",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "salmon filet",
+          "original": "500 g salmon filet, fresh or frozen, skinless and boneless",
+          "amount": 500,
+          "unit": "g"
+        },
+        {
+          "name": "amaranth",
+          "original": "1 cup cooked amaranth (rinsed and strained well)",
+          "amount": 240,
+          "unit": "ml"
+        },
+        {
+          "name": "horseradish sauce",
+          "original": "1 heaped tablespoon horseradish sauce",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "capers",
+          "original": "3 tablespoons capers",
+          "amount": 45,
+          "unit": "ml"
+        },
+        {
+          "name": "breadcrumbs",
+          "original": "2 tablespoons breadcrumbs for coating and 2 for adding to the burger mixture",
+          "amount": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "sea salt",
+          "original": "3/4 teaspoon fine sea salt, plus plenty of black pepper",
+          "amount": 3.75,
+          "unit": "ml"
+        },
+        {
+          "name": "olive oil",
+          "original": "2 tablespoons olive oil for the slaw, plus a little more for frying",
+          "amount": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "radish",
+          "original": "250 g radish, grated, sliced or spiralized",
+          "amount": 250,
+          "unit": "g"
+        },
+        {
+          "name": "dill",
+          "original": "1 tablespoon dill, finely chopped",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "lemon juice",
+          "original": "2 tablespoons lemon juice",
+          "amount": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "burger buns",
+          "original": "6 burger buns",
+          "amount": 6,
+          "unit": ""
+        }
+      ],
+      "instructions": [
+        "If you are using frozen salmon filets leave them in a strainer to get rid of excess water and squeeze any remaining water out.Chop up the fish roughly and pulse in a blender to obtain a smooth mixture.  Season, add the amaranth, horseradish, breadcrumbs and stir well.  Fold in the capers.  Form thick (about 2 cm) burgers and coat in the remaining breadcrumbs.",
+        "Heat up about 2 tablespoons of oil and fry the burgers for 3 minutes on each side on a low/medium heat.To make the radish slaw, grate, spiralize or finely slice the radishes, add the dill, lemon juice, oil and seasoning, and stir well to combine.",
+        "Serve the burgers with the radish slaw in your favorite burger buns."
+      ],
+      "dishTypes": [
+        "lunch",
+        "main course",
+        "main dish",
+        "dinner"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "sp-1070648",
+      "title": "Easy Tomato Basil Chicken – One Pot Meal",
+      "image": "https://img.spoonacular.com/recipes/1070648-312x231.jpg",
+      "readyInMinutes": 30,
+      "servings": 6,
+      "spoonacularScore": 82.3,
+      "aggregateLikes": 10,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.pinkwhen.com/one-pot-meal-chicken-recipe/",
+      "credit": "Jen West",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "olive oil extra virgin",
+          "original": "1 tbsp olive oil extra virgin",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "bell pepper",
+          "original": "1/4 cup bell pepper chopped",
+          "amount": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "chicken breast strips/pre-cooked/chopped",
+          "original": "1 cup chicken breast strips/pre-cooked/chopped",
+          "amount": 240,
+          "unit": "ml"
+        },
+        {
+          "name": "basil",
+          "original": "1/4 cup basil fresh",
+          "amount": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "tomato basil sauce",
+          "original": "1 24oz tomato basil sauce",
+          "amount": 672,
+          "unit": "g"
+        },
+        {
+          "name": "rotini pasta",
+          "original": "1 16oz rotini pasta",
+          "amount": 448,
+          "unit": "g"
+        }
+      ],
+      "instructions": [
+        "Cook the Rotini pasta according to the instructions.",
+        "Drain.",
+        "In a medium saucepan, saute the bell pepper for 3 minutes in olive oil.",
+        "Add in tomato basil sauce, cooked rotini, chopped chicken and cook covered for 10 - 15 minutes. Stir frequently.",
+        "Remove from heat and top with fresh chopped basil before serving."
+      ],
+      "dishTypes": [
+        "lunch",
+        "main course",
+        "main dish",
+        "dinner"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "sp-645514",
+      "title": "Green Salad With Fresh Orange Juice Dressing",
+      "image": "https://img.spoonacular.com/recipes/645514-312x231.jpg",
+      "readyInMinutes": 15,
+      "servings": 2,
+      "spoonacularScore": 81.5,
+      "aggregateLikes": 1,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/72TL7P4J/green-salad-with-fresh-orange-juice-dressing",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "carrot",
+          "original": "1/2 cup shredded carrot",
+          "amount": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "hardboiled eggs",
+          "original": "2 hard boiled eggs",
+          "amount": 2,
+          "unit": ""
+        },
+        {
+          "name": "granulated sugar",
+          "original": "1 tablespoon granulated sugar",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "apple",
+          "original": "1 green apple,wash and diced",
+          "amount": 1,
+          "unit": ""
+        },
+        {
+          "name": "ground pepper",
+          "original": "1 teaspoon ground white pepper",
+          "amount": 5,
+          "unit": "ml"
+        },
+        {
+          "name": "jicama",
+          "original": "1/2 cup jicama",
+          "amount": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "lime",
+          "original": "1 lime",
+          "amount": 1,
+          "unit": ""
+        },
+        {
+          "name": "olive oil",
+          "original": "4 tablespoons olive oil",
+          "amount": 60,
+          "unit": "ml"
+        },
+        {
+          "name": "oranges",
+          "original": "2 fresh oranges",
+          "amount": 2,
+          "unit": ""
+        },
+        {
+          "name": "romaine lettuce",
+          "original": "1 head romaine lettuce",
+          "amount": 1,
+          "unit": "head"
+        },
+        {
+          "name": "sea salt",
+          "original": "1 tablespoon sea salt",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "tomato",
+          "original": "1 tomato",
+          "amount": 1,
+          "unit": ""
+        }
+      ],
+      "instructions": [
+        "Wash and cut all fruits and vegetables, drain and set aside.Wash and cut fresh oranges and lime into halve, squish into a small bowl, then mix with sea salt, sugar, olive oil and ground white pepper.",
+        "Mix well ,check the seasoning then drizzle the orange juice mixture over your green salad.",
+        "Add hard boiled egg over the salad and serve."
+      ],
+      "dishTypes": [
+        "side dish",
+        "lunch",
+        "main course",
+        "salad",
+        "main dish",
+        "dinner"
+      ],
+      "flags": [
+        "végétarien"
+      ],
+      "gluten": false,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "sp-1098350",
+      "title": "Light Greek Lemon Chicken Orzo Soup",
+      "image": "https://img.spoonacular.com/recipes/1098350-312x231.jpg",
+      "readyInMinutes": 30,
+      "servings": 8,
+      "spoonacularScore": 80.9,
+      "aggregateLikes": 14,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/DPVTGWX6/light-greek-lemon-chicken-orzo-soup",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "chicken breasts",
+          "original": "3 cooked chicken breasts",
+          "amount": 3,
+          "unit": ""
+        },
+        {
+          "name": "chicken broth",
+          "original": "2 32 oz. boxes of chicken broth",
+          "amount": 1792,
+          "unit": "g"
+        },
+        {
+          "name": "carrots",
+          "original": "3 carrots, peeled and diced",
+          "amount": 3,
+          "unit": ""
+        },
+        {
+          "name": "celery stalks",
+          "original": "3 celery stalks, diced",
+          "amount": 3,
+          "unit": ""
+        },
+        {
+          "name": "thyme",
+          "original": "3-4 sprigs fresh thyme",
+          "amount": 3,
+          "unit": "sprigs"
+        },
+        {
+          "name": "extra virgin olive oil",
+          "original": "1 teaspoon extra virgin olive oil",
+          "amount": 5,
+          "unit": "ml"
+        },
+        {
+          "name": "orzo pasta",
+          "original": "2 cups orzo pasta",
+          "amount": 480,
+          "unit": "ml"
+        },
+        {
+          "name": "ground thyme",
+          "original": "1 Tbs ground thyme",
+          "amount": 1,
+          "unit": "Tbs"
+        },
+        {
+          "name": "salt",
+          "original": "1 Tbs salt",
+          "amount": 1,
+          "unit": "Tbs"
+        },
+        {
+          "name": "pepper",
+          "original": "1 Tbs pepper",
+          "amount": 1,
+          "unit": "Tbs"
+        },
+        {
+          "name": "lemon",
+          "original": "1 large lemon",
+          "amount": 1,
+          "unit": "large"
+        }
+      ],
+      "instructions": [
+        "In a large soup pot, heat olive oil on medium high.",
+        "Add carrots and celery and cook for 5 minutes on medium.",
+        "Add chicken broth.",
+        "Add ground thyme, salt and pepper.",
+        "Add cooked, diced chicken breasts and fresh thyme.Bring to boil.",
+        "Add orzo and cook for 7-10 minutes until pasta is cooked.",
+        "Add the lemon zest and juice from 1 large lemon.",
+        "Serve with a slice of lemon."
+      ],
+      "dishTypes": [
+        "lunch",
+        "soup",
+        "main course",
+        "main dish",
+        "dinner"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "sp-641565",
+      "title": "Donkatsu - Korean Breaded Pork Cutlet",
+      "image": "https://img.spoonacular.com/recipes/641565-312x231.jpg",
+      "readyInMinutes": 30,
+      "servings": 4,
+      "spoonacularScore": 80.8,
+      "aggregateLikes": 2,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/BC6ZTT5G/donkatsu-korean-breaded-pork-cutlet",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "cabbage",
+          "original": "•1/4 head cabbage, thinly shredded",
+          "amount": 0.25,
+          "unit": "head"
+        },
+        {
+          "name": "carrot",
+          "original": "•1/2 carrot, grated or shredded",
+          "amount": 0.5,
+          "unit": ""
+        },
+        {
+          "name": "eggs",
+          "original": "•2 beaten eggs",
+          "amount": 2,
+          "unit": ""
+        },
+        {
+          "name": "flour",
+          "original": "•1/2 cup flour",
+          "amount": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "katsu sauce",
+          "original": "•katsu sauce",
+          "amount": 4,
+          "unit": "servings"
+        },
+        {
+          "name": "panko bread crumbs",
+          "original": "•2 cups panko bread crumbs",
+          "amount": 480,
+          "unit": "ml"
+        },
+        {
+          "name": "pork chops",
+          "original": "4 boneless pork chops (thin cut)",
+          "amount": 4,
+          "unit": ""
+        },
+        {
+          "name": "salt and pepper",
+          "original": "•salt and pepper to taste",
+          "amount": 4,
+          "unit": "servings"
+        },
+        {
+          "name": "vegetable oil",
+          "original": "•vegetable oil",
+          "amount": 4,
+          "unit": "servings"
+        }
+      ],
+      "instructions": [
+        "Trim off fat from pork chops (usually on the sides), then pound into thin pieces with tenderizer. Season with salt and pepper.Coat pork with flour, then beaten egg, and lastly panko bread crumbs.",
+        "Heat vegetable oil in pan or skillet on medium heat.Fry until golden brown and cooked through (you can cut to check insides). Usually takes about 8-10 minutes total if fully submerged in oil.",
+        "Remove cutlets from the oil and drain on paper towel to remove excess oil and cool.",
+        "Drain shredded cabbage well.",
+        "Cut each cutlet into small pieces and serve on plate with cabbage slaw.",
+        "Serve with katsu sauce for dipping and serve with rice."
+      ],
+      "dishTypes": [
+        "lunch",
+        "main course",
+        "main dish",
+        "dinner"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "sp-639722",
+      "title": "Coconut and Whole Wheat Chicken Tenders",
+      "image": "https://img.spoonacular.com/recipes/639722-312x231.jpg",
+      "readyInMinutes": 30,
+      "servings": 2,
+      "spoonacularScore": 80.2,
+      "aggregateLikes": 5,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/PD4WNM2K/coconut-and-whole-wheat-chicken-tenders",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "chicken tenders",
+          "original": "1 1 pound package of chicken tenders",
+          "amount": 454,
+          "unit": "g"
+        },
+        {
+          "name": "egg whites",
+          "original": "2 egg whites",
+          "amount": 2,
+          "unit": ""
+        },
+        {
+          "name": "coconut",
+          "original": "1/2 cup of unsweetened coconut",
+          "amount": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "bread crumbs",
+          "original": "1/2 cup of whole wheat bread crumbs",
+          "amount": 120,
+          "unit": "ml"
+        }
+      ],
+      "instructions": [
+        "Pre",
+        "Heat the oven to 350 degrees",
+        "Dip chicken tenders in egg whites",
+        "Mix together the whole wheat crumbs and unsweetened coconut",
+        "Roll eggy chicken in the breadcrumbs/coconut mixture",
+        "Place on a cookie sheet in bake for 20 minutes"
+      ],
+      "dishTypes": [
+        "lunch",
+        "main course",
+        "main dish",
+        "dinner"
       ],
       "flags": [
         "gluten"
@@ -1101,7 +1440,31 @@
     "lasagnes-epinards-chevre"
   ],
   "stats": {
-    "candidates": 36,
-    "rejected": {}
+    "candidates": 41,
+    "rejected": {
+      "lait de vache (parmesan cheese)": 2,
+      "allium (ail/oignon/échalote/poireau)": 3,
+      "lait de vache (mozzarella)": 1,
+      "lait de vache (cotija cheese)": 1,
+      "lait de vache (gruyere cheese)": 1,
+      "lait de vache (cheddar cheese)": 2,
+      "lait de vache (non-fat greek yogurt)": 2,
+      "omelette/frittata": 1,
+      "lait de vache (sou cream)": 1,
+      "lait de vache (whey protein)": 1,
+      "lait de vache (bel gioioso mozzarella)": 2,
+      "lait de vache (cheese)": 1,
+      "lait de vache (parmesan)": 1,
+      "lait de vache (halloumi cheese)": 2,
+      "lait de vache (greek yogurt)": 1,
+      "lait de vache (reduced fat milk)": 1,
+      "lait de vache (butter)": 3,
+      "lait de vache (asiago cheese)": 1,
+      "lait de vache (dipping cheese)": 1,
+      "lait de vache (cream cheese)": 4,
+      "lait de vache (milk)": 1,
+      "lait de vache (butter lettuce)": 1,
+      "lait de vache (mozzarella balls)": 1
+    }
   }
 }

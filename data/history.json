@@ -2,6 +2,19 @@
   "weeks": [
     {
       "weekStart": "2027-01-04",
+      "source": "spoonacular",
+      "ids": [
+        "one-pot-poulet-orzo",
+        "lasagnes-epinards-chevre",
+        "sp-982371",
+        "sp-1095791",
+        "sp-642619",
+        "sp-637162",
+        "sp-642346"
+      ]
+    },
+    {
+      "weekStart": "2027-01-04",
       "source": "embedded",
       "ids": [
         "one-pot-poulet-orzo",
