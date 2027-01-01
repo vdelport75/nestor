@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T11:15:32.810Z",
+  "generatedAt": "2027-01-01T11:56:38.423Z",
   "weekStart": "2027-01-04",
   "source": "spoonacular",
   "dinners": 5,
@@ -157,463 +157,8 @@
       "slot": "dinner"
     },
     {
-      "id": "sp-982371",
-      "title": "Instant Pot Quinoa Grain Bowl",
-      "image": "https://img.spoonacular.com/recipes/982371-312x231.jpg",
-      "readyInMinutes": 13,
-      "servings": 4,
-      "spoonacularScore": 96.3,
-      "aggregateLikes": 1,
-      "rating": null,
-      "reviews": null,
-      "reviewsCount": 0,
-      "sourceUrl": "https://www.pinkwhen.com/instant-pot-quinoa-grain-bowl/",
-      "credit": "Jen West",
-      "license": "",
-      "ingredients": [
-        {
-          "name": "avocado",
-          "original": "½ ripe avocado sliced",
-          "amount": 0.5,
-          "unit": ""
-        },
-        {
-          "name": "broccoli",
-          "original": "1 cup chopped broccoli",
-          "amount": 240,
-          "unit": "ml"
-        },
-        {
-          "name": "rainbow cherry tomatoes",
-          "original": "fresh rainbow cherry tomatoes sliced",
-          "amount": 4,
-          "unit": "servings"
-        },
-        {
-          "name": "clementine",
-          "original": "1 clementine peeled",
-          "amount": 1,
-          "unit": ""
-        },
-        {
-          "name": "kale",
-          "original": "2 cups of chopped kale",
-          "amount": 480,
-          "unit": "ml"
-        },
-        {
-          "name": "quinoa",
-          "original": "2 cups quinoa",
-          "amount": 480,
-          "unit": "ml"
-        },
-        {
-          "name": "salt and pepper",
-          "original": "salt and pepper to taste",
-          "amount": 4,
-          "unit": "servings"
-        },
-        {
-          "name": "baby brussell sprouts",
-          "original": "1 cup baby brussell sprouts",
-          "amount": 240,
-          "unit": "ml"
-        },
-        {
-          "name": "stock",
-          "original": "2 cups stock or broth",
-          "amount": 480,
-          "unit": "ml"
-        }
-      ],
-      "instructions": [
-        "Rinse and drain the quinoa to remove the bitter and sometimes mildly soapy taste that can linger if not rinsed.",
-        "Combine the quinoa, stock and seasonings in the Instant Pot together and then twist to lock the lid shut. Set the pot to Manual for 1 minute.",
-        "At the end of the cook time, let the pot to natural pressure release for 10 minutes before carefully releasing the remaining pressure.",
-        "Fluff the cooked quinoa with a fork. Now you have Instant Pot Quinoa!",
-        "Add fruits and vegetables over a scoop of cooked quinoa and make an amazing quinoa grain bowl."
-      ],
-      "dishTypes": [
-        "lunch",
-        "main course",
-        "main dish",
-        "dinner"
-      ],
-      "flags": [
-        "végétarien",
-        "vegan"
-      ],
-      "gluten": false,
-      "pst": false,
-      "isSignature": false,
-      "slot": "dinner"
-    },
-    {
-      "id": "sp-1095791",
-      "title": "Quinoa Vegetable Salad",
-      "image": "https://img.spoonacular.com/recipes/1095791-312x231.jpg",
-      "readyInMinutes": 30,
-      "servings": 2,
-      "spoonacularScore": 93.7,
-      "aggregateLikes": 1,
-      "rating": null,
-      "reviews": null,
-      "reviewsCount": 0,
-      "sourceUrl": "https://www.foodista.com/recipe/GF3WXNG2/quinoa-salad-with-summer-veggies",
-      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
-      "license": "CC BY 3.0",
-      "ingredients": [
-        {
-          "name": "quinoa",
-          "original": "150 grams uncooked quinoa",
-          "amount": 150,
-          "unit": "grams"
-        },
-        {
-          "name": "iceberg lettuce",
-          "original": "1 medium size iceberg lettuce",
-          "amount": 1,
-          "unit": "medium size"
-        },
-        {
-          "name": "tomatoes",
-          "original": "1-2 medium size red tomatoes",
-          "amount": 1,
-          "unit": "medium size"
-        },
-        {
-          "name": "cucumber",
-          "original": "1 medium size fresh cucumber",
-          "amount": 1,
-          "unit": "medium size"
-        },
-        {
-          "name": "peppers",
-          "original": "1-2 medium size green peppers",
-          "amount": 1,
-          "unit": "medium size"
-        },
-        {
-          "name": "carrot",
-          "original": "1 medium size carrot",
-          "amount": 1,
-          "unit": "medium size"
-        },
-        {
-          "name": "olive tapenade",
-          "original": "50 grams olive tapenade",
-          "amount": 50,
-          "unit": "grams"
-        },
-        {
-          "name": "salt and pepper",
-          "original": "salt and pepper",
-          "amount": 2,
-          "unit": "servings"
-        },
-        {
-          "name": "extra virgin olive oil",
-          "original": "2 tablespoons extra virgin olive oil",
-          "amount": 30,
-          "unit": "ml"
-        },
-        {
-          "name": "apple cider vinegar",
-          "original": "2 tablespoons wine or apple cider vinegar",
-          "amount": 30,
-          "unit": "ml"
-        }
-      ],
-      "instructions": [
-        "First, chop the iceberg lettuce and place in a large bowl.Wash and dice the tomatoes, cucumber, green peppers, and carrot into pieces.Ad them to the bowl with chopped lettuce.Prepare quinoa according to package instructions.",
-        "Add the cooked quinoa to the salad bowl.Season with some salt and black pepper.Next, add the olive tapenade, vinegar, and extra virgin olive oil to the bowl and to stir everything very well.",
-        "Serve."
-      ],
-      "dishTypes": [
-        "side dish",
-        "lunch",
-        "main course",
-        "salad",
-        "main dish",
-        "dinner"
-      ],
-      "flags": [],
-      "gluten": false,
-      "pst": false,
-      "isSignature": false,
-      "slot": "dinner"
-    },
-    {
-      "id": "sp-642619",
-      "title": "Feta Encrusted Salmon",
-      "image": "https://img.spoonacular.com/recipes/642619-312x231.jpg",
-      "readyInMinutes": 25,
-      "servings": 4,
-      "spoonacularScore": 93.4,
-      "aggregateLikes": 1,
-      "rating": null,
-      "reviews": null,
-      "reviewsCount": 0,
-      "sourceUrl": "https://www.foodista.com/recipe/PJ28JKQT/fat-free-feta-encrusted-salmon",
-      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
-      "license": "CC BY 3.0",
-      "ingredients": [
-        {
-          "name": "dill",
-          "original": "1 teaspoon dill (chopped)",
-          "amount": 5,
-          "unit": "ml"
-        },
-        {
-          "name": "feta",
-          "original": "4 oz fat free feta",
-          "amount": 112,
-          "unit": "g"
-        },
-        {
-          "name": "juice of lemon",
-          "original": "juice from 1 lemon",
-          "amount": 1,
-          "unit": ""
-        },
-        {
-          "name": "olive oil",
-          "original": "1 tablespoon olive oil",
-          "amount": 15,
-          "unit": "ml"
-        },
-        {
-          "name": "panko",
-          "original": "1 cup Panko (Japanese bread crumbs)",
-          "amount": 240,
-          "unit": "ml"
-        },
-        {
-          "name": "bell pepper",
-          "original": "pepper",
-          "amount": 4,
-          "unit": "servings"
-        },
-        {
-          "name": "salmon fillets",
-          "original": "4 6 oz. salmon fillets",
-          "amount": 672,
-          "unit": "g"
-        },
-        {
-          "name": "sea salt",
-          "original": "Sea Salt",
-          "amount": 4,
-          "unit": "servings"
-        }
-      ],
-      "instructions": [
-        "Pre-",
-        "Heat oven to 350 FSeason each salmon filet with sea salt and pepper",
-        "Place on a greased sheet tray",
-        "Combine olive oil, lemon juice, Panko and chopped dill in a bowl",
-        "Fold Feta Crumbles into breadcrumb mixture",
-        "Carefully coat the top of each salmon filet with the breadcrumb mixture",
-        "Bake in the oven for 8-10 minutes until topping becomes golden brown",
-        "Serve over couscous with a sprig of dill and fresh lemon"
-      ],
-      "dishTypes": [
-        "lunch",
-        "main course",
-        "main dish",
-        "dinner"
-      ],
-      "flags": [
-        "gluten"
-      ],
-      "gluten": true,
-      "pst": false,
-      "isSignature": false,
-      "slot": "dinner"
-    },
-    {
-      "id": "sp-637162",
-      "title": "Carrot and Cabbage Salad With Coriander+cumin Dry Rub",
-      "image": "https://img.spoonacular.com/recipes/637162-312x231.jpg",
-      "readyInMinutes": 25,
-      "servings": 1,
-      "spoonacularScore": 96.4,
-      "aggregateLikes": 4,
-      "rating": null,
-      "reviews": null,
-      "reviewsCount": 0,
-      "sourceUrl": "https://www.foodista.com/recipe/MB7NYM87/carrot-and-cabbage-salad-with-coriandercumin-dry-rub",
-      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
-      "license": "CC BY 3.0",
-      "ingredients": [
-        {
-          "name": "carrots",
-          "original": "1 1/2 cups of carrots",
-          "amount": 360,
-          "unit": "ml"
-        },
-        {
-          "name": "cumin seed powder",
-          "original": "1/2 tsp cumin seed powder",
-          "amount": 2.5,
-          "unit": "ml"
-        },
-        {
-          "name": "coriander",
-          "original": "1 bunch of fresh coriander",
-          "amount": 1,
-          "unit": "bunch"
-        },
-        {
-          "name": "cabbage",
-          "original": "3/4 cup green cabbage",
-          "amount": 180,
-          "unit": "ml"
-        },
-        {
-          "name": "ground coriander",
-          "original": "1/2 tsp ground coriander",
-          "amount": 2.5,
-          "unit": "ml"
-        },
-        {
-          "name": "juice of lime",
-          "original": "1 Juice of lime",
-          "amount": 1,
-          "unit": ""
-        },
-        {
-          "name": "olive oil",
-          "original": "1 teaspoon of olive oil",
-          "amount": 5,
-          "unit": "ml"
-        },
-        {
-          "name": "cabbage",
-          "original": "3/4 cup red cabbage",
-          "amount": 180,
-          "unit": "ml"
-        },
-        {
-          "name": "sunflower seeds",
-          "original": "2 teaspoons of sunflower seeds",
-          "amount": 10,
-          "unit": "ml"
-        }
-      ],
-      "instructions": [
-        "Chop up the carrots and the cabbage into slivers of roughly the same size.",
-        "Add the ground coriander, cumin seed, lime juice, and olive oil and massage it into the veggies.",
-        "Add the fresh coriander and sunflower seeds on top.Leave aside for a couple of hours for the spices to seep into the veggies for added flavor."
-      ],
-      "dishTypes": [
-        "side dish",
-        "antipasti",
-        "salad",
-        "starter",
-        "snack",
-        "appetizer",
-        "antipasto",
-        "hor d'oeuvre"
-      ],
-      "flags": [
-        "végétarien",
-        "vegan"
-      ],
-      "gluten": false,
-      "pst": false,
-      "isSignature": false,
-      "slot": "lunch"
-    },
-    {
-      "id": "sp-642346",
-      "title": "Egyptain Cauliflower Side Salad",
-      "image": "https://img.spoonacular.com/recipes/642346-312x231.jpg",
-      "readyInMinutes": 25,
-      "servings": 2,
-      "spoonacularScore": 93.6,
-      "aggregateLikes": 3,
-      "rating": null,
-      "reviews": null,
-      "reviewsCount": 0,
-      "sourceUrl": "https://www.foodista.com/recipe/C32D4Y44/egyptain-cauliflower-salad",
-      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
-      "license": "CC BY 3.0",
-      "ingredients": [
-        {
-          "name": "cauliflower",
-          "original": "1 small cauliflower",
-          "amount": 1,
-          "unit": "small"
-        },
-        {
-          "name": "cumin",
-          "original": "1 teaspoon cumin",
-          "amount": 5,
-          "unit": "ml"
-        },
-        {
-          "name": "parsley",
-          "original": "chopped fresh parsley",
-          "amount": 2,
-          "unit": "servings"
-        },
-        {
-          "name": "lemon juice",
-          "original": "1 tablespoon lemon juice",
-          "amount": 15,
-          "unit": "ml"
-        },
-        {
-          "name": "olive oil",
-          "original": "Olive oil for drizzling",
-          "amount": 2,
-          "unit": "servings"
-        },
-        {
-          "name": "bell pepper",
-          "original": "pepper",
-          "amount": 2,
-          "unit": "servings"
-        },
-        {
-          "name": "salt",
-          "original": "Salt",
-          "amount": 2,
-          "unit": "servings"
-        }
-      ],
-      "instructions": [
-        "Separate the cauliflower into medium sized pieces.Steam in a steamer (if you don't have a steamer you can boil the cauliflower whole in water and then cut it into pieces).",
-        "Place in a bowl.",
-        "Mix the olive oil, cumin, lemon juice and salt and pepper.",
-        "Pour over the cauliflower and mix.",
-        "Garnish with parsley."
-      ],
-      "dishTypes": [
-        "side dish",
-        "antipasti",
-        "salad",
-        "starter",
-        "snack",
-        "appetizer",
-        "antipasto",
-        "hor d'oeuvre"
-      ],
-      "flags": [
-        "végétarien",
-        "vegan"
-      ],
-      "gluten": false,
-      "pst": false,
-      "isSignature": false,
-      "slot": "lunch"
-    }
-  ],
-  "pool": [
-    {
       "id": "sp-1098387",
-      "title": "Quinoa Salad with Barberries & Nuts",
+      "title": "Salade de quinoa aux baies de berbéris et aux noix",
       "image": "https://img.spoonacular.com/recipes/1098387-312x231.jpg",
       "readyInMinutes": 30,
       "servings": 4,
@@ -628,77 +173,77 @@
       "ingredients": [
         {
           "name": "quinoa",
-          "original": "300g quinoa",
+          "original": "Quinoa",
           "amount": 300,
           "unit": "g"
         },
         {
-          "name": "water",
-          "original": "1 1/2 liters boiling water",
+          "name": "eau",
+          "original": "1,5 litre d’eau bouillante",
           "amount": 1.5,
           "unit": "liters"
         },
         {
-          "name": "salt",
-          "original": "1 tsp salt",
+          "name": "du sel",
+          "original": "1 c. à thé de sel",
           "amount": 5,
           "unit": "ml"
         },
         {
-          "name": "olive oil",
-          "original": "2 tbsp olive oil (not extra-virgin, it will overpower other flavours)",
+          "name": "huile d’olive",
+          "original": "2 cs d’huile d’olive (pas extra vierge, car elle masquerait les autres saveurs)",
           "amount": 30,
           "unit": "ml"
         },
         {
-          "name": "barberries",
-          "original": "50g barberries",
+          "name": "Podophylles",
+          "original": "50 g de baies de bardane",
           "amount": 50,
           "unit": "g"
         },
         {
-          "name": "slivered almonds",
-          "original": "4 tbsp slivered almonds",
+          "name": "et amandes effilées",
+          "original": "4 cs d’amandes effilées",
           "amount": 60,
           "unit": "ml"
         },
         {
-          "name": "slivered pistachios",
-          "original": "2 tbsp slivered pistachios",
+          "name": "pistaches concassées",
+          "original": "2 c. à s. de pistaches concassées",
           "amount": 30,
           "unit": "ml"
         },
         {
-          "name": "coriander",
-          "original": "30g chopped coriander, chopped",
+          "name": "coriandre",
+          "original": "30 g de coriandre, hachée",
           "amount": 30,
           "unit": "g"
         },
         {
-          "name": "mint",
-          "original": "A few sprigs of mint, chopped",
+          "name": "monnaie",
+          "original": "Quelques brins de menthe, hachés",
           "amount": 3,
           "unit": "sprigs"
         }
       ],
       "instructions": [
-        "Put the quinoa in a sieve and rinse under running water.",
-        "Drain.",
-        "Pour the boiling water over quinoa in a medium saucepan.",
-        "Add salt, stir well and cook over medium-low heat until quinoa is cooked through but still has a bite in the center.",
-        "Drain in a sieve.Pick over the barberries, rinse in a sieve and dry on kitchen paper.While the quinoa is cooking, heat 1 tablespoon of oil in a saucepan over medium heat and lightly toast the almond slivers.",
-        "Add the slivered pistachios, then the rest of the oil and the rinsed barberries. Cook briefly until the barberries are shiny and a little puffed.Save a tablespoon of the barberry and nut mix and a tablespoon of the chopped herbs for garnishing the finished dish.",
-        "Mix all of the remaining nut and barberry mix, herbs and quinoa. Return to the pot and place on low heat. Cover with a lid and cook for ten minutes or until completely heated through and steam is rising. Turn into a serving dish and fluff with a fork.",
-        "Add a little extra olive oil and a twist of black pepper if you wish.",
-        "Sprinkle the quinoa with the rest of the berry-nut mix and chopped herbs and serve on its own as a main dish or as a side dish."
+        "Mettre le quinoa dans une passoire et le rincer sous l’eau courante.",
+        "Égoutter.",
+        "Verser l’eau bouillante sur le quinoa dans une casserole de taille moyenne.",
+        "Ajouter le sel, bien mélanger et cuire à feu moyen-doux jusqu’à ce que le quinoa soit bien cuit, mais qu’il reste encore un peu croquant au centre.",
+        "Égoutter dans une passoire. Trier les baies de berbéris, les rincer dans une passoire et les sécher sur du papier absorbant. Pendant que le quinoa cuit, faire chauffer 1 cuillère à soupe d’huile dans une casserole à feu moyen et faire légèrement griller les amandes effilées.",
+        "Ajouter les pistaches concassées, puis le reste de l’huile et les baies de berbéris rincées. Faites cuire brièvement jusqu’à ce que les baies de berbéris soient brillantes et légèrement gonflées. Réservez une cuillère à soupe du mélange de baies de berbéris et de noix ainsi qu’une cuillère à soupe d’herbes ciselées pour garnir le plat une fois terminé.",
+        "Mélanger le reste du mélange de noix et de baies de berbéris, les herbes et le quinoa. Remettre dans la casserole et mettre à feu doux. Couvrir avec un couvercle et cuire pendant dix minutes ou jusqu’à ce que le mélange soit complètement chaud et que de la vapeur se dégage. Verser dans un plat de service et aérer avec une fourchette.",
+        "Ajouter un peu d’huile d’olive supplémentaire et un tour de moulin à poivre noir si vous le souhaitez.",
+        "Parsemer le quinoa du reste du mélange de baies et de noix et des herbes hachées, puis servir seul en plat principal ou en accompagnement."
       ],
       "dishTypes": [
-        "side dish",
-        "lunch",
-        "main course",
-        "salad",
-        "main dish",
-        "dinner"
+        "plat d'accompagnement",
+        "déjeuner",
+        "plat principal",
+        "la salade",
+        "Plat principal ",
+        "dîner"
       ],
       "flags": [
         "végétarien",
@@ -711,7 +256,7 @@
     },
     {
       "id": "sp-1096017",
-      "title": "Mexican Chicken & Rice Bowl",
+      "title": "Bol de poulet mexicain et de riz",
       "image": "https://img.spoonacular.com/recipes/1096017-312x231.jpg",
       "readyInMinutes": 30,
       "servings": 4,
@@ -725,86 +270,86 @@
       "license": "CC BY 3.0",
       "ingredients": [
         {
-          "name": "chicken breasts",
-          "original": "4 chicken breasts",
+          "name": "blancs de poulet",
+          "original": "4 filets de poulet",
           "amount": 4,
           "unit": ""
         },
         {
-          "name": "parsley",
-          "original": "fresh chopped parsley",
+          "name": "persil",
+          "original": "Tasses de persil haché frais",
           "amount": 4,
           "unit": "servings"
         },
         {
-          "name": "brown rice",
-          "original": "2 cups cooked brown rice",
+          "name": "riz complet",
+          "original": "2 tasses de riz brun cuit",
           "amount": 480,
           "unit": "ml"
         },
         {
-          "name": "black beans",
-          "original": "1 can of black beans, rinsed & drained",
+          "name": "Haricots noirs",
+          "original": "1 boîte de haricots noirs, rincés et égouttés",
           "amount": 1,
           "unit": "can"
         },
         {
-          "name": "corn",
-          "original": "1 can of corn",
+          "name": "du maïs",
+          "original": "1 boîte de maïs",
           "amount": 1,
           "unit": "can"
         },
         {
-          "name": "tomato",
-          "original": "2 diced fresh tomato",
+          "name": "tomate",
+          "original": "2 tomates fraîches coupées en dés",
           "amount": 2,
           "unit": ""
         },
         {
-          "name": "avocado",
-          "original": "2 avocado, diced",
+          "name": "avocat",
+          "original": "2 avocats, coupés en dés",
           "amount": 2,
           "unit": ""
         },
         {
-          "name": "limes",
-          "original": "2 fresh limes",
+          "name": "Limettes",
+          "original": "2 citrons verts frais",
           "amount": 2,
           "unit": ""
         },
         {
-          "name": "salsa",
-          "original": "1 cup salsa",
+          "name": "Salsa",
+          "original": "1 tasse de sauce salsa",
           "amount": 240,
           "unit": "ml"
         },
         {
-          "name": "olive oil",
-          "original": "olive oil",
+          "name": "huile d’olive",
+          "original": "huile d’olive",
           "amount": 4,
           "unit": "servings"
         },
         {
-          "name": "salt & pepper",
-          "original": "salt & pepper",
+          "name": "Sel et poivre",
+          "original": "Sel et poivre",
           "amount": 4,
           "unit": "servings"
         }
       ],
       "instructions": [
-        "Place the thinly sliced chicken in a bowl.",
-        "Drizzle with enough olive oil to coat.",
-        "Sprinkle with salt, pepper and a nice amount of fresh chopped parsley.",
-        "Let sit for 20 minutes.Fire up the grill and cook the chicken for about 4 minutes per side, depending on the thickness. Set aside.Dice the avocado and toss with lime juice to coat and sprinkle with a little salt.Cook the brown rice according to package instructions.To build the bowls, start with a base of the cooked brown rice. On top of that sprinkle on some corn, drained canned black beans, and diced tomato.Once the chicken has rested a few minutes, slice on an angle.",
-        "Lay the chicken on top of the bowl.",
-        "Add a big spoonful of the avocado on top of the chicken.",
-        "Add as much store bought salsa on top as you'd like and finish with a big squeeze of lime juice."
+        "Mettre le poulet coupé en fines tranches dans un bol.",
+        "Arroser d’assez d’huile d’olive pour bien recouvrir.",
+        "Saupoudrez de sel, de poivre et d’une bonne quantité de persil frais haché.",
+        "Laisser reposer 20 minutes. Allumer le gril et cuire le poulet environ 4 minutes de chaque côté, selon son épaisseur. Réserver. Couper l’avocat en dés et le mélanger avec le jus de citron vert pour l’enrober, puis saupoudrer d’un peu de sel. Faire cuire le riz brun selon les instructions figurant sur l’emballage. Pour composer les bols, commencer par une base de riz brun cuit. Par-dessus, saupoudrez de maïs, de haricots noirs en conserve égouttés et de tomate coupée en dés. Une fois que le poulet a reposé quelques minutes, tranchez-le en biais.",
+        "Déposer le poulet sur le dessus du bol.",
+        "Ajouter une grosse cuillerée d’avocat sur le poulet.",
+        "Ajoutez autant de salsa achetée en magasin que vous le souhaitez et terminez par un bon filet de jus de citron vert."
       ],
       "dishTypes": [
-        "lunch",
-        "main course",
-        "main dish",
-        "dinner"
+        "déjeuner",
+        "plat principal",
+        "Plat principal ",
+        "dîner"
       ],
       "flags": [],
       "gluten": false,
@@ -814,7 +359,7 @@
     },
     {
       "id": "sp-664975",
-      "title": "Wasabi & Honey Glazed-Salmon",
+      "title": "Saumon glacé au wasabi et au miel",
       "image": "https://img.spoonacular.com/recipes/664975-312x231.jpg",
       "readyInMinutes": 20,
       "servings": 2,
@@ -828,59 +373,59 @@
       "license": "CC BY 3.0",
       "ingredients": [
         {
-          "name": "ginger root",
-          "original": "1 teaspoon finely chopped, peeled ginger root",
+          "name": "racine de gingembre",
+          "original": "1 cuillère à café de gingembre frais pelé et finement haché",
           "amount": 5,
           "unit": "ml"
         },
         {
-          "name": "honey",
-          "original": "2 tablespoons honey",
+          "name": "miel",
+          "original": "2 cuillères à soupe de miel",
           "amount": 30,
           "unit": "ml"
         },
         {
-          "name": "soy sauce",
-          "original": "1 tablespoon reduced-sodium soy sauce",
+          "name": "sauce soja",
+          "original": "1 cuillère à soupe de sauce soja allégée en sodium",
           "amount": 15,
           "unit": "ml"
         },
         {
           "name": "mirin",
-          "original": "3 tablespoons mirin (or vermouth)",
+          "original": "3 cuillères à soupe de mirin (ou de vermouth)",
           "amount": 45,
           "unit": "ml"
         },
         {
-          "name": "rice vinegar",
-          "original": "1 tablespoon rice vinegar",
+          "name": "vinaigre de riz",
+          "original": "1 cuillère à soupe de vinaigre de riz",
           "amount": 15,
           "unit": "ml"
         },
         {
-          "name": "salmon fillets",
-          "original": "2 salmon fillets (6 ounces each)",
+          "name": "filets de saumon",
+          "original": "2 filets de saumon (170 g chacun)",
           "amount": 336,
           "unit": "g"
         },
         {
-          "name": "wasabi paste",
-          "original": "4 teaspoons wasabi paste",
+          "name": "pâte de wasabi",
+          "original": "4 cuillères à café de pâte de wasabi",
           "amount": 20,
           "unit": "ml"
         }
       ],
       "instructions": [
-        "In a small saucepan over medium-high heat, stir together mirin, vinegar, soy sauce, honey, ginger and wasabi to taste. (",
-        "Add the wasabi incrementally, tasting as you go.)Bring to a boil. Reduce the heat to medium and cook, stirring occasionally, until glaze thickens slightly, about 5-10 minutes.",
-        "Remove from the heat.Preheat oven to 425F.Lightly coat an oven-proof skillet with olive oil and heat on medium-high.Season the salmon with a little kosher salt &amp; fresh cracked pepper.When the oil is hot and begins to shimmer, add the salmon, skin side up.Sear, without moving it around for 3-4 minutes.  Turn the salmon over, skin side down.",
-        "Brush some of the glaze onto the salmon and then place the skillet of salmon into the oven for about 4 minutes.Spoon the remainder of the sauce over the salmon and serve hot."
+        "Dans une petite casserole à feu moyen-élevé, mélanger le mirin, le vinaigre, la sauce soja, le miel, le gingembre et le wasabi selon le goût. (",
+        "Ajouter le wasabi progressivement en goûtant au fur et à mesure.) Porter à ébullition. Baisser le feu à moyen et cuire en remuant de temps en temps jusqu'à ce que le glaçage épaississe légèrement, environ 5 à 10 minutes.",
+        "Retirer du feu.Préchauffer le four à 220°C.Bien huiler légèrement une poêle allant au four et chauffer à feu moyen-élevé.Assaisonner le saumon avec un peu de sel kosher et de poivre noir concassé.Quand l'huile est chaude et commence à frémir, ajouter le saumon, côté peau vers le bas.Saisir sans remuer pendant 3 à 4 minutes. Retourner le saumon, côté peau vers le haut.",
+        "Badigeonner le saumon avec une partie du glaçage, puis placer la poêle au four pendant environ 4 minutes. Napper le reste de sauce sur le saumon et servir chaud."
       ],
       "dishTypes": [
-        "lunch",
-        "main course",
-        "main dish",
-        "dinner"
+        "déjeuner",
+        "plat principal",
+        "plat principal",
+        "dîner"
       ],
       "flags": [
         "gluten"
@@ -891,8 +436,171 @@
       "slot": "dinner"
     },
     {
+      "id": "sp-1095693",
+      "title": "Salade d'arugula aux framboises",
+      "image": "https://img.spoonacular.com/recipes/1095693-312x231.jpg",
+      "readyInMinutes": 10,
+      "servings": 2,
+      "spoonacularScore": 86.6,
+      "aggregateLikes": 1,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/GR74D5VW/raspberry-arugula-salad-recipe-paleo-keto-aip",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "roquette",
+          "original": "2 oz de roquette",
+          "amount": 56,
+          "unit": "g"
+        },
+        {
+          "name": "épinards jeunes",
+          "original": "1 oz d'épinards jeunes",
+          "amount": 28,
+          "unit": "g"
+        },
+        {
+          "name": "concombre",
+          "original": "1 concombre, coupé en dés",
+          "amount": 1,
+          "unit": ""
+        },
+        {
+          "name": "feuilles de coriandre",
+          "original": "10-15 feuilles de persil ou de coriandre",
+          "amount": 10,
+          "unit": ""
+        },
+        {
+          "name": "olives",
+          "original": "14 olives dénoyautées",
+          "amount": 14,
+          "unit": ""
+        },
+        {
+          "name": "sel",
+          "original": "Sel selon goût",
+          "amount": 2,
+          "unit": "servings"
+        },
+        {
+          "name": "huile d'olive",
+          "original": "1 cuillère à soupe d'huile d'olive",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "jus de citron",
+          "original": "1 cuillère à soupe de jus de citron",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "framboises",
+          "original": "14 framboises",
+          "amount": 14,
+          "unit": ""
+        }
+      ],
+      "instructions": [
+        "Mélanger tous les ingrédients dans un saladier (sauf les framboises) et bien remuer.",
+        "Ajouter du sel selon goût. Parsemer de framboises sans les mélanger pour éviter qu'elles ne s'écrasent."
+      ],
+      "dishTypes": [
+        "accompagnement",
+        "antipasti",
+        "salade",
+        "entrée",
+        "collation",
+        "apéritif",
+        "antipasto",
+        "hors-d'œuvre"
+      ],
+      "flags": [
+        "végétarien",
+        "vegan"
+      ],
+      "gluten": false,
+      "pst": false,
+      "isSignature": false,
+      "slot": "lunch"
+    },
+    {
+      "id": "sp-1096279",
+      "title": "Salade de côté mangue-myrtille noire",
+      "image": "https://img.spoonacular.com/recipes/1096279-312x231.jpg",
+      "readyInMinutes": 5,
+      "servings": 2,
+      "spoonacularScore": 85.6,
+      "aggregateLikes": 1,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/7C2LWVVK/mango-blackberry-salad",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "myrtilles noires",
+          "original": "170 g de myrtilles noires",
+          "amount": 168,
+          "unit": "g"
+        },
+        {
+          "name": "mangue",
+          "original": "1 grosse mangue, coupée en dés",
+          "amount": 1,
+          "unit": "large"
+        },
+        {
+          "name": "zeste de citron vert",
+          "original": "½ cuillère à café de zeste de citron vert",
+          "amount": 2.5,
+          "unit": "ml"
+        },
+        {
+          "name": "jus de citron vert",
+          "original": "1 ½ cuillères à café de jus de citron vert",
+          "amount": 7.5,
+          "unit": "ml"
+        },
+        {
+          "name": "menthe",
+          "original": "1 cuillère à soupe de menthe fraîche finement hachée",
+          "amount": 15,
+          "unit": "ml"
+        }
+      ],
+      "instructions": [
+        "Mélanger tous les ingrédients dans un saladier de taille moyenne, puis servir."
+      ],
+      "dishTypes": [
+        "accompagnement",
+        "antipasti",
+        "salade",
+        "entrée",
+        "collation",
+        "amuse-bouche",
+        "antipasto",
+        "hors-d'œuvre"
+      ],
+      "flags": [
+        "végétarien",
+        "vegan"
+      ],
+      "gluten": false,
+      "pst": false,
+      "isSignature": false,
+      "slot": "lunch"
+    }
+  ],
+  "pool": [
+    {
       "id": "sp-1095894",
-      "title": "Salmon Amaranth Burgers with Radish Slaw",
+      "title": "Burgers au saumon et amarantes avec salade de radis",
       "image": "https://img.spoonacular.com/recipes/1095894-312x231.jpg",
       "readyInMinutes": 26,
       "servings": 6,
@@ -906,82 +614,82 @@
       "license": "CC BY 3.0",
       "ingredients": [
         {
-          "name": "salmon filet",
-          "original": "500 g salmon filet, fresh or frozen, skinless and boneless",
+          "name": "filet de saumon",
+          "original": "500 g de filet de saumon, frais ou surgelé, sans peau et sans arêtes",
           "amount": 500,
           "unit": "g"
         },
         {
-          "name": "amaranth",
-          "original": "1 cup cooked amaranth (rinsed and strained well)",
+          "name": "amarante",
+          "original": "1 tasse d'amarante cuite (bien rincée et égouttée)",
           "amount": 240,
           "unit": "ml"
         },
         {
-          "name": "horseradish sauce",
-          "original": "1 heaped tablespoon horseradish sauce",
+          "name": "sauce au raifort",
+          "original": "1 cuillère à soupe bombée de sauce au raifort",
           "amount": 15,
           "unit": "ml"
         },
         {
-          "name": "capers",
-          "original": "3 tablespoons capers",
+          "name": "câpres",
+          "original": "3 cuillères à soupe de câpres",
           "amount": 45,
           "unit": "ml"
         },
         {
-          "name": "breadcrumbs",
-          "original": "2 tablespoons breadcrumbs for coating and 2 for adding to the burger mixture",
+          "name": " chapelure",
+          "original": "2 cuillères à soupe de chapelure pour l'enrobage et 2 pour la préparation des burgers",
           "amount": 30,
           "unit": "ml"
         },
         {
-          "name": "sea salt",
-          "original": "3/4 teaspoon fine sea salt, plus plenty of black pepper",
+          "name": "sel marin",
+          "original": "3/4 de cuillère à café de sel marin fin, plus du poivre noir au goût",
           "amount": 3.75,
           "unit": "ml"
         },
         {
-          "name": "olive oil",
-          "original": "2 tablespoons olive oil for the slaw, plus a little more for frying",
+          "name": "huile d'olive",
+          "original": "2 cuillères à soupe d'huile d'olive pour la salade, plus un peu pour la cuisson",
           "amount": 30,
           "unit": "ml"
         },
         {
-          "name": "radish",
-          "original": "250 g radish, grated, sliced or spiralized",
+          "name": "radis",
+          "original": "250 g de radis, râpés, émincés ou spiralisés",
           "amount": 250,
           "unit": "g"
         },
         {
-          "name": "dill",
-          "original": "1 tablespoon dill, finely chopped",
+          "name": "aneth",
+          "original": "1 cuillère à soupe d'aneth, finement haché",
           "amount": 15,
           "unit": "ml"
         },
         {
-          "name": "lemon juice",
-          "original": "2 tablespoons lemon juice",
+          "name": "jus de citron",
+          "original": "2 cuillères à soupe de jus de citron",
           "amount": 30,
           "unit": "ml"
         },
         {
-          "name": "burger buns",
-          "original": "6 burger buns",
+          "name": "pains à burger",
+          "original": "6 pains à burger",
           "amount": 6,
           "unit": ""
         }
       ],
       "instructions": [
-        "If you are using frozen salmon filets leave them in a strainer to get rid of excess water and squeeze any remaining water out.Chop up the fish roughly and pulse in a blender to obtain a smooth mixture.  Season, add the amaranth, horseradish, breadcrumbs and stir well.  Fold in the capers.  Form thick (about 2 cm) burgers and coat in the remaining breadcrumbs.",
-        "Heat up about 2 tablespoons of oil and fry the burgers for 3 minutes on each side on a low/medium heat.To make the radish slaw, grate, spiralize or finely slice the radishes, add the dill, lemon juice, oil and seasoning, and stir well to combine.",
-        "Serve the burgers with the radish slaw in your favorite burger buns."
+        "Si vous utilisez des filets de saumon surgelés, placez-les dans une passoire pour éliminer l’excès d’eau et pressez pour enlever l’eau restante.Émiettez le poisson grossièrement et mixez-le pour obtenir une texture lisse. Assaisonnez, ajoutez l’amarante, la sauce au raifort, la chapelure et mélangez bien. Incorporez les câpres. Formez des burgers épais (environ 2 cm) et enrobez-les dans le reste de chapelure.",
+        "Faites chauffer environ 2 cuillères à soupe d’huile et faites cuire les burgers 3 minutes de chaque côté à feu doux/moyen.Pour la salade de radis, râpez, spiralisez ou émincez finement les radis, ajoutez l’aneth, le jus de citron, l’huile et les assaisonnements, puis mélangez bien.",
+        "Servez les burgers avec la salade de radis dans vos pains à burger préférés."
       ],
       "dishTypes": [
-        "lunch",
-        "main course",
-        "main dish",
-        "dinner"
+        "déjeuner",
+        "plat principal",
+        "plat de résistance",
+        "dîner"
       ],
       "flags": [
         "gluten"
@@ -993,7 +701,7 @@
     },
     {
       "id": "sp-1070648",
-      "title": "Easy Tomato Basil Chicken – One Pot Meal",
+      "title": "Poulet à la tomate et basilic – Repas en une seule casserole",
       "image": "https://img.spoonacular.com/recipes/1070648-312x231.jpg",
       "readyInMinutes": 30,
       "servings": 6,
@@ -1007,54 +715,54 @@
       "license": "",
       "ingredients": [
         {
-          "name": "olive oil extra virgin",
-          "original": "1 tbsp olive oil extra virgin",
+          "name": "huile d'olive extra vierge",
+          "original": "1 c. à soupe d'huile d'olive extra vierge",
           "amount": 15,
           "unit": "ml"
         },
         {
-          "name": "bell pepper",
-          "original": "1/4 cup bell pepper chopped",
+          "name": "poivron",
+          "original": "1/4 tasse de poivron coupé en dés",
           "amount": 60,
           "unit": "ml"
         },
         {
-          "name": "chicken breast strips/pre-cooked/chopped",
-          "original": "1 cup chicken breast strips/pre-cooked/chopped",
+          "name": "lamelles de blanc de poulet/cuit à l'avance/coupé en dés",
+          "original": "1 tasse de lamelles de blanc de poulet/cuit à l'avance/coupé en dés",
           "amount": 240,
           "unit": "ml"
         },
         {
-          "name": "basil",
-          "original": "1/4 cup basil fresh",
+          "name": "basilic",
+          "original": "1/4 tasse de basilic frais",
           "amount": 60,
           "unit": "ml"
         },
         {
-          "name": "tomato basil sauce",
-          "original": "1 24oz tomato basil sauce",
+          "name": "sauce tomate-basilic",
+          "original": "1 boîte de 24 oz de sauce tomate-basilic",
           "amount": 672,
           "unit": "g"
         },
         {
-          "name": "rotini pasta",
-          "original": "1 16oz rotini pasta",
+          "name": "pâtes rotini",
+          "original": "1 boîte de 16 oz de pâtes rotini",
           "amount": 448,
           "unit": "g"
         }
       ],
       "instructions": [
-        "Cook the Rotini pasta according to the instructions.",
-        "Drain.",
-        "In a medium saucepan, saute the bell pepper for 3 minutes in olive oil.",
-        "Add in tomato basil sauce, cooked rotini, chopped chicken and cook covered for 10 - 15 minutes. Stir frequently.",
-        "Remove from heat and top with fresh chopped basil before serving."
+        "Faites cuire les pâtes rotini selon les instructions du paquet.",
+        "Égouttez.",
+        "Dans une casserole moyenne, faites revenir le poivron 3 minutes dans l'huile d'olive.",
+        "Ajoutez la sauce tomate-basilic, les pâtes cuites, le poulet et laissez mijoter à couvert 10 à 15 minutes. Remuez fréquemment.",
+        "Retirez du feu et parsemez de basilic frais avant de servir."
       ],
       "dishTypes": [
-        "lunch",
-        "main course",
-        "main dish",
-        "dinner"
+        "déjeuner",
+        "plat principal",
+        "plat de résistance",
+        "dîner"
       ],
       "flags": [
         "gluten"
@@ -1066,7 +774,7 @@
     },
     {
       "id": "sp-645514",
-      "title": "Green Salad With Fresh Orange Juice Dressing",
+      "title": "Salade verte avec vinaigrette au jus d'orange frais",
       "image": "https://img.spoonacular.com/recipes/645514-312x231.jpg",
       "readyInMinutes": 15,
       "servings": 2,
@@ -1080,90 +788,90 @@
       "license": "CC BY 3.0",
       "ingredients": [
         {
-          "name": "carrot",
-          "original": "1/2 cup shredded carrot",
+          "name": "carotte",
+          "original": "1/2 tasse de carottes râpées",
           "amount": 120,
           "unit": "ml"
         },
         {
-          "name": "hardboiled eggs",
-          "original": "2 hard boiled eggs",
+          "name": "œufs durs",
+          "original": "2 œufs durs",
           "amount": 2,
           "unit": ""
         },
         {
-          "name": "granulated sugar",
-          "original": "1 tablespoon granulated sugar",
+          "name": "sucre en poudre",
+          "original": "1 cuillère à soupe de sucre en poudre",
           "amount": 15,
           "unit": "ml"
         },
         {
-          "name": "apple",
-          "original": "1 green apple,wash and diced",
+          "name": "pomme",
+          "original": "1 pomme verte, lavée et coupée en dés",
           "amount": 1,
           "unit": ""
         },
         {
-          "name": "ground pepper",
-          "original": "1 teaspoon ground white pepper",
+          "name": "poivre",
+          "original": "1 cuillère à café de poivre blanc moulu",
           "amount": 5,
           "unit": "ml"
         },
         {
           "name": "jicama",
-          "original": "1/2 cup jicama",
+          "original": "1/2 tasse de jicama",
           "amount": 120,
           "unit": "ml"
         },
         {
-          "name": "lime",
-          "original": "1 lime",
+          "name": "citron vert",
+          "original": "1 citron vert",
           "amount": 1,
           "unit": ""
         },
         {
-          "name": "olive oil",
-          "original": "4 tablespoons olive oil",
+          "name": "huile d'olive",
+          "original": "4 cuillères à soupe d'huile d'olive",
           "amount": 60,
           "unit": "ml"
         },
         {
           "name": "oranges",
-          "original": "2 fresh oranges",
+          "original": "2 oranges fraîches",
           "amount": 2,
           "unit": ""
         },
         {
-          "name": "romaine lettuce",
-          "original": "1 head romaine lettuce",
+          "name": "laitue romaine",
+          "original": "1 pied de laitue romaine",
           "amount": 1,
           "unit": "head"
         },
         {
-          "name": "sea salt",
-          "original": "1 tablespoon sea salt",
+          "name": "sel marin",
+          "original": "1 cuillère à soupe de sel marin",
           "amount": 15,
           "unit": "ml"
         },
         {
-          "name": "tomato",
-          "original": "1 tomato",
+          "name": "tomate",
+          "original": "1 tomate",
           "amount": 1,
           "unit": ""
         }
       ],
       "instructions": [
-        "Wash and cut all fruits and vegetables, drain and set aside.Wash and cut fresh oranges and lime into halve, squish into a small bowl, then mix with sea salt, sugar, olive oil and ground white pepper.",
-        "Mix well ,check the seasoning then drizzle the orange juice mixture over your green salad.",
-        "Add hard boiled egg over the salad and serve."
+        "Lavez et coupez tous les fruits et légumes, égouttez et réservez. Lavez et coupez les oranges fraîches et le citron vert en deux, pressez-les dans un petit bol, puis mélangez avec le sel marin, le sucre, l'huile d'olive et le poivre blanc.",
+        "Mélangez bien, goûtez et rectifiez l'assaisonnement, puis arrosez la salade verte avec le mélange de jus d'orange.",
+        "Ajoutez les œufs durs sur la salade et servez."
       ],
       "dishTypes": [
-        "side dish",
-        "lunch",
-        "main course",
-        "salad",
-        "main dish",
-        "dinner"
+        "accompagnement",
+        "déjeuner",
+        "plat principal",
+        "salade",
+        "plat principal",
+        "dîner"
       ],
       "flags": [
         "végétarien"
@@ -1175,7 +883,7 @@
     },
     {
       "id": "sp-1098350",
-      "title": "Light Greek Lemon Chicken Orzo Soup",
+      "title": "Soupe grecque légère au poulet et orzo au citron",
       "image": "https://img.spoonacular.com/recipes/1098350-312x231.jpg",
       "readyInMinutes": 30,
       "servings": 8,
@@ -1189,88 +897,88 @@
       "license": "CC BY 3.0",
       "ingredients": [
         {
-          "name": "chicken breasts",
-          "original": "3 cooked chicken breasts",
+          "name": "blancs de poulet",
+          "original": "3 blancs de poulet cuits",
           "amount": 3,
           "unit": ""
         },
         {
-          "name": "chicken broth",
-          "original": "2 32 oz. boxes of chicken broth",
+          "name": "bouillon de poulet",
+          "original": "2 boîtes de 32 oz. de bouillon de poulet",
           "amount": 1792,
           "unit": "g"
         },
         {
-          "name": "carrots",
-          "original": "3 carrots, peeled and diced",
+          "name": "carottes",
+          "original": "3 carottes épluchées et coupées en dés",
           "amount": 3,
           "unit": ""
         },
         {
-          "name": "celery stalks",
-          "original": "3 celery stalks, diced",
+          "name": "branches de céleri",
+          "original": "3 branches de céleri coupées en dés",
           "amount": 3,
           "unit": ""
         },
         {
-          "name": "thyme",
-          "original": "3-4 sprigs fresh thyme",
+          "name": "thym",
+          "original": "3-4 branches de thym frais",
           "amount": 3,
           "unit": "sprigs"
         },
         {
-          "name": "extra virgin olive oil",
-          "original": "1 teaspoon extra virgin olive oil",
+          "name": "huile d'olive extra vierge",
+          "original": "1 cuillère à café d'huile d'olive extra vierge",
           "amount": 5,
           "unit": "ml"
         },
         {
-          "name": "orzo pasta",
-          "original": "2 cups orzo pasta",
+          "name": "pâtes orzo",
+          "original": "2 tasses de pâtes orzo",
           "amount": 480,
           "unit": "ml"
         },
         {
-          "name": "ground thyme",
-          "original": "1 Tbs ground thyme",
+          "name": "thym moulu",
+          "original": "1 cuillère à soupe de thym moulu",
           "amount": 1,
           "unit": "Tbs"
         },
         {
-          "name": "salt",
-          "original": "1 Tbs salt",
+          "name": "sel",
+          "original": "1 cuillère à soupe de sel",
           "amount": 1,
           "unit": "Tbs"
         },
         {
-          "name": "pepper",
-          "original": "1 Tbs pepper",
+          "name": "poivre",
+          "original": "1 cuillère à soupe de poivre",
           "amount": 1,
           "unit": "Tbs"
         },
         {
-          "name": "lemon",
-          "original": "1 large lemon",
+          "name": "citron",
+          "original": "1 gros citron",
           "amount": 1,
           "unit": "large"
         }
       ],
       "instructions": [
-        "In a large soup pot, heat olive oil on medium high.",
-        "Add carrots and celery and cook for 5 minutes on medium.",
-        "Add chicken broth.",
-        "Add ground thyme, salt and pepper.",
-        "Add cooked, diced chicken breasts and fresh thyme.Bring to boil.",
-        "Add orzo and cook for 7-10 minutes until pasta is cooked.",
-        "Add the lemon zest and juice from 1 large lemon.",
-        "Serve with a slice of lemon."
+        "Dans une grande casserole à soupe, faire chauffer l'huile d'olive à feu moyen-élevé.",
+        "Ajouter les carottes et le céleri, cuire 5 minutes à feu moyen.",
+        "Verser le bouillon de poulet.",
+        "Ajouter le thym moulu, le sel et le poivre.",
+        "Ajouter les blancs de poulet cuits et coupés en dés ainsi que le thym frais. Porter à ébullition.",
+        "Ajouter les pâtes orzo et cuire 7 à 10 minutes jusqu'à ce que les pâtes soient tendres.",
+        "Ajouter le zeste et le jus d'1 gros citron.",
+        "Servir avec une tranche de citron."
       ],
       "dishTypes": [
-        "lunch",
-        "soup",
-        "main course",
-        "main dish",
-        "dinner"
+        "déjeuner",
+        "soupe",
+        "plat principal",
+        "plat de résistance",
+        "dîner"
       ],
       "flags": [
         "gluten"
@@ -1282,7 +990,7 @@
     },
     {
       "id": "sp-641565",
-      "title": "Donkatsu - Korean Breaded Pork Cutlet",
+      "title": "Donkatsu - Escalope de porc panée coréenne",
       "image": "https://img.spoonacular.com/recipes/641565-312x231.jpg",
       "readyInMinutes": 30,
       "servings": 4,
@@ -1296,73 +1004,73 @@
       "license": "CC BY 3.0",
       "ingredients": [
         {
-          "name": "cabbage",
-          "original": "•1/4 head cabbage, thinly shredded",
+          "name": "chou",
+          "original": "•1/4 de tête de chou, finement émincée",
           "amount": 0.25,
           "unit": "head"
         },
         {
-          "name": "carrot",
-          "original": "•1/2 carrot, grated or shredded",
+          "name": "carottes",
+          "original": "•1/2 carotte, râpée ou émincée",
           "amount": 0.5,
           "unit": ""
         },
         {
-          "name": "eggs",
-          "original": "•2 beaten eggs",
+          "name": "œufs ",
+          "original": "•2 œufs battus",
           "amount": 2,
           "unit": ""
         },
         {
-          "name": "flour",
-          "original": "•1/2 cup flour",
+          "name": "AAC",
+          "original": "1/2 concombre,",
           "amount": 120,
           "unit": "ml"
         },
         {
-          "name": "katsu sauce",
-          "original": "•katsu sauce",
+          "name": "sauce katsu",
+          "original": "• sauce katsu",
           "amount": 4,
           "unit": "servings"
         },
         {
-          "name": "panko bread crumbs",
-          "original": "•2 cups panko bread crumbs",
+          "name": "Chapelure Panko",
+          "original": "•2 tasses de chapelure panko",
           "amount": 480,
           "unit": "ml"
         },
         {
-          "name": "pork chops",
-          "original": "4 boneless pork chops (thin cut)",
+          "name": "côtes de porc",
+          "original": "4 côtelettes de porc désossées (coupées fines)",
           "amount": 4,
           "unit": ""
         },
         {
-          "name": "salt and pepper",
-          "original": "•salt and pepper to taste",
+          "name": "sel et poivre",
+          "original": "• Sel et poivre au goût",
           "amount": 4,
           "unit": "servings"
         },
         {
-          "name": "vegetable oil",
-          "original": "•vegetable oil",
+          "name": "Huile d’olive extra vierge",
+          "original": "Huiles végétales",
           "amount": 4,
           "unit": "servings"
         }
       ],
       "instructions": [
-        "Trim off fat from pork chops (usually on the sides), then pound into thin pieces with tenderizer. Season with salt and pepper.Coat pork with flour, then beaten egg, and lastly panko bread crumbs.",
-        "Heat vegetable oil in pan or skillet on medium heat.Fry until golden brown and cooked through (you can cut to check insides). Usually takes about 8-10 minutes total if fully submerged in oil.",
-        "Remove cutlets from the oil and drain on paper towel to remove excess oil and cool.",
-        "Drain shredded cabbage well.",
-        "Cut each cutlet into small pieces and serve on plate with cabbage slaw.",
-        "Serve with katsu sauce for dipping and serve with rice."
+        "Retirer la graisse des côtelettes de porc (généralement sur les côtés), puis les aplatir en fines tranches à l’aide d’un attendrisseur. Assaisonner avec du sel et du poivre. Enrober le porc de farine, puis d’œuf battu, et enfin de chapelure panko.",
+        "Faites chauffer l'huile végétale dans une poêle ou une sauteuse à feu moyen. Faites frire jusqu'à ce que les morceaux soient bien dorés et cuits à cœur (vous pouvez les couper pour vérifier l'intérieur). Cela prend généralement environ 8 à 10 minutes au total si les morceaux sont complètement immergés dans l'huile.",
+        "Retirer les côtelettes de l’huile et les égoutter sur du papier absorbant pour éliminer l’excès d’huile et les laisser refroidir.",
+        "Bien égoutter le chou râpé.",
+        "Couper chaque côtelette en petits morceaux et servir sur une assiette avec de la salade de chou.",
+        "Servir avec de la sauce katsu pour tremper et accompagner de riz."
       ],
       "dishTypes": [
-        "lunch",
-        "main course",
-        "main dish",
-        "dinner"
+        "déjeuner",
+        "plat principal",
+        "Plat principal ",
+        "dîner"
       ],
       "flags": [
         "gluten"
@@ -1374,7 +1082,7 @@
     },
     {
       "id": "sp-639722",
-      "title": "Coconut and Whole Wheat Chicken Tenders",
+      "title": "Bouchées de poulet à la noix de coco et blé complet",
       "image": "https://img.spoonacular.com/recipes/639722-312x231.jpg",
       "readyInMinutes": 30,
       "servings": 2,
@@ -1388,43 +1096,249 @@
       "license": "CC BY 3.0",
       "ingredients": [
         {
-          "name": "chicken tenders",
-          "original": "1 1 pound package of chicken tenders",
+          "name": "blancs de poulet",
+          "original": "1 paquet de 450 g de blancs de poulet",
           "amount": 454,
           "unit": "g"
         },
         {
-          "name": "egg whites",
-          "original": "2 egg whites",
+          "name": "blancs d’œufs",
+          "original": "2 blancs d’œufs",
           "amount": 2,
           "unit": ""
         },
         {
-          "name": "coconut",
-          "original": "1/2 cup of unsweetened coconut",
+          "name": "noix de coco",
+          "original": "125 ml de noix de coco râpée non sucrée",
           "amount": 120,
           "unit": "ml"
         },
         {
-          "name": "bread crumbs",
-          "original": "1/2 cup of whole wheat bread crumbs",
+          "name": " chapelure",
+          "original": "125 ml de chapelure de blé complet",
           "amount": 120,
           "unit": "ml"
         }
       ],
       "instructions": [
-        "Pre",
-        "Heat the oven to 350 degrees",
-        "Dip chicken tenders in egg whites",
-        "Mix together the whole wheat crumbs and unsweetened coconut",
-        "Roll eggy chicken in the breadcrumbs/coconut mixture",
-        "Place on a cookie sheet in bake for 20 minutes"
+        "Préchauffez",
+        "Préchauffez le four à 180 °C (thermostat 6)",
+        "Trempez les blancs de poulet dans les blancs d’œufs",
+        "Mélangez la chapelure et la noix de coco râpée",
+        "Enrobez les blancs de poulet des deux côtés dans le mélange chapelure/noix de coco",
+        "Déposez sur une plaque de cuisson et enfournez 20 minutes"
       ],
       "dishTypes": [
-        "lunch",
-        "main course",
-        "main dish",
-        "dinner"
+        "déjeuner",
+        "plat principal",
+        "plat de résistance",
+        "dîner"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "sp-1096261",
+      "title": "Saumon enveloppé de bacon",
+      "image": "https://img.spoonacular.com/recipes/1096261-312x231.jpg",
+      "readyInMinutes": 25,
+      "servings": 2,
+      "spoonacularScore": 79.8,
+      "aggregateLikes": 1,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/BFCHJ5LK/aip-bacon-wrapped-salmon-recipe",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "filets de saumon",
+          "original": "2 filets de saumon, frais ou congelés",
+          "amount": 2,
+          "unit": ""
+        },
+        {
+          "name": "bacon",
+          "original": "Tranches de bacon",
+          "amount": 4,
+          "unit": "slices"
+        },
+        {
+          "name": "huile d’olive",
+          "original": "1 cuillerée à soupe d’huile d’olive",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Artemisia dracunculus",
+          "original": "2 cuillères à soupe d’estragon frais, pour garnir",
+          "amount": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "2 quartiers de citron",
+          "original": "2 quartiers de citron, pour le dressage",
+          "amount": 2,
+          "unit": ""
+        }
+      ],
+      "instructions": [
+        "Préchauffer le four à 180 °C (350 °F). Sécher les filets de saumon en les tapotant. Enrouler le bacon autour des filets.",
+        "Déposer les filets sur une plaque de cuisson et les arroser d’huile d’olive.",
+        "Cuire au four pendant 15 à 20 minutes. ",
+        "Servez garni d’estragon haché et de quartiers de citron."
+      ],
+      "dishTypes": [
+        "déjeuner",
+        "plat principal",
+        "Plat principal ",
+        "dîner"
+      ],
+      "flags": [],
+      "gluten": false,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "sp-650523",
+      "title": "Filet de poisson blanc pané aux noix de macadamia",
+      "image": "https://img.spoonacular.com/recipes/650523-312x231.jpg",
+      "readyInMinutes": 25,
+      "servings": 4,
+      "spoonacularScore": 79.7,
+      "aggregateLikes": 1,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/M6B64DBS/macadamia-crusted-whitefish",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "œufs",
+          "original": "2 œufs",
+          "amount": 2,
+          "unit": ""
+        },
+        {
+          "name": "farine",
+          "original": "3 1/4 tasses de farine tout usage",
+          "amount": 780,
+          "unit": "ml"
+        },
+        {
+          "name": "poivre au citron",
+          "original": "1 cuillère à café de poivre au citron",
+          "amount": 5,
+          "unit": "ml"
+        },
+        {
+          "name": "noix de macadamia",
+          "original": "1 tasse de noix de macadamia",
+          "amount": 240,
+          "unit": "ml"
+        },
+        {
+          "name": "huile",
+          "original": "2 cuillères à soupe d'huile",
+          "amount": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "panko",
+          "original": "1/2 tasse de panko",
+          "amount": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "tilapia",
+          "original": "450 g de tilapia",
+          "amount": 454,
+          "unit": "g"
+        }
+      ],
+      "instructions": [
+        "Prenez trois bols et ajoutez-y les œufs battus dans le premier, la farine dans le second, et dans le troisième, le panko, les noix de macadamia et le poivre au citron.Mouillez d'abord le poisson dans la farine, puis dans l'œuf, et enfin dans le mélange aux noix de macadamia.",
+        "Faites chauffer l'huile dans une grande poêle à feu vif. Quand l'huile est bien chaude, ajoutez le poisson et faites-le cuire environ 3 minutes de chaque côté, jusqu'à ce qu'il soit bien cuit. Servez. Si nécessaire, changez l'huile à mi-cuisson."
+      ],
+      "dishTypes": [
+        "déjeuner",
+        "plat principal",
+        "plat de résistance",
+        "dîner"
+      ],
+      "flags": [],
+      "gluten": false,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "sp-660588",
+      "title": "Wraps au saumon fumé et à la ricotta",
+      "image": "https://img.spoonacular.com/recipes/660588-312x231.jpg",
+      "readyInMinutes": 10,
+      "servings": 4,
+      "spoonacularScore": 75.9,
+      "aggregateLikes": 1,
+      "rating": null,
+      "reviews": null,
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.foodista.com/recipe/XKTZLGJY/sophies-smoked-salmon-ricotta-wraps",
+      "credit": "Foodista.com – The Cooking Encyclopedia Everyone Can Edit",
+      "license": "CC BY 3.0",
+      "ingredients": [
+        {
+          "name": "Feuilles de roquette",
+          "original": "Feuilles de roquette, nettoyées, 57 g",
+          "amount": 56,
+          "unit": "g"
+        },
+        {
+          "name": "Feuilles de basilic ",
+          "original": "Feuilles de basilic ",
+          "amount": 12,
+          "unit": ""
+        },
+        {
+          "name": "ricotta de brebis",
+          "original": "8 cuillères à soupe de ricotta de brebis fraîche",
+          "amount": 120,
+          "unit": "ml"
+        },
+        {
+          "name": "le saumon",
+          "original": "Saumon fumé, environ 200 g",
+          "amount": 196,
+          "unit": "g"
+        },
+        {
+          "name": "wraps de tortillas",
+          "original": "4 petits wraps de tortillas",
+          "amount": 4,
+          "unit": ""
+        }
+      ],
+      "instructions": [
+        "Placer 1 tortilla sur une assiette allant au micro-ondes. Humidifier légèrement la tortilla avec de l’eau. Éponger l’excès d’eau avec du papier absorbant.",
+        "Mettre au micro-ondes à la puissance maximale pendant 40 secondes. Sortir la tortilla du micro-ondes. La tortilla ne sera pas chaude.",
+        "Étaler 2 c. à s. de ricotta sur toute la surface de la tortilla. Maintenant, déposer 1/4 du saumon fumé sur la ricotta.",
+        "Déposer 1/4 des feuilles de roquette sur le saumon.",
+        "Ajouter 3 feuilles de basilic hachées. Maintenant, au lieu de rouler la tortilla, rabattre légèrement le côté gauche vers le milieu de la tortilla, puis rabattre légèrement le côté droit vers le milieu, puis rouler délicatement la tortilla garnie. Prendre la tortilla roulée et la retourner.",
+        "Couper en diagonale en 2. Répéter l’opération avec les autres tortillas jusqu’à avoir préparé les 4 wraps."
+      ],
+      "dishTypes": [
+        "déjeuner",
+        "plat principal",
+        "Plat principal ",
+        "dîner"
       ],
       "flags": [
         "gluten"
