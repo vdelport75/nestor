@@ -110,3 +110,30 @@ node tools/export-embedded.js    # ré-exporte le catalogue embarqué
 node tools/weekly-recipes.js --source=embedded   # seed de data/week.json hors ligne
 node tools/weekly-recipes.js --dry-run            # teste une génération sans écrire
 ```
+
+## Documentation
+
+### Confidentialité
+Drive, Sheets et Keep ne sont jamais modifiés automatiquement par l’app :
+les choix, notes, signatures locales, historique et menu en cours restent en
+localStorage, sur l’appareil uniquement. La liste de courses est seulement
+copiée ou téléchargée après validation explicite.
+
+### Sources des recettes
+Menu de la semaine généré via Spoonacular (recettes à licence ouverte, crédit
+et lien source sur chaque fiche), repli TheMealDB (CC BY), puis catalogue
+embarqué Jow/TheMealDB. Données : https://spoonacular.com/food-api.
+Les titres, ingrédients et étapes sont traduits en français à la génération du
+menu (voir `tools/weekly-recipes.js`) : le panneau « Voir la recette » de l’app
+affiche directement la recette en français. Le lien « fiche source » ouvre la
+page originale via le proxy Google Translate en français
+(`translate.google.com/translate?sl=auto&tl=fr&u=...`) ; le bouton « Copier le
+lien » conserve l’URL originale pour l’attribution.
+
+### Post-sélection (retrouver les recettes après les courses)
+À la validation du menu, celui-ci est mémorisé localement
+(`nestor.lastmenu.v1`). Au rechargement de l’app, si le menu de la semaine
+courante existe encore, un bouton « Reprendre le menu de la semaine » mène
+directement à l’étape Courses, dont le récap affiche chaque repas avec sa
+recette dépliable (ingrédients + étapes). Les semaines passées restent dans
+l’historique local de l’étape shortlist (export/import JSON manuel).

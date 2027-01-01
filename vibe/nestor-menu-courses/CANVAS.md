@@ -19,6 +19,7 @@ const WEEKLY_MENU_URL = "data/week.json";
 const WEEKLY_MAX_AGE_DAYS = 10;
 const RATINGS_KEY = "nestor.ratings.v1";
 const FAVS_KEY = "nestor.signatures.local.v1";
+const LAST_MENU_KEY = "nestor.lastmenu.v1";
 
 const item = (id, name, qty, unit, category, options = {}) => ({
   id,
@@ -656,6 +657,30 @@ function clearHistory(storage) {
   return [];
 }
 
+function loadLastMenu(storage) {
+  try {
+    const store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!store) return null;
+    const raw = store.getItem(LAST_MENU_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed.week !== "string" || !Array.isArray(parsed.slots)) return null;
+    return parsed;
+  } catch (error) {
+    return null;
+  }
+}
+
+function persistLastMenu(entry, storage) {
+  try {
+    const store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (store) store.setItem(LAST_MENU_KEY, JSON.stringify(entry));
+  } catch (error) {
+    // stockage indisponible : le menu reste en mémoire
+  }
+  return entry;
+}
+
 function loadRatings(storage) {
   try {
     const store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
@@ -1082,9 +1107,8 @@ function Pill({ children, tone = "neutral" }) {
 function translatedSourceUrl(url) {
   try {
     const u = new URL(url);
-    if (!u.hostname) return url;
-    const sep = u.search ? "&" : "?";
-    return `https://${u.hostname.replace(/\./g, "-")}.translate.goog${u.pathname}${u.search}${sep}_x_tr_sl=auto&_x_tr_tl=fr&_x_tr_hl=fr`;
+    if (!u.hostname || !/^https?:$/.test(u.protocol)) return url;
+    return "https://translate.google.com/translate?sl=auto&tl=fr&u=" + encodeURIComponent(url);
   } catch (error) {
     return url;
   }
@@ -1139,7 +1163,7 @@ function shuffle(list) {
   return arr;
 }
 
-function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }) {
+function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs, canResume, onResume }) {
   const [index, setIndex] = useState(0);
   const deck = useMemo(() => shuffle(pool || ACTIVE_RECIPES).slice(0, DECK_SIZE), [pool]);
   const x = useMotionValue(0);
@@ -1183,7 +1207,7 @@ function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }
           <p><strong className="text-[#25332d]">4.</strong> La liste est regroupée par Carrefour, Picard et Marché, puis copiable au format Keep.</p>
         </div>
       </section>
-      <section className="rounded-[1.75rem] bg-[#25332d] p-6 text-white"><h2 className="font-extrabold">Aucun envoi automatique</h2><p className="mt-3 text-sm leading-6 text-white/70">Drive, Sheets et Keep ne sont jamais modifiés par le swipe. La liste est seulement copiée ou téléchargée après tes validations.</p><p className="mt-3 text-xs leading-5 text-white/50">Sources des recettes : {menuSource && menuSource.weekly ? "menu de la semaine généré via Spoonacular (recettes à licence ouverte, crédit et lien source sur chaque fiche), repli TheMealDB (CC BY)" : "Jow et TheMealDB (base ouverte, licence CC BY, crédit affiché sur chaque fiche et lien source vérifiable)"}. Photos réelles des recettes.{menuSource && menuSource.weekly && <span> Données : <a href="https://spoonacular.com/food-api" target="_blank" rel="noreferrer noopener" className="underline">spoonacular.com/food-api</a>.</span>}</p></section>
+      <section className="rounded-[1.75rem] bg-[#25332d] p-6 text-white"><h2 className="font-extrabold">Rien n’est envoyé ailleurs</h2><p className="mt-3 text-sm leading-6 text-white/70">Tes choix, notes et historique restent sur cet appareil. Drive, Sheets et Keep ne sont jamais modifiés automatiquement : tu copies ou télécharges la liste quand tu veux, après l’avoir vérifiée.</p></section>
     </div>
   );
 
@@ -1240,6 +1264,7 @@ function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }
           </div>
           <p className="mt-4 text-center text-xs text-[#8a948c]">Glisser, utiliser les boutons ou les flèches du clavier.</p>
           <button type="button" onClick={onFinished} className="mx-auto mt-5 flex rounded-full border border-[#2f6652] bg-white px-6 py-3 text-sm font-extrabold text-[#2f6652] shadow-sm">Voir ma shortlist ({keptCount}) →</button>
+          {canResume && <button type="button" onClick={onResume} className="mx-auto mt-3 flex rounded-full bg-[#2f6652] px-6 py-3 text-sm font-extrabold text-white shadow-lg">Reprendre le menu de la semaine →</button>}
           <p className="mt-2 text-center text-xs text-[#8a948c]">Deck de {deck.length} cartes mélangées à chaque visite : pas besoin de tout swiper, le menu se complète tout seul ensuite.</p>
         </section>
         <aside className="hidden lg:block">{helpPanels}</aside>
@@ -1310,6 +1335,7 @@ function AppContent() {
   const [rememberMenu, setRememberMenu] = useState(true);
   const [confirmClearHistory, setConfirmClearHistory] = useState(false);
   const [openDetails, setOpenDetails] = useState({});
+  const [lastMenu, setLastMenu] = useState(() => loadLastMenu());
   const contentRef = useRef(null);
   const importRef = useRef(null);
   const currentWeek = weekStartISO(new Date());
@@ -1441,7 +1467,20 @@ function AppContent() {
       setHistory(previous => recordHistory(previous, entry));
     }
     setMenuError("");
+    const savedMenu = { week: currentWeek, at: new Date().toISOString(), slots: nextSlots.map(slot => ({ type: slot.type, label: slot.label, recipeId: slot.recipeId, servings: slot.servings })) };
+    setLastMenu(savedMenu);
+    persistLastMenu(savedMenu);
     setMenuValidated(true);
+    setStep("courses");
+  }
+
+  function resumeMenu() {
+    if (!lastMenu || lastMenu.week !== currentWeek || !Array.isArray(lastMenu.slots)) return;
+    const restored = makeSlots(dinners, lunches, defaultServings, lastMenu.slots).filter(slot => getRecipe(slot.recipeId));
+    if (!restored.length) return;
+    setSlots(restored);
+    setMenuValidated(true);
+    setMenuError("");
     setStep("courses");
   }
 
@@ -1538,7 +1577,7 @@ function AppContent() {
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#25332d] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white">Aller au contenu</a>
       <AppHeader step={step} onReset={reset} />
       <div id="contenu" ref={contentRef} tabIndex={-1} className="outline-none">
-      {step === "swipe" && <SwipeStep decisions={decisions} pool={pool} menuSource={menuSource} favs={favs} onDecision={(id, decision) => setDecisions(previous => ({ ...previous, [id]: decision }))} onFinished={() => setStep("review")} />}
+      {step === "swipe" && <SwipeStep decisions={decisions} pool={pool} menuSource={menuSource} favs={favs} canResume={Boolean(lastMenu && lastMenu.week === currentWeek)} onResume={resumeMenu} onDecision={(id, decision) => setDecisions(previous => ({ ...previous, [id]: decision }))} onFinished={() => setStep("review")} />}
 
       {step === "review" && (
         <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5 sm:py-8">

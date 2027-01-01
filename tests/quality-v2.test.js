@@ -102,7 +102,7 @@ console.log("test-v2.js : hygiène des sources OK (" + api.recipes.length + " re
 
 // --- lien vers la fiche source ouvert en français (proxy translate.goog) ---
 assert(source.includes("translatedSourceUrl"), "helper translatedSourceUrl présent");
-assert(source.includes("translate.goog"), "proxy Google Translate utilisé pour ouvrir la fiche source en FR");
+assert(source.includes("translate.google.com/translate?sl=auto&tl=fr&u="), "fiche source ouverte en FR via le proxy translate.google.com");
 assert(source.includes("(FR)"), "libellés des liens source marqués (FR)");
 console.log("test-v2.js : lien source traduit en FR OK");
 
@@ -123,3 +123,10 @@ assert(source.includes('<img src="__NESTOR_LOGO_ICON__" alt="Nestor"'), "logo im
 assert(buildScript.includes("__NESTOR_FAVICON__") && buildScript.includes('rel="icon"'), "favicon injecté dans le head à la génération");
 assert(fs.existsSync(path.join(__dirname, "..", "tools", "logo-icon192.b64")) && fs.existsSync(path.join(__dirname, "..", "tools", "logo-favicon32.b64")), "assets logo présents dans tools/");
 console.log("test-v2.js : logo intégré (en-tête + favicon) OK");
+
+// --- post-sélection : menu validé persisté localement et bouton Reprendre ---
+assert(source.includes('const LAST_MENU_KEY = "nestor.lastmenu.v1"'), "clé lastMenu définie");
+assert(source.includes("Reprendre le menu de la semaine"), "bouton Reprendre le menu présent à l’étape swipe");
+assert(source.includes("persistLastMenu(savedMenu)"), "menu validé persisté dans localStorage");
+assert(source.includes("Rien n’est envoyé ailleurs"), "panneau d’aide raccourci (texte rassurant)");
+console.log("test-v2.js : post-sélection (reprendre le menu) + aide raccourcie OK");
