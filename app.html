@@ -6,21 +6,36 @@
 <title>Nestor : menus &amp; courses</title>
 <meta name="description" content="Planification de menus et liste de courses, 100 % locale : aucune donnée n'est envoyée." />
 <script>
+window.__diag = [];
 window.addEventListener("error", function (e) {
-  var el = document.getElementById("nestor-root");
-  if (el && !el.dataset.failed) {
-    el.dataset.failed = "1";
-    el.innerHTML = '<div style="font-family:sans-serif;padding:2rem;color:#b91c1c">Erreur de chargement : ' + String((e && e.message) || "script") + " — recharge la page, ou essaie https://cdn.jsdelivr.net/gh/vdelport75/nestor@main/app.html</div>";
+  var msg = (e && e.message) ? e.message : "error";
+  var where = (e && e.filename) ? (e.filename.split("/").pop() + ":" + e.lineno) : "";
+  var res = (e && e.target && e.target.src) ? (" ressource:" + e.target.src) : "";
+  window.__diag.push("ERR " + msg + " " + where + res);
+  var b = document.getElementById("diag-banner");
+  if (b) { b.style.display = "block"; b.textContent = "Diagnostic Nestor : " + window.__diag.join(" | "); }
+}, true);
+setTimeout(function () {
+  var r = document.getElementById("nestor-root");
+  if (r && !r.dataset.mounted) {
+    window.__diag.push("app non montee apres 8s");
+    var b = document.getElementById("diag-banner");
+    if (b) { b.style.display = "block"; b.textContent = "Diagnostic Nestor : " + window.__diag.join(" | "); }
   }
-});
+}, 8000);
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
-<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/framer-motion@11/dist/framer-motion.js"></script>
-<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script>window.__diag.push("react:" + typeof window.React);</script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.__diag.push("react-dom:" + typeof window.ReactDOM);</script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/framer-motion@11/dist/framer-motion.js"></script>
+<script>window.__diag.push("motion:" + typeof (window.Motion || window.framerMotion));</script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+<script>window.__diag.push("babel:" + typeof window.Babel);</script>
 </head>
 <body>
+<div id="diag-banner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#b91c1c;color:#fff;font:12px/1.5 monospace;padding:6px 10px;white-space:pre-wrap"></div>
 <div id="nestor-root"><p style="font-family:sans-serif;padding:2rem;color:#617068">Chargement de Nestor…</p></div>
 <script type="text/babel" data-presets="react">
 const { useEffect, useMemo, useRef, useState } = React;
@@ -1281,15 +1296,3 @@ function AppContent() {
               <article key={recipe.id} className={`rounded-3xl border bg-white p-5 shadow-sm ${decisions[recipe.id] === "keep" ? "border-[#9fc4ae]" : "border-[#e5e7df] opacity-70"}`}>
                 <div className="flex items-start justify-between gap-3"><div><Pill tone={decisions[recipe.id] === "keep" ? "green" : "neutral"}>{decisions[recipe.id] === "keep" ? "Retenue" : "Écartée"}</Pill><h2 className="mt-3 text-lg font-extrabold leading-tight">{recipe.title}</h2></div><RecipeImage recipe={recipe} className="h-16 w-16 shrink-0 rounded-2xl object-cover" /></div>
                 <p className="mt-3 text-sm leading-6 text-[#617068]">{recipe.adaptation}</p>
-                <div className="mt-4 flex items-center justify-between gap-3"><SourceLink url={recipe.url} label="Source" /><button type="button" onClick={() => setDecisions(previous => ({ ...previous, [recipe.id]: decisions[recipe.id] === "keep" ? "skip" : "keep" }))} className="rounded-full border border-[#d8ddd3] px-4 py-2 text-xs font-bold">{decisions[recipe.id] === "keep" ? "Écarter" : "Retenir"}</button></div>
-              </article>
-            ))}
-          </div>
-          <section className="mt-8 rounded-3xl border border-[#e5e7df] bg-white p-5 shadow-sm">
-            <h2 className="font-extrabold">Historique local · semaine du {formatWeekLabel(currentWeek)}</h2>
-            <p className="mt-1 text-xs leading-5 text-[#7b867e]">Conservé uniquement dans ce navigateur (localStorage) : rien n’est envoyé à Drive, Sheets, Keep ou un autre service. Les recettes vues les {HISTORY_LOOKBACK_WEEKS} dernières semaines sont évitées quand c’est possible, pour que le menu se réinvente chaque semaine.</p>
-            {history.length === 0 ? (
-              <p className="mt-3 text-sm text-[#617068]">Aucune semaine mémorisée pour l’instant. Coche « Mémoriser ce menu » lors de la validation pour commencer l’historique.</p>
-            ) : (
-              <ul className="mt-3 space-y-2">
-                {history.slice(0, 4).map(entry => (

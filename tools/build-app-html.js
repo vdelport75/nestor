@@ -33,32 +33,53 @@ const motion = FM.motion || new Proxy({}, { get: function (_, tag) {
 `;
 const mount = `
 const rootElement = document.getElementById("nestor-root");
+rootElement.dataset.mounted = "1";
 ReactDOM.createRoot(rootElement).render(React.createElement(NestorApp));
 `;
 
-const html = `<!DOCTYPE html>
-<html lang="fr">
-<head>
+// Diagnostic non destructif : bandeau fixe en haut, jamais dans #nestor-root.
+const diag = `<script>
+window.__diag = [];
+window.addEventListener("error", function (e) {
+  var msg = (e && e.message) ? e.message : "error";
+  var where = (e && e.filename) ? (e.filename.split("/").pop() + ":" + e.lineno) : "";
+  var res = (e && e.target && e.target.src) ? (" ressource:" + e.target.src) : "";
+  window.__diag.push("ERR " + msg + " " + where + res);
+  var b = document.getElementById("diag-banner");
+  if (b) { b.style.display = "block"; b.textContent = "Diagnostic Nestor : " + window.__diag.join(" | "); }
+}, true);
+setTimeout(function () {
+  var r = document.getElementById("nestor-root");
+  if (r && !r.dataset.mounted) {
+    window.__diag.push("app non montee apres 8s");
+    var b = document.getElementById("diag-banner");
+    if (b) { b.style.display = "block"; b.textContent = "Diagnostic Nestor : " + window.__diag.join(" | "); }
+  }
+}, 8000);
+</script>`;
+
+const head = `<head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Nestor : menus &amp; courses</title>
 <meta name="description" content="Planification de menus et liste de courses, 100 % locale : aucune donnée n'est envoyée." />
-<script>
-window.addEventListener("error", function (e) {
-  var el = document.getElementById("nestor-root");
-  if (el && !el.dataset.failed) {
-    el.dataset.failed = "1";
-    el.innerHTML = '<div style="font-family:sans-serif;padding:2rem;color:#b91c1c">Erreur de chargement : ' + String((e && e.message) || "script") + " — recharge la page, ou essaie https://cdn.jsdelivr.net/gh/vdelport75/nestor@main/app.html</div>";
-  }
-});
-</script>
+${diag}
 <script src="https://cdn.tailwindcss.com"></script>
-<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/framer-motion@11/dist/framer-motion.js"></script>
-<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
-</head>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script>window.__diag.push("react:" + typeof window.React);</script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.__diag.push("react-dom:" + typeof window.ReactDOM);</script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/framer-motion@11/dist/framer-motion.js"></script>
+<script>window.__diag.push("motion:" + typeof (window.Motion || window.framerMotion));</script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+<script>window.__diag.push("babel:" + typeof window.Babel);</script>
+</head>`;
+
+const html = `<!DOCTYPE html>
+<html lang="fr">
+${head}
 <body>
+<div id="diag-banner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#b91c1c;color:#fff;font:12px/1.5 monospace;padding:6px 10px;white-space:pre-wrap"></div>
 <div id="nestor-root"><p style="font-family:sans-serif;padding:2rem;color:#617068">Chargement de Nestor…</p></div>
 <script type="text/babel" data-presets="react">
 ${prelude}${source}${mount}
