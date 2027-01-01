@@ -1,0 +1,17 @@
+{
+  "weeks": [
+    {
+      "weekStart": "2027-01-04",
+      "source": "embedded",
+      "ids": [
+        "one-pot-poulet-orzo",
+        "lasagnes-epinards-chevre",
+        "galette-complete",
+        "poulet-legumes-verts",
+        "curry-courgettes-riz",
+        "soupe-betterave",
+        "cabillaud-moutarde"
+      ]
+    }
+  ]
+}

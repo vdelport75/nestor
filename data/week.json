@@ -1,0 +1,1107 @@
+{
+  "version": 1,
+  "generatedAt": "2027-01-01T10:44:12.353Z",
+  "weekStart": "2027-01-04",
+  "source": "embedded",
+  "dinners": 5,
+  "lunches": 2,
+  "meals": [
+    {
+      "id": "one-pot-poulet-orzo",
+      "title": "One pot crémeux au poulet & orzo",
+      "image": "https://static.jow.fr/1024x1024/recipes/WAEv3Zg6MaIWZw.jpg",
+      "readyInMinutes": 19,
+      "servings": 1,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "4,5/5",
+      "reviews": "331 notes",
+      "reviewsCount": 331,
+      "sourceUrl": "https://jow.fr/recipes/one-pot-cremeux-au-poulet-et-orzo-98h7lm8p5kbvmb4n0y1f",
+      "credit": "Jow",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Orzo",
+          "original": "100 g Orzo",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Poulet (escalope)",
+          "original": "1 escalope Poulet (escalope)",
+          "amount": 1,
+          "unit": "escalope"
+        },
+        {
+          "name": "Épinards (jeunes pousses)",
+          "original": "150 g Épinards (jeunes pousses)",
+          "amount": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Crème de soja",
+          "original": "15 ml Crème de soja",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Tomates séchées",
+          "original": "20 g Tomates séchées",
+          "amount": 20,
+          "unit": "g"
+        },
+        {
+          "name": "Bouillon de volaille",
+          "original": "0.25 cube Bouillon de volaille",
+          "amount": 0.25,
+          "unit": "cube"
+        },
+        {
+          "name": "Herbes de Provence",
+          "original": "1 pincée Herbes de Provence",
+          "amount": 1,
+          "unit": "pincée"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "one-pot",
+        "rapide",
+        "à adapter"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": true,
+      "slot": "dinner"
+    },
+    {
+      "id": "lasagnes-epinards-chevre",
+      "title": "Lasagnes aux épinards & au chèvre frais",
+      "image": "https://jevaisvouscuisiner.com/wp-content/uploads/2026/09/lasagnes-epinards-bechamel.jpg",
+      "readyInMinutes": 70,
+      "servings": 6,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "Note non indiquée",
+      "reviews": "Recette de blog",
+      "reviewsCount": 0,
+      "sourceUrl": "https://jevaisvouscuisiner.com/lasagnes-epinards-et-chevre-frais/04/2015/",
+      "credit": "Je vais vous cuisiner",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Feuilles de lasagnes",
+          "original": "1 paquet Feuilles de lasagnes",
+          "amount": 1,
+          "unit": "paquet"
+        },
+        {
+          "name": "Épinards surgelés",
+          "original": "1000 g Épinards surgelés",
+          "amount": 1000,
+          "unit": "g"
+        },
+        {
+          "name": "Crème de soja",
+          "original": "2 càs Crème de soja",
+          "amount": 2,
+          "unit": "càs"
+        },
+        {
+          "name": "Chèvre frais",
+          "original": "300 g Chèvre frais",
+          "amount": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Margarine végétale pour la béchamel",
+          "original": "70 g Margarine végétale pour la béchamel",
+          "amount": 70,
+          "unit": "g"
+        },
+        {
+          "name": "Farine",
+          "original": "70 g Farine",
+          "amount": 70,
+          "unit": "g"
+        },
+        {
+          "name": "Lait de soja pour la béchamel",
+          "original": "900 ml Lait de soja pour la béchamel",
+          "amount": 900,
+          "unit": "ml"
+        },
+        {
+          "name": "Fromage râpé de chèvre",
+          "original": "150 g Fromage râpé de chèvre",
+          "amount": 150,
+          "unit": "g"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "signature",
+        "lasagnes",
+        "exception"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": true,
+      "slot": "dinner"
+    },
+    {
+      "id": "galette-complete",
+      "title": "Galette complète",
+      "image": "https://static.jow.fr/1024x1024/recipes/W40exe5YldaZmA.jpg",
+      "readyInMinutes": 8,
+      "servings": 1,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "4,8/5",
+      "reviews": "4 495 notes",
+      "reviewsCount": 4495,
+      "sourceUrl": "https://jow.fr/recipes/galette-complete-81pfd91j1lkg00ws06qy",
+      "credit": "Jow",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Galette bretonne",
+          "original": "1 galette Galette bretonne",
+          "amount": 1,
+          "unit": "galette"
+        },
+        {
+          "name": "Œuf",
+          "original": "1 œuf Œuf",
+          "amount": 1,
+          "unit": "œuf"
+        },
+        {
+          "name": "Jambon blanc",
+          "original": "1 tranche Jambon blanc",
+          "amount": 1,
+          "unit": "tranche"
+        },
+        {
+          "name": "Fromage râpé",
+          "original": "30 g Fromage râpé",
+          "amount": 30,
+          "unit": "g"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "galette",
+        "dépannage",
+        "signature"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "poulet-legumes-verts",
+      "title": "Poulet & poêlée de légumes verts",
+      "image": "https://static.jow.fr/1024x1024/recipes/eYprBR1JrRtUsw.jpg",
+      "readyInMinutes": 17,
+      "servings": 1,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "4,4/5",
+      "reviews": "259 notes",
+      "reviewsCount": 259,
+      "sourceUrl": "https://jow.fr/recipes/poulet-et-poelee-de-legumes-verts-8nplly4cg5xf70hj0hr6",
+      "credit": "Jow",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Poulet (escalope)",
+          "original": "1 escalope Poulet (escalope)",
+          "amount": 1,
+          "unit": "escalope"
+        },
+        {
+          "name": "Courgette",
+          "original": "100 g Courgette",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Petits pois surgelés",
+          "original": "100 g Petits pois surgelés",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Artichauts marinés",
+          "original": "50 g Artichauts marinés",
+          "amount": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Basilic frais",
+          "original": "2 brins Basilic frais",
+          "amount": 2,
+          "unit": "brins"
+        },
+        {
+          "name": "Féculent au choix",
+          "original": "g Féculent au choix",
+          "amount": null,
+          "unit": "g"
+        },
+        {
+          "name": "Sauce simple au choix",
+          "original": "format Sauce simple au choix",
+          "amount": null,
+          "unit": "format"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "poulet",
+        "légumes",
+        "rapide"
+      ],
+      "flags": [],
+      "gluten": false,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "curry-courgettes-riz",
+      "title": "Curry de courgettes & riz",
+      "image": "https://static.jow.fr/1024x1024/recipes/gYxrOwNXH1IiKw.jpg",
+      "readyInMinutes": 19,
+      "servings": 1,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "4,5/5",
+      "reviews": "1 379 notes",
+      "reviewsCount": 1379,
+      "sourceUrl": "https://jow.fr/recipes/curry-de-courgettes-et-riz-901oeplgfupc02s40wii",
+      "credit": "Jow",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Courgette",
+          "original": "1 courgette Courgette",
+          "amount": 1,
+          "unit": "courgette"
+        },
+        {
+          "name": "Riz",
+          "original": "70 g Riz",
+          "amount": 70,
+          "unit": "g"
+        },
+        {
+          "name": "Curry en poudre",
+          "original": "0.5 càc Curry en poudre",
+          "amount": 0.5,
+          "unit": "càc"
+        },
+        {
+          "name": "Lait de coco",
+          "original": "50 ml Lait de coco",
+          "amount": 50,
+          "unit": "ml"
+        },
+        {
+          "name": "Cacahuètes",
+          "original": "10 g Cacahuètes",
+          "amount": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Menthe fraîche",
+          "original": "0.1 bouquet Menthe fraîche",
+          "amount": 0.1,
+          "unit": "bouquet"
+        },
+        {
+          "name": "Tofu ferme",
+          "original": "g Tofu ferme",
+          "amount": null,
+          "unit": "g"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "base validée",
+        "curry",
+        "riz limité"
+      ],
+      "flags": [],
+      "gluten": false,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "soupe-betterave",
+      "title": "Soupe de betterave (bortsch express)",
+      "image": "https://www.themealdb.com/images/media/meals/zadvgb1699012544.jpg",
+      "readyInMinutes": 25,
+      "servings": 4,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "—",
+      "reviews": "source ouverte",
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.themealdb.com/meal/53078",
+      "credit": "TheMealDB (CC BY)",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Betterave crue",
+          "original": "3 pièce Betterave crue",
+          "amount": 3,
+          "unit": "pièce"
+        },
+        {
+          "name": "Pommes de terre",
+          "original": "3 pièce Pommes de terre",
+          "amount": 3,
+          "unit": "pièce"
+        },
+        {
+          "name": "Haricots blancs en boîte",
+          "original": "400 g Haricots blancs en boîte",
+          "amount": 400,
+          "unit": "g"
+        },
+        {
+          "name": "Bouillon de volaille",
+          "original": "1 cube Bouillon de volaille",
+          "amount": 1,
+          "unit": "cube"
+        },
+        {
+          "name": "Huile d’olive",
+          "original": "4 càs Huile d’olive",
+          "amount": 4,
+          "unit": "càs"
+        },
+        {
+          "name": "Aneth frais",
+          "original": "1 bouquet Aneth frais",
+          "amount": 1,
+          "unit": "bouquet"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "soupe",
+        "végétarien",
+        "TheMealDB"
+      ],
+      "flags": [],
+      "gluten": false,
+      "pst": false,
+      "isSignature": false,
+      "slot": "lunch"
+    },
+    {
+      "id": "cabillaud-moutarde",
+      "title": "Cabillaud, écrasé & sauce moutarde",
+      "image": "https://static.jow.fr/1024x1024/recipes/sfZR9MyBF06iPA.jpg",
+      "readyInMinutes": 27,
+      "servings": 1,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "4,6/5",
+      "reviews": "239 notes",
+      "reviewsCount": 239,
+      "sourceUrl": "https://jow.fr/recipes/ecrase-de-pommes-de-terre-et-cabillaud-sauce-moutarde-8q6kifzlc0wi9yb103q1",
+      "credit": "Jow",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Pommes de terre",
+          "original": "250 g Pommes de terre",
+          "amount": 250,
+          "unit": "g"
+        },
+        {
+          "name": "Cabillaud",
+          "original": "1 filet Cabillaud",
+          "amount": 1,
+          "unit": "filet"
+        },
+        {
+          "name": "Moutarde à l’ancienne",
+          "original": "1 càs Moutarde à l’ancienne",
+          "amount": 1,
+          "unit": "càs"
+        },
+        {
+          "name": "Crème de soja",
+          "original": "50 ml Crème de soja",
+          "amount": 50,
+          "unit": "ml"
+        },
+        {
+          "name": "Citron",
+          "original": "citron Citron",
+          "amount": null,
+          "unit": "citron"
+        },
+        {
+          "name": "Persil frais",
+          "original": "0.1 bouquet Persil frais",
+          "amount": 0.1,
+          "unit": "bouquet"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "poisson",
+        "sauce",
+        "à adapter"
+      ],
+      "flags": [],
+      "gluten": false,
+      "pst": false,
+      "isSignature": false,
+      "slot": "lunch"
+    }
+  ],
+  "pool": [
+    {
+      "id": "galette-poulet",
+      "title": "Galette complète au blanc de poulet",
+      "image": "https://static.jow.fr/1024x1024/recipes/dCzW0PjSdbtN9w.jpg",
+      "readyInMinutes": 8,
+      "servings": 1,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "4,8/5",
+      "reviews": "642 notes",
+      "reviewsCount": 642,
+      "sourceUrl": "https://jow.fr/recipes/galette-complete-au-blanc-de-poulet-8xqlk0fz7pg003h608na",
+      "credit": "Jow",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Galette bretonne",
+          "original": "1 galette Galette bretonne",
+          "amount": 1,
+          "unit": "galette"
+        },
+        {
+          "name": "Blanc de poulet",
+          "original": "1 tranche Blanc de poulet",
+          "amount": 1,
+          "unit": "tranche"
+        },
+        {
+          "name": "Œuf",
+          "original": "1 œuf Œuf",
+          "amount": 1,
+          "unit": "œuf"
+        },
+        {
+          "name": "Fromage râpé",
+          "original": "30 g Fromage râpé",
+          "amount": 30,
+          "unit": "g"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "galette",
+        "dépannage",
+        "rapide"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "crevettes-courgettes",
+      "title": "Riz cantonais, crevettes & courgettes",
+      "image": "https://static.jow.fr/1024x1024/recipes/O2YXVaRzoJVZuw.jpg",
+      "readyInMinutes": 15,
+      "servings": 1,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "4,5/5",
+      "reviews": "484 notes",
+      "reviewsCount": 484,
+      "sourceUrl": "https://jow.fr/recipes/riz-cantonais-crevettes-et-courgettes-8ztl7xvuffdc02y7116k",
+      "credit": "Jow",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Quinoa",
+          "original": "g Quinoa",
+          "amount": null,
+          "unit": "g"
+        },
+        {
+          "name": "Crevettes cuites",
+          "original": "80 g Crevettes cuites",
+          "amount": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Courgette",
+          "original": "1 courgette Courgette",
+          "amount": 1,
+          "unit": "courgette"
+        },
+        {
+          "name": "Sauce soja sucrée",
+          "original": "1 càs Sauce soja sucrée",
+          "amount": 1,
+          "unit": "càs"
+        },
+        {
+          "name": "Graines de sésame",
+          "original": "1 càc Graines de sésame",
+          "amount": 1,
+          "unit": "càc"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "base validée",
+        "crevettes",
+        "quinoa"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "soupe-nouilles-saumon",
+      "title": "Soupe de nouilles de riz au saumon",
+      "image": "https://www.themealdb.com/images/media/meals/ikizdm1763760862.jpg",
+      "readyInMinutes": 15,
+      "servings": 4,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "—",
+      "reviews": "source ouverte",
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.themealdb.com/meal/53234",
+      "credit": "TheMealDB (CC BY)",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Bouillon liquide",
+          "original": "1000 ml Bouillon liquide",
+          "amount": 1000,
+          "unit": "ml"
+        },
+        {
+          "name": "Pâte de curry rouge thaï",
+          "original": "30 g Pâte de curry rouge thaï",
+          "amount": 30,
+          "unit": "g"
+        },
+        {
+          "name": "Nouilles de riz",
+          "original": "100 g Nouilles de riz",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Champignons shiitake",
+          "original": "150 g Champignons shiitake",
+          "amount": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Maïs doux",
+          "original": "125 g Maïs doux",
+          "amount": 125,
+          "unit": "g"
+        },
+        {
+          "name": "Saumon frais",
+          "original": "2 pavé Saumon frais",
+          "amount": 2,
+          "unit": "pavé"
+        },
+        {
+          "name": "Citron vert",
+          "original": "2 citron vert Citron vert",
+          "amount": 2,
+          "unit": "citron vert"
+        },
+        {
+          "name": "Sauce soja",
+          "original": "15 ml Sauce soja",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Sucre roux",
+          "original": "1 pincée Sucre roux",
+          "amount": 1,
+          "unit": "pincée"
+        },
+        {
+          "name": "Coriandre fraîche",
+          "original": "1 bouquet Coriandre fraîche",
+          "amount": 1,
+          "unit": "bouquet"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "soupe",
+        "saumon",
+        "asiatique",
+        "TheMealDB"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "one-pot-rigatoni",
+      "title": "One pot de rigatoni à l’arrabbiata",
+      "image": "https://static.jow.fr/1024x1024/recipes/34rOJDgBv4gcvQ.jpg",
+      "readyInMinutes": 19,
+      "servings": 1,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "4,4/5",
+      "reviews": "273 notes",
+      "reviewsCount": 273,
+      "sourceUrl": "https://jow.fr/recipes/one-pot-de-rigatoni-a-l-arrabbiata-8xtd9k6sb1mo03ey1615",
+      "credit": "Jow",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Rigatoni",
+          "original": "100 g Rigatoni",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Petits pois surgelés",
+          "original": "70 g Petits pois surgelés",
+          "amount": 70,
+          "unit": "g"
+        },
+        {
+          "name": "Sauce arrabbiata",
+          "original": "150 g Sauce arrabbiata",
+          "amount": 150,
+          "unit": "g"
+        },
+        {
+          "name": "Crème de soja",
+          "original": "15 ml Crème de soja",
+          "amount": 15,
+          "unit": "ml"
+        },
+        {
+          "name": "Parmesan de chèvre",
+          "original": "40 g Parmesan de chèvre",
+          "amount": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Bouillon de volaille",
+          "original": "0.25 cube Bouillon de volaille",
+          "amount": 0.25,
+          "unit": "cube"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "one-pot",
+        "relevé",
+        "à adapter"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "galette-chevre-epinards",
+      "title": "Galette chèvre, épinards & œuf",
+      "image": "https://static.jow.fr/1024x1024/recipes/w00pPpf5J335vg.jpg",
+      "readyInMinutes": 19,
+      "servings": 1,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "4,7/5",
+      "reviews": "17 notes",
+      "reviewsCount": 17,
+      "sourceUrl": "https://jow.fr/recipes/galette-chevre-epinards-et-oeuf-9d3ngcv4mf6f6e7m14h2",
+      "credit": "Jow",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Galette bretonne",
+          "original": "1 galette Galette bretonne",
+          "amount": 1,
+          "unit": "galette"
+        },
+        {
+          "name": "Chèvre (bûche)",
+          "original": "50 g Chèvre (bûche)",
+          "amount": 50,
+          "unit": "g"
+        },
+        {
+          "name": "Épinards surgelés",
+          "original": "80 g Épinards surgelés",
+          "amount": 80,
+          "unit": "g"
+        },
+        {
+          "name": "Œuf",
+          "original": "1 œuf Œuf",
+          "amount": 1,
+          "unit": "œuf"
+        },
+        {
+          "name": "Crème de soja",
+          "original": "30 ml Crème de soja",
+          "amount": 30,
+          "unit": "ml"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "galette",
+        "signature",
+        "à adapter"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "saumon-teriyaki",
+      "title": "Saumon teriyaki au sésame",
+      "image": "https://www.themealdb.com/images/media/meals/xxyupu1468262513.jpg",
+      "readyInMinutes": 20,
+      "servings": 2,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "—",
+      "reviews": "source ouverte",
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.themealdb.com/meal/52773",
+      "credit": "TheMealDB (CC BY)",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Saumon frais",
+          "original": "450 g Saumon frais",
+          "amount": 450,
+          "unit": "g"
+        },
+        {
+          "name": "Sauce soja",
+          "original": "30 ml Sauce soja",
+          "amount": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Saké (ou bouillon)",
+          "original": "30 ml Saké (ou bouillon)",
+          "amount": 30,
+          "unit": "ml"
+        },
+        {
+          "name": "Miel",
+          "original": "1 càs Miel",
+          "amount": 1,
+          "unit": "càs"
+        },
+        {
+          "name": "Huile d’olive",
+          "original": "1 càs Huile d’olive",
+          "amount": 1,
+          "unit": "càs"
+        },
+        {
+          "name": "Graines de sésame",
+          "original": "40 g Graines de sésame",
+          "amount": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Féculent au choix",
+          "original": "g Féculent au choix",
+          "amount": null,
+          "unit": "g"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "poêle",
+        "saumon",
+        "asiatique",
+        "TheMealDB"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "aubergine-grillee-hummus",
+      "title": "Aubergine grillée façon hummus",
+      "image": "https://www.themealdb.com/images/media/meals/zub3s91764110535.jpg",
+      "readyInMinutes": 20,
+      "servings": 2,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "—",
+      "reviews": "source ouverte",
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.themealdb.com/meal/53278",
+      "credit": "TheMealDB (CC BY)",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Aubergine",
+          "original": "2 pièce Aubergine",
+          "amount": 2,
+          "unit": "pièce"
+        },
+        {
+          "name": "Huile végétale",
+          "original": "2 càs Huile végétale",
+          "amount": 2,
+          "unit": "càs"
+        },
+        {
+          "name": "Pain de mie",
+          "original": "3 tranche Pain de mie",
+          "amount": 3,
+          "unit": "tranche"
+        },
+        {
+          "name": "Hummus",
+          "original": "300 g Hummus",
+          "amount": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Noix",
+          "original": "100 g Noix",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Persil frais",
+          "original": "40 g Persil frais",
+          "amount": 40,
+          "unit": "g"
+        },
+        {
+          "name": "Tomates cerises",
+          "original": "200 g Tomates cerises",
+          "amount": 200,
+          "unit": "g"
+        },
+        {
+          "name": "Citron",
+          "original": "0.5 citron Citron",
+          "amount": 0.5,
+          "unit": "citron"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "grill",
+        "végétarien",
+        "TheMealDB"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "salade-couscous-aubergine",
+      "title": "Salade de couscous à l’aubergine grillée",
+      "image": "https://www.themealdb.com/images/media/meals/02s6gc1763799560.jpg",
+      "readyInMinutes": 25,
+      "servings": 2,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "—",
+      "reviews": "source ouverte",
+      "reviewsCount": 0,
+      "sourceUrl": "https://www.themealdb.com/meal/53267",
+      "credit": "TheMealDB (CC BY)",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Aubergine",
+          "original": "1 pièce Aubergine",
+          "amount": 1,
+          "unit": "pièce"
+        },
+        {
+          "name": "Huile d’olive",
+          "original": "3 càs Huile d’olive",
+          "amount": 3,
+          "unit": "càs"
+        },
+        {
+          "name": "Couscous",
+          "original": "140 g Couscous",
+          "amount": 140,
+          "unit": "g"
+        },
+        {
+          "name": "Bouillon de légumes",
+          "original": "225 ml Bouillon de légumes",
+          "amount": 225,
+          "unit": "ml"
+        },
+        {
+          "name": "Tomates cerises",
+          "original": "200 g Tomates cerises",
+          "amount": 200,
+          "unit": "g"
+        },
+        {
+          "name": "Menthe fraîche",
+          "original": "10 g Menthe fraîche",
+          "amount": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Fromage de chèvre frais",
+          "original": "100 g Fromage de chèvre frais",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Citron",
+          "original": "0.5 citron Citron",
+          "amount": 0.5,
+          "unit": "citron"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "grill",
+        "végétarien",
+        "salade",
+        "TheMealDB"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    },
+    {
+      "id": "one-pot-feta-brocoli",
+      "title": "One pot pâtes, feta & brocolis",
+      "image": "https://static.jow.fr/1024x1024/recipes/AHu0Mlk6hu8g1A.jpg",
+      "readyInMinutes": 35,
+      "servings": 1,
+      "spoonacularScore": null,
+      "aggregateLikes": null,
+      "rating": "4,6/5",
+      "reviews": "292 notes",
+      "reviewsCount": 292,
+      "sourceUrl": "https://jow.fr/recipes/one-pot-pates-feta-et-brocolis-8t3odbbv2fc30y0l07zk",
+      "credit": "Jow",
+      "license": "",
+      "ingredients": [
+        {
+          "name": "Penne",
+          "original": "100 g Penne",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Feta",
+          "original": "0.5 feta Feta",
+          "amount": 0.5,
+          "unit": "feta"
+        },
+        {
+          "name": "Brocoli",
+          "original": "100 g Brocoli",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Crème de soja",
+          "original": "50 ml Crème de soja",
+          "amount": 50,
+          "unit": "ml"
+        }
+      ],
+      "instructions": [],
+      "dishTypes": [
+        "one-pot",
+        "four",
+        "> 30 min"
+      ],
+      "flags": [
+        "gluten"
+      ],
+      "gluten": true,
+      "pst": false,
+      "isSignature": false,
+      "slot": "dinner"
+    }
+  ],
+  "signatures": [
+    "one-pot-poulet-orzo",
+    "lasagnes-epinards-chevre"
+  ],
+  "stats": {
+    "candidates": 36,
+    "rejected": {}
+  }
+}

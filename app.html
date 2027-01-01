@@ -65,6 +65,10 @@ const MAX_PST_PER_WEEK = 1;
 const HISTORY_KEY = "nestor.history.v1";
 const HISTORY_MAX_ENTRIES = 12;
 const HISTORY_LOOKBACK_WEEKS = 2;
+const WEEKLY_MENU_URL = "data/week.json";
+const WEEKLY_MAX_AGE_DAYS = 10;
+const RATINGS_KEY = "nestor.ratings.v1";
+const FAVS_KEY = "nestor.signatures.local.v1";
 
 const item = (id, name, qty, unit, category, options = {}) => ({
   id,
@@ -598,7 +602,8 @@ const extras = [
   item("puree-picard", "Purée prête à l’emploi", 1, "paquet", "SURGELÉS", { store: "PICARD", packSize: 1, note: "Format et composition à vérifier" }),
 ];
 
-const getRecipe = id => recipes.find(recipe => recipe.id === id);
+let ACTIVE_RECIPES = recipes;
+const getRecipe = id => ACTIVE_RECIPES.find(recipe => recipe.id === id);
 const dinnerLabels = ["Lundi soir", "Mardi soir", "Mercredi soir", "Jeudi soir", "Vendredi soir", "Samedi soir", "Dimanche soir"];
 const lunchLabels = ["Samedi midi", "Dimanche midi", "Lundi midi", "Mardi midi"];
 
@@ -701,6 +706,180 @@ function clearHistory(storage) {
   return [];
 }
 
+function loadRatings(storage) {
+  try {
+    const store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!store) return {};
+    const parsed = JSON.parse(store.getItem(RATINGS_KEY) || "{}");
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch (error) {
+    return {};
+  }
+}
+
+function persistRatings(next, storage) {
+  try {
+    const store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (store) store.setItem(RATINGS_KEY, JSON.stringify(next));
+  } catch (error) {
+    // stockage indisponible : on garde en mémoire
+  }
+  return next;
+}
+
+function loadFavs(storage) {
+  try {
+    const store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!store) return {};
+    const parsed = JSON.parse(store.getItem(FAVS_KEY) || "{}");
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch (error) {
+    return {};
+  }
+}
+
+function persistFavs(next, storage) {
+  try {
+    const store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (store) store.setItem(FAVS_KEY, JSON.stringify(next));
+  } catch (error) {
+    // idem
+  }
+  return next;
+}
+
+function slugify(text) {
+  return String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "ingredient";
+
+}
+
+function guessCategory(name) {
+  const n = String(name || "").toLowerCase();
+  if (/pomme de terre|patate/.test(n)) return "FÉCULENTS";
+  if (/(lait de coco|lait d’amande|lait d’avoine|lait de soja|lait de riz|crème de coco|crème de soja|beurre de cacahuète|beurre d’amande)/.test(n)) return "ÉPICERIE";
+  if (/(lait|crème|creme|yaourt|yogurt|fromage|beurre|béchamel|bechamel|mascarpone|ricotta|œuf|oeuf|feta|chèvre|chevre)/.test(n)) return "CRÈMERIE / OEUFS";
+  if (/(pomme|banane|kiwi|orange|citron|poire|pêche|abricot|raisin|fruit|baie|mangue|ananas|melon|pastèque|prune|figue|clémentine|mandarine|pamplemousse|datte)/.test(n)) return "FRUITS";
+  if (/(surgelé|surgeles|glacé|glace|pizza)/.test(n)) return "SURGELÉS";
+  if (/(basilic|persil|coriandre|ciboulette|aneth|menthe|thym|romarin|laurier|herbe|bouquet)/.test(n)) return "FRAIS / HERBES";
+  if (/(tomate|carotte|courgette|poivron|aubergine|brocoli|chou|épinard|epinard|salade|laitue|champignon|céleri|celeri|navet|radis|concombre|asperge|artichaut|fenouil|légume|legume|betterave|haricot|petits pois|avocat|potimarron|butternut|courge)/.test(n)) return "LÉGUMES";
+  if (/(poulet|dinde|bœuf|boeuf|porc|veau|agneau|mouton|lardon|jambon|thon|saumon|cabillaud|maquereau|sardine|anchois|crevette|moule|tofu|tempeh|protéine|texturé|seitan|steak|haché)/.test(n)) return "PROTÉINES";
+  if (/(pâtes|pates|riz|orzo|quinoa|semoule|couscous|boulgour|patate|pomme de terre|lentille|pois chiche|millet|sarrasin|nouille|vermicelle|pain|galette)/.test(n)) return "FÉCULENTS";
+  return "ÉPICERIE";
+}
+
+function guessStarch(names) {
+  const haystack = names.join(" ").toLowerCase();
+  const rules = [
+    [/orzo/, "orzo"],
+    [/pâtes|pates|penne|spaghetti|fusilli|macaroni|nouille|lasagne|vermicelle|rigatoni|coquillettes/, "pâtes"],
+    [/riz/, "riz"],
+    [/quinoa/, "quinoa"],
+    [/couscous|semoule/, "couscous"],
+    [/boulgour/, "boulgour"],
+    [/patate|pomme de terre/, "patate"],
+    [/pain|galette|crêpe/, "pain"],
+    [/lentille/, "lentilles"],
+    [/pois chiche/, "pois chiches"],
+    [/sarrasin/, "sarrasin"],
+  ];
+  for (const [re, label] of rules) if (re.test(haystack)) return label;
+  return "autre";
+}
+
+function fromWeeklyMeal(meal, signatureIds) {
+  const ingredients = Array.isArray(meal.ingredients) ? meal.ingredients : [];
+  const items = ingredients.map((ing, index) => {
+    const name = ing.name || ing.original || `Ingrédient ${index + 1}`;
+    const qty = typeof ing.amount === "number" && isFinite(ing.amount) ? Math.round(ing.amount * 100) / 100 : null;
+    const unit = String(ing.unit || "").trim() || "pièce";
+    const category = guessCategory(name);
+    return item(`${slugify(name)}-${index}`, name, qty, unit, category, {
+      store: category === "FRUITS" ? "MARCHÉ" : category === "SURGELÉS" ? "PICARD" : "CARREFOUR",
+      note: ing.original && ing.original !== name ? `Source : ${ing.original}` : "",
+    });
+  });
+  const minutes = typeof meal.readyInMinutes === "number" ? meal.readyInMinutes : null;
+  const score = typeof meal.spoonacularScore === "number" ? meal.spoonacularScore : null;
+  const likes = typeof meal.aggregateLikes === "number" ? meal.aggregateLikes : null;
+  const signature = Boolean(meal.isSignature) || signatureIds.has(String(meal.id));
+  return {
+    id: String(meal.id),
+    title: meal.title || "Recette",
+    image: meal.image || "",
+    url: meal.sourceUrl || "",
+    source: meal.credit || "Spoonacular",
+    time: minutes ? `${minutes} min` : "—",
+    minutes,
+    baseServings: meal.servings || 2,
+    servingsLabel: `${meal.servings || 2} parts (source)`,
+    rating: meal.rating || (score != null ? `${Math.round(score)}/100` : "—"),
+    reviews: meal.reviews || (likes != null ? `${likes} j’aime` : score != null ? "note Spoonacular" : "fiche source"),
+    reviewsCount: meal.reviewsCount || likes || score || 0,
+    tags: [...(Array.isArray(meal.dishTypes) ? meal.dishTypes : []).slice(0, 2), ...(Array.isArray(meal.flags) ? meal.flags : []), ...(signature ? ["signature"] : [])],
+    adaptation: "Filtrée automatiquement : sans ail, oignon, échalote ni poireau, sans lait de vache. Vérifie la fiche source avant validation.",
+    risk: meal.gluten ? "Gluten à surveiller" : "À confirmer",
+    exception: minutes != null && minutes > 30 ? `${minutes} min : au-delà des 30 min habituelles, à valider` : null,
+    auto: minutes != null && minutes <= 30,
+    starch: guessStarch(items.map(entry => entry.name)),
+    pst: Boolean(meal.pst),
+    items,
+    isSignature: signature,
+    slot: meal.slot || "dinner",
+    weekly: true,
+  };
+}
+
+async function loadWeeklyMenu() {
+  if (typeof fetch !== "function") return null;
+  try {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 6000) : null;
+    const response = await fetch(`${WEEKLY_MENU_URL}?v=${Date.now()}`, { cache: "no-store", signal: controller ? controller.signal : undefined });
+    if (timer) clearTimeout(timer);
+    if (!response || !response.ok) return null;
+    const data = await response.json();
+    if (!data || !Array.isArray(data.meals) || data.meals.length === 0) return null;
+    const generated = data.generatedAt ? new Date(data.generatedAt) : null;
+    if (generated && Number.isFinite(generated.getTime()) && Date.now() - generated.getTime() > WEEKLY_MAX_AGE_DAYS * 86400000) return null;
+    const signatureIds = new Set([
+      ...(Array.isArray(data.signatures) ? data.signatures : []),
+      ...data.meals.filter(m => m.isSignature).map(m => String(m.id)),
+    ]);
+    const meals = data.meals.map(m => fromWeeklyMeal(m, signatureIds));
+    const extra = Array.isArray(data.pool) ? data.pool.map(m => fromWeeklyMeal(m, signatureIds)) : [];
+    const pool = [...meals, ...extra.filter(entry => !meals.some(m => m.id === entry.id))];
+    const sourceName = data.source === "themealdb" ? "TheMealDB (CC BY)" : data.source === "embedded" ? "catalogue embarqué" : "Spoonacular";
+    return {
+      pool,
+      weekly: data.source !== "embedded",
+      label: `Menu de la semaine du ${formatWeekLabel(data.weekStart || weekStartISO(new Date()))} · généré le ${generated && Number.isFinite(generated.getTime()) ? generated.toLocaleDateString("fr-FR") : "?"} via ${sourceName}`,
+    };
+  } catch (error) {
+    return null;
+  }
+}
+
+function signatureJsonFor(recipe) {
+  const entry = {
+    id: recipe.id,
+    title: recipe.title,
+    image: recipe.image,
+    url: recipe.url,
+    source: recipe.source,
+    time: recipe.time,
+    minutes: recipe.minutes,
+    servings: recipe.baseServings,
+    rating: recipe.rating,
+    reviews: recipe.reviews,
+    tags: recipe.tags,
+    starch: recipe.starch,
+    gluten: /gluten/i.test(recipe.risk || ""),
+    pst: Boolean(recipe.pst),
+    items: recipe.items.map(({ id, name, qty, unit, category, store, note }) => ({ id, name, qty, unit, category, store, note })),
+  };
+  return JSON.stringify(entry, null, 2);
+}
+
 function recipeUsage(history, currentWeek) {
   const usage = new Map();
   const currentIndex = weekIndex(currentWeek);
@@ -733,7 +912,7 @@ function chooseWeeklyRecipes(candidates, total, history, currentWeek) {
 function completeMenuSlots(slots, automaticOnly = true, history = null, currentWeek = null) {
   const next = slots.map(slot => ({ ...slot }));
   const used = new Set(next.filter(slot => slot.recipeId).map(slot => slot.recipeId));
-  const pool = recipes.filter(recipe => (!automaticOnly || isAutoEligible(recipe)) && !used.has(recipe.id));
+  const pool = ACTIVE_RECIPES.filter(recipe => (!automaticOnly || isAutoEligible(recipe)) && !used.has(recipe.id));
   const count = next.filter(slot => !slot.recipeId).length;
   const candidates = history && currentWeek ? chooseWeeklyRecipes(pool, count, history, currentWeek) : chooseRecipes(pool, count);
   let cursor = 0;
@@ -998,9 +1177,9 @@ function shuffle(list) {
   return arr;
 }
 
-function SwipeStep({ decisions, onDecision, onFinished }) {
+function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }) {
   const [index, setIndex] = useState(0);
-  const deck = useMemo(() => shuffle(recipes).slice(0, DECK_SIZE), []);
+  const deck = useMemo(() => shuffle(pool || ACTIVE_RECIPES).slice(0, DECK_SIZE), [pool]);
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-300, 300], [-14, 14]);
   const keepOpacity = useTransform(x, [25, 140], [0, 1]);
@@ -1031,7 +1210,7 @@ function SwipeStep({ decisions, onDecision, onFinished }) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5 sm:py-8">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <div><p className="text-sm font-bold uppercase tracking-[0.18em] text-[#b45f36]">Étape 1 · Tes envies</p><h1 className="mt-2 text-3xl font-black tracking-tight text-[#25332d] sm:text-4xl">Qu’est-ce qui donne envie ?</h1></div>
+        <div><p className="text-sm font-bold uppercase tracking-[0.18em] text-[#b45f36]">Étape 1 · Tes envies</p><h1 className="mt-2 text-3xl font-black tracking-tight text-[#25332d] sm:text-4xl">Qu’est-ce qui donne envie ?</h1><p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-[#718074]">{menuSource ? menuSource.label : "Catalogue embarqué hors ligne"}</p></div>
         <p className="text-sm font-semibold text-[#718074]">Carte {index + 1} sur {deck.length} · {keptCount} retenue{keptCount > 1 ? "s" : ""}</p>
       </div>
       <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#e3e7de]"><div className="h-full rounded-full bg-[#d97745] transition-all" style={{ width: `${((index + 1) / deck.length) * 100}%` }} /></div>
@@ -1041,7 +1220,7 @@ function SwipeStep({ decisions, onDecision, onFinished }) {
             <div className="relative h-[56%] overflow-hidden bg-[#dfe5d8]">
               <RecipeImage recipe={current} eager className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-black/25" />
-              <div className="absolute left-5 right-5 top-5 flex flex-wrap gap-2">{current.tags.map(tag => <Pill key={tag} tone="dark">{tag}</Pill>)}</div>
+              <div className="absolute left-5 right-5 top-5 flex flex-wrap gap-2">{current.tags.map(tag => <Pill key={tag} tone="dark">{tag}</Pill>)}{(current.isSignature || (favs && favs[current.id])) && <Pill tone="dark">★ Signature</Pill>}</div>
               <motion.div style={{ opacity: keepOpacity }} className="pointer-events-none absolute left-6 top-20 rounded-2xl border-4 border-[#b8f5d0] px-4 py-2 text-2xl font-black uppercase text-[#b8f5d0] -rotate-12">Retenir</motion.div>
               <motion.div style={{ opacity: skipOpacity }} className="pointer-events-none absolute right-6 top-20 rounded-2xl border-4 border-[#ffd0c7] px-4 py-2 text-2xl font-black uppercase text-[#ffd0c7] rotate-12">Écarter</motion.div>
               <div className="absolute bottom-5 left-5 right-5 text-white"><p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-white/70">{current.source}</p><h2 className="text-3xl font-black leading-tight">{current.title}</h2></div>
@@ -1074,10 +1253,30 @@ function SwipeStep({ decisions, onDecision, onFinished }) {
               <p><strong className="text-[#25332d]">4.</strong> La liste est regroupée par Carrefour, Picard et Marché, puis copiable au format Keep.</p>
             </div>
           </section>
-          <section className="rounded-[1.75rem] bg-[#25332d] p-6 text-white"><h2 className="font-extrabold">Aucun envoi automatique</h2><p className="mt-3 text-sm leading-6 text-white/70">Drive, Sheets et Keep ne sont jamais modifiés par le swipe. La liste est seulement copiée ou téléchargée après tes validations.</p><p className="mt-3 text-xs leading-5 text-white/50">Sources des recettes : Jow et TheMealDB (base ouverte, licence CC BY, crédit affiché sur chaque fiche et lien source vérifiable). Photos réelles des recettes.</p></section>
+          <section className="rounded-[1.75rem] bg-[#25332d] p-6 text-white"><h2 className="font-extrabold">Aucun envoi automatique</h2><p className="mt-3 text-sm leading-6 text-white/70">Drive, Sheets et Keep ne sont jamais modifiés par le swipe. La liste est seulement copiée ou téléchargée après tes validations.</p><p className="mt-3 text-xs leading-5 text-white/50">Sources des recettes : {menuSource && menuSource.weekly ? "menu de la semaine généré via Spoonacular (recettes à licence ouverte, crédit et lien source sur chaque fiche), repli TheMealDB (CC BY)" : "Jow et TheMealDB (base ouverte, licence CC BY, crédit affiché sur chaque fiche et lien source vérifiable)"}. Photos réelles des recettes.{menuSource && menuSource.weekly && <span> Données : <a href="https://spoonacular.com/food-api" target="_blank" rel="noreferrer noopener" className="underline">spoonacular.com/food-api</a>.</span>}</p></section>
         </aside>
       </div>
     </main>
+  );
+}
+
+function RecipeActions({ recipe, ratings, favs, onRate, onToggleFav }) {
+  const [copied, setCopied] = useState(false);
+  const value = ratings[recipe.id] || 0;
+  const isFav = Boolean(favs[recipe.id]);
+  return (
+    <div className="mt-3 rounded-2xl bg-white p-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-bold text-[#718074]">Ta note :</span>
+        {[1, 2, 3, 4, 5].map(star => (
+          <button key={star} type="button" onClick={() => onRate(recipe.id, star)} aria-label={`Noter ${star} sur 5`} className={`text-xl leading-none ${star <= value ? "text-[#d97745]" : "text-[#c9cfc4] hover:text-[#d9a58d]"}`}>★</button>
+        ))}
+        {recipe.isSignature && <Pill tone="orange">Signature (dépôt)</Pill>}
+        <button type="button" onClick={() => onToggleFav(recipe.id)} aria-pressed={isFav} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${isFav ? "border-[#d9b49d] bg-[#fff0e7] text-[#a55345]" : "border-[#d8ddd3] bg-white text-[#425348]"}`}>{isFav ? "★ Signature locale" : "☆ Signature"}</button>
+        <button type="button" onClick={async () => setCopied(await copyText(signatureJsonFor(recipe)))} className="rounded-full border border-[#d8ddd3] bg-white px-3 py-1.5 text-xs font-bold text-[#425348]">{copied ? "Fiche copiée" : "Copier la fiche signature"}</button>
+      </div>
+      <p className="mt-2 text-[11px] leading-4 text-[#8a948c]">Notes et signatures locales restent dans ce navigateur. « Copier la fiche signature » prépare la fiche à coller dans data/signatures.json du dépôt GitHub : la recette reviendra alors régulièrement dans le menu de la semaine.</p>
+    </div>
   );
 }
 
@@ -1097,13 +1296,17 @@ function AppContent() {
   const [copyStatus, setCopyStatus] = useState("");
   const [menuError, setMenuError] = useState("");
   const [history, setHistory] = useState(() => loadHistory());
+  const [pool, setPool] = useState(recipes);
+  const [menuSource, setMenuSource] = useState({ label: "Catalogue embarqué (hors ligne)", weekly: false });
+  const [ratings, setRatings] = useState(() => loadRatings());
+  const [favs, setFavs] = useState(() => loadFavs());
   const [rememberMenu, setRememberMenu] = useState(true);
   const [confirmClearHistory, setConfirmClearHistory] = useState(false);
   const contentRef = useRef(null);
   const importRef = useRef(null);
   const currentWeek = weekStartISO(new Date());
 
-  const kept = recipes.filter(recipe => decisions[recipe.id] === "keep");
+  const kept = pool.filter(recipe => decisions[recipe.id] === "keep");
   const rawRows = useMemo(() => buildShoppingRows(slots, selectedExtras, customQuantities), [slots, selectedExtras, customQuantities]);
   const lines = useMemo(() => aggregateShopping(rawRows), [rawRows]);
   const missingRows = rawRows.filter(row => row.qty === null);
@@ -1126,6 +1329,35 @@ function AppContent() {
       element.scrollIntoView({ block: "start" });
     }
   }, [step]);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadWeeklyMenu().then(result => {
+      if (cancelled || !result) return;
+      const merged = [...result.pool, ...recipes.filter(recipe => !result.pool.some(entry => entry.id === recipe.id))];
+      ACTIVE_RECIPES = merged;
+      setPool(merged);
+      setMenuSource({ label: result.label, weekly: result.weekly });
+    });
+    return () => { cancelled = true; };
+  }, []);
+
+  function rateRecipe(recipeId, value) {
+    setRatings(previous => {
+      const next = { ...previous, [recipeId]: value };
+      persistRatings(next);
+      return next;
+    });
+  }
+
+  function toggleFav(recipeId) {
+    setFavs(previous => {
+      const next = { ...previous };
+      if (next[recipeId]) delete next[recipeId]; else next[recipeId] = true;
+      persistFavs(next);
+      return next;
+    });
+  }
 
   function reset() {
     setStep("swipe");
@@ -1298,7 +1530,7 @@ function AppContent() {
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#25332d] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white">Aller au contenu</a>
       <AppHeader step={step} onReset={reset} />
       <div id="contenu" ref={contentRef} tabIndex={-1} className="outline-none">
-      {step === "swipe" && <SwipeStep decisions={decisions} onDecision={(id, decision) => setDecisions(previous => ({ ...previous, [id]: decision }))} onFinished={() => setStep("review")} />}
+      {step === "swipe" && <SwipeStep decisions={decisions} pool={pool} menuSource={menuSource} favs={favs} onDecision={(id, decision) => setDecisions(previous => ({ ...previous, [id]: decision }))} onFinished={() => setStep("review")} />}
 
       {step === "review" && (
         <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5 sm:py-8">
@@ -1308,9 +1540,9 @@ function AppContent() {
             <p className="mt-4 max-w-2xl text-sm leading-6 text-white/70">Tu peux encore modifier les décisions. Ensuite, Nestor assemble le menu et calcule les courses à partir des quantités sources et de tes validations.</p>
           </section>
           <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {recipes.map(recipe => (
+            {pool.map(recipe => (
               <article key={recipe.id} className={`rounded-3xl border bg-white p-5 shadow-sm ${decisions[recipe.id] === "keep" ? "border-[#9fc4ae]" : "border-[#e5e7df] opacity-70"}`}>
-                <div className="flex items-start justify-between gap-3"><div><Pill tone={decisions[recipe.id] === "keep" ? "green" : "neutral"}>{decisions[recipe.id] === "keep" ? "Retenue" : "Écartée"}</Pill><h2 className="mt-3 text-lg font-extrabold leading-tight">{recipe.title}</h2></div><RecipeImage recipe={recipe} className="h-16 w-16 shrink-0 rounded-2xl object-cover" /></div>
+                <div className="flex items-start justify-between gap-3"><div><div className="flex flex-wrap gap-2"><Pill tone={decisions[recipe.id] === "keep" ? "green" : "neutral"}>{decisions[recipe.id] === "keep" ? "Retenue" : "Écartée"}</Pill>{(recipe.isSignature || favs[recipe.id]) && <Pill tone="orange">★ Signature</Pill>}</div><h2 className="mt-3 text-lg font-extrabold leading-tight">{recipe.title}</h2></div><RecipeImage recipe={recipe} className="h-16 w-16 shrink-0 rounded-2xl object-cover" /></div>
                 <p className="mt-3 text-sm leading-6 text-[#617068]">{recipe.adaptation}</p>
                 <div className="mt-4 flex items-center justify-between gap-3"><SourceLink url={recipe.url} label="Source" /><button type="button" onClick={() => setDecisions(previous => ({ ...previous, [recipe.id]: decisions[recipe.id] === "keep" ? "skip" : "keep" }))} className="rounded-full border border-[#d8ddd3] px-4 py-2 text-xs font-bold">{decisions[recipe.id] === "keep" ? "Écarter" : "Retenir"}</button></div>
               </article>
@@ -1360,7 +1592,7 @@ function AppContent() {
                 <section key={slot.id} className="rounded-3xl border border-[#e1e5db] bg-white p-5 shadow-sm">
                   <div className="grid gap-4 lg:grid-cols-[150px_minmax(0,1fr)_110px] lg:items-start">
                     <div><p className="text-xs font-black uppercase tracking-wider text-[#b45f36]">{slot.type}</p><h2 className="mt-1 font-extrabold">{slot.label}</h2></div>
-                    <label className="text-xs font-bold text-[#718074]">Recette<select value={slot.recipeId || ""} onChange={event => updateSlot(slot.id, { recipeId: event.target.value || null })} className="mt-2 w-full rounded-2xl border border-[#d8ddd3] bg-white px-4 py-3 text-sm font-semibold text-[#25332d]"><option value="">Choisir une recette…</option>{recipes.map(option => {
+                    <label className="text-xs font-bold text-[#718074]">Recette<select value={slot.recipeId || ""} onChange={event => updateSlot(slot.id, { recipeId: event.target.value || null })} className="mt-2 w-full rounded-2xl border border-[#d8ddd3] bg-white px-4 py-3 text-sm font-semibold text-[#25332d]"><option value="">Choisir une recette…</option>{pool.map(option => {
                       const usedElsewhere = slots.some(other => other.id !== slot.id && other.recipeId === option.id);
                       return <option key={option.id} value={option.id} disabled={usedElsewhere}>{option.title}{option.exception ? " · exception" : ""}{usedElsewhere ? " · déjà prévu" : ""}</option>;
                     })}</select></label>
@@ -1371,6 +1603,7 @@ function AppContent() {
                       <div className="flex flex-wrap items-center gap-2"><Pill tone={recipe.risk === "Élevé" ? "orange" : "neutral"}>{recipe.risk}</Pill><Pill>{recipe.time}</Pill><Pill>{recipe.starch}</Pill></div>
                       <p className="mt-3 text-sm leading-6 text-[#617068]">{recipe.adaptation}</p>
                       <SourceLink url={recipe.url} label="Vérifier la fiche source" />
+                      <RecipeActions recipe={recipe} ratings={ratings} favs={favs} onRate={rateRecipe} onToggleFav={toggleFav} />
                       {recipe.exception && <p className="mt-3 rounded-2xl bg-[#fff0e7] p-3 text-sm leading-6 text-[#8b5545]"><strong>Exception :</strong> {recipe.exception} Elle sera confirmée par le bouton global ci-dessous.</p>}
                     </div>
                   )}

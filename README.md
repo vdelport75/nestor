@@ -10,6 +10,11 @@ historique local des menus passés avec rotation anti-répétition.
 - `vibe/nestor-menu-courses/CANVAS.md` — application React mono-fichier (canvas Vibe).
 - `app.html` — build autonome déployable tel quel (voir Déploiement).
 - `tools/build-app-html.js` — régénère `app.html` depuis le canvas.
+- `tools/weekly-recipes.js` — génère `data/week.json` (menu de la semaine) depuis une banque de recettes en ligne.
+- `tools/export-embedded.js` — exporte le catalogue embarqué du canvas vers `tools/embedded-recipes.json` (repli hors ligne).
+- `data/week.json` — menu de la semaine en cours (lu par l'app, même origine).
+- `data/signatures.json` — recettes signatures qui reviennent régulièrement (2 par semaine, en rotation).
+- `data/history.json` — historique des ids retenus par semaine (évite les répétitions).
 - `tests/` — tests Node sans dépendance (`npm test`).
 
 ## Règles métier codifiées
@@ -21,15 +26,53 @@ historique local des menus passés avec rotation anti-répétition.
 - Contraintes : pas d'ail/oignon/échalote/poireau, pas de lait de vache
   (laits végétaux OK, chèvre/feta tolérés), gluten surveillé, féculents variés,
   ≤ 30 min sauf exception explicite, pas d'omelette, max 1 repas PST/semaine.
-- Historique 100 % local (localStorage `nestor.history.v1`) : aucune donnée
-  envoyée ailleurs, aucune écriture auto dans Drive/Sheets/Keep.
+- Historique, notes (étoiles) et signatures locales 100 % en localStorage :
+  aucune donnée envoyée ailleurs, aucune écriture auto dans Drive/Sheets/Keep.
 
-## Source de recettes
+## Menu hebdomadaire automatique (banque de données)
+
+Chaque **mercredi** (cron GitHub Actions, 17h UTC), le workflow
+`.github/workflows/weekly-recipes.yml` exécute `tools/weekly-recipes.js` :
+
+1. **Spoonacular** (si le secret `SPOONACULAR_KEY` est renseigné) :
+   `complexSearch` avec `maxReadyTime=30`, `license=true` ( seules les recettes
+   à licence ouverte sont retenues, pour un affichage avec attribution conforme),
+   `excludeIngredients=garlic,onion,shallot,leek,...`, tri popularité, puis
+   re-filtre fin côté script (allium, lait de vache, omelette, gluten, PST).
+   Le score Spoonacular (`spoonacularScore`, /100) et les likes servent à classer
+   les « bien notées », les photos (`image`) sont celles de la banque.
+2. **Repli TheMealDB** (clé test publique `1`, licence CC BY) si Spoonacular est
+   indisponible ou sans clé.
+3. **Repli hors ligne** : le catalogue embarqué (`tools/embedded-recipes.json`).
+
+Le script écrit `data/week.json` (7 repas + réserve + signatures) et met à jour
+`data/history.json`, puis commit sur `main`. L'app lit `data/week.json` à
+l'ouverture (même origine, aucun souci de CORS, aucune clé exposée côté client) ;
+si le fichier est absent ou périmé (> 10 jours), elle retombe sur le catalogue
+embarqué. Un repli manuel est possible : `workflow_dispatch` sur le workflow.
+
+### Configurer la clé Spoonacular (gratuit)
+
+1. Créer un compte sur <https://spoonacular.com/food-api> (email, clé « Free » ~50 points/jour).
+2. Dans ce dépôt GitHub : **Settings → Secrets and variables → Actions → New repository secret**,
+   nom `SPOONACULAR_KEY`, valeur = la clé API.
+3. Le prochain mercredi, le menu sera généré via Spoonacular (notes + temps ≤ 30 min).
+
+Sans la clé, le pipeline tourne déjà avec TheMealDB (photos + CC BY, sans notes).
+
+### Recettes signatures
+
+`data/signatures.json` liste les plats « signatures » (lasagnes épinards-chèvre,
+one-pots, galettes...) : 2 d'entre elles reviennent chaque semaine en rotation.
+Éditer ce fichier sur GitHub (30 s) suffit ; dans l'app, « Copier la fiche
+signature » prépare la fiche JSON à y coller.
+
+## Source de recettes embarquées
 
 18 recettes : 12 Jow + 6 [TheMealDB](https://www.themealdb.com) (base ouverte,
-photos réelles, licence CC BY, attribution affichée dans l'app). L'API publique
-utilise la clé de test `1` (développement uniquement) ; une clé supporter est
-requise pour une diffusion publique de l'API.
+photos réelles, licence CC BY, attribution affichée dans l'app). Les données
+Spoonacular affichées dans l'app comportent le crédit de chaque recette et un
+lien retour vers spoonacular.com/food-api (condition du plan gratuit).
 
 ## Déploiement
 
@@ -48,4 +91,7 @@ requise pour une diffusion publique de l'API.
 ```bash
 npm test                          # lance les 5 suites de tests
 node tools/build-app-html.js      # régénère app.html depuis le canvas
+node tools/export-embedded.js    # ré-exporte le catalogue embarqué
+node tools/weekly-recipes.js --source=embedded   # seed de data/week.json hors ligne
+node tools/weekly-recipes.js --dry-run            # teste une génération sans écrire
 ```

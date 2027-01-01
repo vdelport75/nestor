@@ -1,0 +1,254 @@
+{
+  "comment": "Recettes signatures de la famille : 2 reviennent chaque semaine en rotation (génération auto du mercredi). Édite ce fichier sur GitHub pour en ajouter/retirer, ou utilise « Copier la fiche signature » dans l’app puis colle la fiche ici. Une entrée = objet recette complet, ou {\"spoonacularId\": 123} pour une recette Spoonacular.",
+  "signatures": [
+    {
+      "id": "lasagnes-epinards-chevre",
+      "title": "Lasagnes aux épinards & au chèvre frais",
+      "image": "https://jevaisvouscuisiner.com/wp-content/uploads/2026/09/lasagnes-epinards-bechamel.jpg",
+      "url": "https://jevaisvouscuisiner.com/lasagnes-epinards-et-chevre-frais/04/2015/",
+      "source": "Je vais vous cuisiner",
+      "time": "70 min",
+      "minutes": 70,
+      "servings": 6,
+      "rating": "Note non indiquée",
+      "reviews": "Recette de blog",
+      "reviewsCount": 0,
+      "tags": [
+        "signature",
+        "lasagnes",
+        "exception"
+      ],
+      "starch": "lasagnes",
+      "gluten": true,
+      "pst": false,
+      "items": [
+        {
+          "id": "lasagnes",
+          "name": "Feuilles de lasagnes",
+          "qty": 1,
+          "unit": "paquet",
+          "category": "FÉCULENTS",
+          "store": "CARREFOUR",
+          "note": "Poids du paquet et gluten à vérifier"
+        },
+        {
+          "id": "epinards-surgeles",
+          "name": "Épinards surgelés",
+          "qty": 1000,
+          "unit": "g",
+          "category": "SURGELÉS",
+          "store": "CARREFOUR",
+          "note": ""
+        },
+        {
+          "id": "creme-soja",
+          "name": "Crème de soja",
+          "qty": 2,
+          "unit": "càs",
+          "category": "ÉPICERIE",
+          "store": "CARREFOUR",
+          "note": "Substitution à valider"
+        },
+        {
+          "id": "chevre-frais",
+          "name": "Chèvre frais",
+          "qty": 300,
+          "unit": "g",
+          "category": "CRÈMERIE / OEUFS",
+          "store": "CARREFOUR",
+          "note": "Tolérance à valider"
+        },
+        {
+          "id": "beurre",
+          "name": "Margarine végétale pour la béchamel",
+          "qty": 70,
+          "unit": "g",
+          "category": "CRÈMERIE / OEUFS",
+          "store": "CARREFOUR",
+          "note": "Remplace le beurre de vache (lait de vache à éviter)"
+        },
+        {
+          "id": "farine",
+          "name": "Farine",
+          "qty": 70,
+          "unit": "g",
+          "category": "ÉPICERIE",
+          "store": "CARREFOUR",
+          "note": ""
+        },
+        {
+          "id": "lait-soja",
+          "name": "Lait de soja pour la béchamel",
+          "qty": 900,
+          "unit": "ml",
+          "category": "ÉPICERIE",
+          "store": "CARREFOUR",
+          "note": "Composition et portion à valider"
+        },
+        {
+          "id": "gruyere",
+          "name": "Fromage râpé de chèvre",
+          "qty": 150,
+          "unit": "g",
+          "category": "CRÈMERIE / OEUFS",
+          "store": "CARREFOUR",
+          "note": "Éviter le fromage de vache (lait de vache)"
+        }
+      ]
+    },
+    {
+      "id": "galette-chevre-epinards",
+      "title": "Galette chèvre, épinards & œuf",
+      "image": "https://static.jow.fr/1024x1024/recipes/w00pPpf5J335vg.jpg",
+      "url": "https://jow.fr/recipes/galette-chevre-epinards-et-oeuf-9d3ngcv4mf6f6e7m14h2",
+      "source": "Jow",
+      "time": "19 min",
+      "minutes": 19,
+      "servings": 1,
+      "rating": "4,7/5",
+      "reviews": "17 notes",
+      "reviewsCount": 17,
+      "tags": [
+        "galette",
+        "signature",
+        "à adapter"
+      ],
+      "starch": "sarrasin",
+      "gluten": true,
+      "pst": false,
+      "items": [
+        {
+          "id": "galette",
+          "name": "Galette bretonne",
+          "qty": 1,
+          "unit": "galette",
+          "category": "FÉCULENTS",
+          "store": "CARREFOUR",
+          "note": "Composition à vérifier"
+        },
+        {
+          "id": "chevre-buche",
+          "name": "Chèvre (bûche)",
+          "qty": 50,
+          "unit": "g",
+          "category": "CRÈMERIE / OEUFS",
+          "store": "CARREFOUR",
+          "note": "Portion et tolérance à valider"
+        },
+        {
+          "id": "epinards-surgeles",
+          "name": "Épinards surgelés",
+          "qty": 80,
+          "unit": "g",
+          "category": "SURGELÉS",
+          "store": "CARREFOUR",
+          "note": ""
+        },
+        {
+          "id": "oeuf",
+          "name": "Œuf",
+          "qty": 1,
+          "unit": "œuf",
+          "category": "CRÈMERIE / OEUFS",
+          "store": "CARREFOUR",
+          "note": "Tolérance à valider"
+        },
+        {
+          "id": "creme-soja",
+          "name": "Crème de soja",
+          "qty": 30,
+          "unit": "ml",
+          "category": "ÉPICERIE",
+          "store": "CARREFOUR",
+          "note": "Substitution à valider"
+        }
+      ]
+    },
+    {
+      "id": "one-pot-poulet-orzo",
+      "title": "One pot crémeux au poulet & orzo",
+      "image": "https://static.jow.fr/1024x1024/recipes/WAEv3Zg6MaIWZw.jpg",
+      "url": "https://jow.fr/recipes/one-pot-cremeux-au-poulet-et-orzo-98h7lm8p5kbvmb4n0y1f",
+      "source": "Jow",
+      "time": "19 min",
+      "minutes": 19,
+      "servings": 1,
+      "rating": "4,5/5",
+      "reviews": "331 notes",
+      "reviewsCount": 331,
+      "tags": [
+        "one-pot",
+        "rapide",
+        "à adapter"
+      ],
+      "starch": "orzo",
+      "gluten": true,
+      "pst": false,
+      "items": [
+        {
+          "id": "orzo",
+          "name": "Orzo",
+          "qty": 100,
+          "unit": "g",
+          "category": "FÉCULENTS",
+          "store": "CARREFOUR",
+          "note": ""
+        },
+        {
+          "id": "poulet",
+          "name": "Poulet (escalope)",
+          "qty": 1,
+          "unit": "escalope",
+          "category": "PROTÉINES",
+          "store": "CARREFOUR",
+          "note": ""
+        },
+        {
+          "id": "epinards-frais",
+          "name": "Épinards (jeunes pousses)",
+          "qty": 150,
+          "unit": "g",
+          "category": "LÉGUMES",
+          "store": "CARREFOUR",
+          "note": ""
+        },
+        {
+          "id": "creme-soja",
+          "name": "Crème de soja",
+          "qty": 15,
+          "unit": "ml",
+          "category": "ÉPICERIE",
+          "store": "CARREFOUR",
+          "note": "Substitution à valider selon composition et portion"
+        },
+        {
+          "id": "tomates-sechees",
+          "name": "Tomates séchées",
+          "qty": 20,
+          "unit": "g",
+          "category": "ÉPICERIE",
+          "store": "CARREFOUR",
+          "note": ""
+        },
+        {
+          "id": "bouillon",
+          "name": "Bouillon de volaille",
+          "qty": 0.25,
+          "unit": "cube",
+          "category": "ÉPICERIE",
+          "store": "CARREFOUR",
+          "note": "Composition à vérifier"
+        },
+        {
+          "id": "herbes",
+          "name": "Herbes de Provence",
+          "qty": 1,
+          "unit": "pincée",
+          "category": "ÉPICERIE",
+          "store": "CARREFOUR",
+          "note": ""
+        }
+      ]
+    }
+  ]
+}
