@@ -78,6 +78,10 @@ const { api } = context;
   assert.strictEqual(recipe.items[0].unit, "pièce");
   assert.strictEqual(recipe.items[0].category, "PROTÉINES");
   assert.strictEqual(recipe.items[2].category, "FÉCULENTS");
+  assert.strictEqual(recipe.instructions.length, 1); // étapes transmises pour le panneau recette
+  assert.strictEqual(recipe.instructions[0], "étape 1");
+  const recipeNoSteps = api.fromWeeklyMeal({ ...meal, id: "sp-x", instructions: undefined }, new Set());
+  assert.strictEqual(recipeNoSteps.instructions.length, 0);
   assert.strictEqual(recipe.starch, "patate");
   // quantité manquante -> null (jamais inventée)
   const mealNoQty = { ...meal, id: "sp-2", ingredients: [{ name: "Épices", original: "selon goût", amount: null, unit: "" }], gluten: false };

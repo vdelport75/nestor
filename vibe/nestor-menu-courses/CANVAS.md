@@ -773,6 +773,7 @@ function fromWeeklyMeal(meal, signatureIds) {
     starch: guessStarch(items.map(entry => entry.name)),
     pst: Boolean(meal.pst),
     items,
+    instructions: Array.isArray(meal.instructions) ? meal.instructions.map(s => String(s || "")).filter(s => s.trim() !== "") : [],
     isSignature: signature,
     slot: meal.slot || "dinner",
     weekly: true,
@@ -1137,6 +1138,8 @@ function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }
   const reduceMotion = useMemo(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
   const current = deck[Math.min(index, deck.length - 1)];
   const keptCount = Object.values(decisions).filter(value => value === "keep").length;
+  const [recipeOpen, setRecipeOpen] = useState(false);
+  useEffect(() => { setRecipeOpen(false); }, [current && current.id]);
 
   useEffect(() => {
     const onKeyDown = event => {
@@ -1167,7 +1170,7 @@ function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }
       <div className="mt-7 grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_360px]">
         <section className="mx-auto w-full max-w-[430px]">
           <motion.div key={current.id} drag={reduceMotion ? false : "x"} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.75} dragSnapToOrigin onDragEnd={(_, info) => { if (info.offset.x > 110) swipe("right"); else if (info.offset.x < -110) swipe("left"); }} initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} style={{ x, rotate }} className="relative h-[min(620px,74vh)] cursor-grab overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-2xl shadow-[#d8d4c8] active:cursor-grabbing">
-            <div className="relative h-[56%] overflow-hidden bg-[#dfe5d8]">
+            <div className={`relative ${recipeOpen ? "h-[34%]" : "h-[56%]"} overflow-hidden bg-[#dfe5d8]`}>
               <RecipeImage recipe={current} eager className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-black/25" />
               <div className="absolute left-5 right-5 top-5 flex flex-wrap gap-2">{current.tags.map(tag => <Pill key={tag} tone="dark">{tag}</Pill>)}{(current.isSignature || (favs && favs[current.id])) && <Pill tone="dark">★ Signature</Pill>}</div>
@@ -1175,14 +1178,24 @@ function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }
               <motion.div style={{ opacity: skipOpacity }} className="pointer-events-none absolute right-6 top-20 rounded-2xl border-4 border-[#ffd0c7] px-4 py-2 text-2xl font-black uppercase text-[#ffd0c7] rotate-12">Écarter</motion.div>
               <div className="absolute bottom-5 left-5 right-5 text-white"><p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-white/70">{current.source}</p><h2 className="text-3xl font-black leading-tight">{current.title}</h2></div>
             </div>
-            <div className="flex h-[44%] flex-col p-5">
+            <div className={`flex ${recipeOpen ? "h-[66%]" : "h-[44%]"} flex-col p-5`}>
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="rounded-2xl bg-[#f5f6f1] p-3"><p className="text-lg font-extrabold">{current.time}</p><p className="mt-1 text-[11px] text-[#7b867e]">Temps total</p></div>
                 <div className="rounded-2xl bg-[#f5f6f1] p-3"><p className="text-sm font-extrabold leading-5">{current.servingsLabel}</p><p className="mt-1 text-[11px] text-[#7b867e]">Base source</p></div>
                 <div className="rounded-2xl bg-[#f5f6f1] p-3"><p className="text-lg font-extrabold">{current.rating}</p><p className="mt-1 text-[11px] text-[#7b867e]">{current.reviews}</p></div>
               </div>
-              <div className="mt-4 rounded-2xl bg-[#fff5ee] p-4"><p className="text-xs font-black uppercase tracking-wider text-[#b45f36]">Adaptation à valider</p><p className="mt-2 text-sm leading-6 text-[#725c50]">{current.adaptation}</p></div>
-              <div className="mt-auto pt-3"><SourceLink url={current.url} label="Voir la recette source" /></div>
+              {recipeOpen ? (
+                <div className="mt-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-[#f5f6f1] p-3">
+                  <p className="mb-1 shrink-0 text-[11px] font-black uppercase tracking-wider text-[#b45f36]">Recette · {current.title}</p>
+                  <RecipeDetails recipe={current} />
+                </div>
+              ) : (
+                <div className="mt-4 rounded-2xl bg-[#fff5ee] p-4"><p className="text-xs font-black uppercase tracking-wider text-[#b45f36]">Adaptation à valider</p><p className="mt-2 text-sm leading-6 text-[#725c50]">{current.adaptation}</p></div>
+              )}
+              <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+                <button type="button" onClick={() => setRecipeOpen(value => !value)} aria-expanded={recipeOpen} className="rounded-full border border-[#2f6652] bg-white px-3 py-1.5 text-xs font-extrabold text-[#2f6652]">{recipeOpen ? "Masquer la recette" : "Voir la recette"}</button>
+                <SourceLink url={current.url} label="Voir la recette source" />
+              </div>
             </div>
           </motion.div>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
@@ -1207,6 +1220,25 @@ function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }
         </aside>
       </div>
     </main>
+  );
+}
+
+function RecipeDetails({ recipe }) {
+  const items = Array.isArray(recipe.items) ? recipe.items : [];
+  const steps = Array.isArray(recipe.instructions) ? recipe.instructions.filter(s => typeof s === "string" && s.trim() !== "") : [];
+  return (
+    <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+      <p className="text-[11px] font-black uppercase tracking-wider text-[#718074]">Ingrédients{items.length > 0 ? ` (${items.length})` : ""}</p>
+      {items.length > 0 ? (
+        <ul className="mt-1.5 space-y-1">{items.map(it => (
+          <li key={it.id} className="text-[13px] leading-5 text-[#425348]"><span className="font-semibold">{it.name}</span>{it.qty != null ? <span className="text-[#617068]"> — {it.qty} {it.unit}</span> : <span className="font-semibold text-[#a55345]"> — quantité à compléter</span>}</li>
+        ))}</ul>
+      ) : <p className="mt-1 text-[13px] text-[#617068]">Ingrédients non listés par la source.</p>}
+      <p className="mt-3 text-[11px] font-black uppercase tracking-wider text-[#718074]">Étapes</p>
+      {steps.length > 0 ? (
+        <ol className="mt-1.5 list-decimal space-y-1.5 pl-4">{steps.map((s, i) => <li key={i} className="text-[13px] leading-5 text-[#425348]">{s}</li>)}</ol>
+      ) : <p className="mt-1 text-[13px] text-[#617068]">Étapes non fournies : voir la fiche source.</p>}
+    </div>
   );
 }
 
@@ -1252,6 +1284,7 @@ function AppContent() {
   const [favs, setFavs] = useState(() => loadFavs());
   const [rememberMenu, setRememberMenu] = useState(true);
   const [confirmClearHistory, setConfirmClearHistory] = useState(false);
+  const [openDetails, setOpenDetails] = useState({});
   const contentRef = useRef(null);
   const importRef = useRef(null);
   const currentWeek = weekStartISO(new Date());
@@ -1552,6 +1585,8 @@ function AppContent() {
                     <div className="mt-4 rounded-2xl bg-[#f5f6f1] p-4">
                       <div className="flex flex-wrap items-center gap-2"><Pill tone={recipe.risk === "Élevé" ? "orange" : "neutral"}>{recipe.risk}</Pill><Pill>{recipe.time}</Pill><Pill>{recipe.starch}</Pill></div>
                       <p className="mt-3 text-sm leading-6 text-[#617068]">{recipe.adaptation}</p>
+                      <div className="mt-2"><button type="button" onClick={() => setOpenDetails(previous => ({ ...previous, [recipe.id]: !previous[recipe.id] }))} aria-expanded={Boolean(openDetails[recipe.id])} className="rounded-full border border-[#d8ddd3] bg-white px-3 py-1.5 text-xs font-bold text-[#425348]">{openDetails[recipe.id] ? "Masquer la recette" : "Voir la recette"}</button></div>
+                      {openDetails[recipe.id] && <div className="mt-3 max-h-72 overflow-y-auto rounded-2xl bg-white p-3"><RecipeDetails recipe={recipe} /></div>}
                       <SourceLink url={recipe.url} label="Vérifier la fiche source" />
                       <RecipeActions recipe={recipe} ratings={ratings} favs={favs} onRate={rateRecipe} onToggleFav={toggleFav} />
                       {recipe.exception && <p className="mt-3 rounded-2xl bg-[#fff0e7] p-3 text-sm leading-6 text-[#8b5545]"><strong>Exception :</strong> {recipe.exception} Elle sera confirmée par le bouton global ci-dessous.</p>}
