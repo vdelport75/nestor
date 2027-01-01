@@ -675,7 +675,7 @@ function chooseWeeklyRecipes(candidates, total, history, currentWeek) {
     const u = usage.get(recipe.id) || { count: 0, lastAge: Infinity };
     const recentPenalty = u.lastAge <= HISTORY_LOOKBACK_WEEKS ? 1000 : 0;
     const rotationBonus = ((index + offset) % candidates.length) * 0.5;
-    return { recipe, score: recentPenalty + u.count * 10 - rotationBonus };
+    return { recipe, score: recentPenalty + u.count * 10 - rotationBonus + Math.random() * 0.5 };
   }).sort((a, b) => a.score - b.score || a.recipe.minutes - b.recipe.minutes || b.recipe.reviewsCount - a.recipe.reviewsCount);
   return pickVaried(scored.map(entry => entry.recipe), total);
 }
@@ -731,7 +731,7 @@ function getBusinessWarnings(slots) {
 
 function parseQuantity(value) {
   if (value === "" || value === null || value === undefined) return null;
-  const number = Number(value);
+  const number = Number(String(value).replace(",", "."));
   return Number.isFinite(number) && number >= 0 ? number : null;
 }
 
@@ -924,7 +924,7 @@ function AppHeader({ step, onReset }) {
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#d97745] text-xl font-black text-white">n</div>
           <div><p className="font-extrabold tracking-tight text-[#25332d]">nestor</p><p className="text-xs text-[#7b867e]">Des envies aux courses</p></div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {["1 · Choix", "2 · Menu", "3 · Courses"].map((label, index) => (
             <span key={label} aria-current={currentStep === index + 1 ? "step" : undefined} className={`rounded-full px-3 py-1.5 text-xs font-bold ${currentStep === index + 1 ? "bg-[#25332d] text-white" : "bg-[#e9ede4] text-[#718074]"}`}>{label}</span>
           ))}
@@ -935,14 +935,28 @@ function AppHeader({ step, onReset }) {
   );
 }
 
+const DECK_SIZE = 8;
+
+function shuffle(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
 function SwipeStep({ decisions, onDecision, onFinished }) {
   const [index, setIndex] = useState(0);
+  const deck = useMemo(() => shuffle(recipes).slice(0, DECK_SIZE), []);
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-300, 300], [-14, 14]);
   const keepOpacity = useTransform(x, [25, 140], [0, 1]);
   const skipOpacity = useTransform(x, [-140, -25], [1, 0]);
   const reduceMotion = useMemo(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
-  const current = recipes[index];
+  const current = deck[Math.min(index, deck.length - 1)];
   const keptCount = Object.values(decisions).filter(value => value === "keep").length;
 
   useEffect(() => {
@@ -956,7 +970,7 @@ function SwipeStep({ decisions, onDecision, onFinished }) {
 
   function swipe(direction) {
     onDecision(current.id, direction === "right" ? "keep" : "skip");
-    if (index === recipes.length - 1) {
+    if (index === deck.length - 1) {
       onFinished();
       return;
     }
@@ -965,15 +979,15 @@ function SwipeStep({ decisions, onDecision, onFinished }) {
   }
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-8">
+    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5 sm:py-8">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div><p className="text-sm font-bold uppercase tracking-[0.18em] text-[#b45f36]">Étape 1 · Tes envies</p><h1 className="mt-2 text-3xl font-black tracking-tight text-[#25332d] sm:text-4xl">Qu’est-ce qui donne envie ?</h1></div>
-        <p className="text-sm font-semibold text-[#718074]">Carte {index + 1} sur {recipes.length} · {keptCount} retenue{keptCount > 1 ? "s" : ""}</p>
+        <p className="text-sm font-semibold text-[#718074]">Carte {index + 1} sur {deck.length} · {keptCount} retenue{keptCount > 1 ? "s" : ""}</p>
       </div>
-      <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#e3e7de]"><div className="h-full rounded-full bg-[#d97745] transition-all" style={{ width: `${((index + 1) / recipes.length) * 100}%` }} /></div>
+      <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#e3e7de]"><div className="h-full rounded-full bg-[#d97745] transition-all" style={{ width: `${((index + 1) / deck.length) * 100}%` }} /></div>
       <div className="mt-7 grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_360px]">
         <section className="mx-auto w-full max-w-[430px]">
-          <motion.div key={current.id} drag={reduceMotion ? false : "x"} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.75} dragSnapToOrigin onDragEnd={(_, info) => { if (info.offset.x > 110) swipe("right"); else if (info.offset.x < -110) swipe("left"); }} initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} style={{ x, rotate }} className="relative h-[620px] cursor-grab overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-2xl shadow-[#d8d4c8] active:cursor-grabbing">
+          <motion.div key={current.id} drag={reduceMotion ? false : "x"} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.75} dragSnapToOrigin onDragEnd={(_, info) => { if (info.offset.x > 110) swipe("right"); else if (info.offset.x < -110) swipe("left"); }} initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} style={{ x, rotate }} className="relative h-[min(620px,74vh)] cursor-grab overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-2xl shadow-[#d8d4c8] active:cursor-grabbing">
             <div className="relative h-[56%] overflow-hidden bg-[#dfe5d8]">
               <RecipeImage recipe={current} eager className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-black/25" />
@@ -992,13 +1006,13 @@ function SwipeStep({ decisions, onDecision, onFinished }) {
               <div className="mt-auto pt-3"><SourceLink url={current.url} label="Voir la recette source" /></div>
             </div>
           </motion.div>
-          <div className="mt-6 flex items-center justify-center gap-4">
-            <button type="button" onClick={() => swipe("left")} className="h-14 rounded-full border border-[#e4c9bd] bg-white px-6 font-extrabold text-[#a55345] shadow-sm">← Écarter</button>
-            <button type="button" onClick={() => swipe("right")} className="h-14 rounded-full bg-[#2f6652] px-7 font-extrabold text-white shadow-lg">Retenir →</button>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <button type="button" onClick={() => swipe("left")} className="h-12 rounded-full border border-[#e4c9bd] bg-white px-5 font-extrabold text-[#a55345] shadow-sm sm:h-14 sm:px-6">← Écarter</button>
+            <button type="button" onClick={() => swipe("right")} className="h-12 rounded-full bg-[#2f6652] px-6 font-extrabold text-white shadow-lg sm:h-14 sm:px-7">Retenir →</button>
           </div>
           <p className="mt-4 text-center text-xs text-[#8a948c]">Glisser, utiliser les boutons ou les flèches du clavier.</p>
           <button type="button" onClick={onFinished} className="mx-auto mt-5 flex rounded-full border border-[#2f6652] bg-white px-6 py-3 text-sm font-extrabold text-[#2f6652] shadow-sm">Voir ma shortlist ({keptCount}) →</button>
-          <p className="mt-2 text-center text-xs text-[#8a948c]">Pas besoin de traiter les 12 cartes : tu pourras compléter le menu ensuite.</p>
+          <p className="mt-2 text-center text-xs text-[#8a948c]">Deck de {deck.length} cartes mélangées à chaque visite : pas besoin de tout swiper, le menu se complète tout seul ensuite.</p>
         </section>
         <aside className="space-y-5">
           <section className="rounded-[1.75rem] border border-[#e5e7df] bg-white p-6 shadow-sm">
@@ -1043,6 +1057,7 @@ function AppContent() {
   const rawRows = useMemo(() => buildShoppingRows(slots, selectedExtras, customQuantities), [slots, selectedExtras, customQuantities]);
   const lines = useMemo(() => aggregateShopping(rawRows), [rawRows]);
   const missingRows = rawRows.filter(row => row.qty === null);
+  const sourceMissingRows = rawRows.filter(row => row.ingredient.qty === null);
   const keepText = useMemo(() => generateKeep(lines, stocks, storeOverrides, prices), [lines, stocks, storeOverrides, prices]);
   const purchasable = useMemo(() => lines.map(line => ({ line, purchase: purchaseInfo(line, stocks, storeOverrides) })).filter(entry => entry.purchase.needed > 0), [lines, stocks, storeOverrides]);
   const purchasableCount = purchasable.length;
@@ -1236,7 +1251,7 @@ function AppContent() {
       {step === "swipe" && <SwipeStep decisions={decisions} onDecision={(id, decision) => setDecisions(previous => ({ ...previous, [id]: decision }))} onFinished={() => setStep("review")} />}
 
       {step === "review" && (
-        <main className="mx-auto max-w-6xl px-5 py-8">
+        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5 sm:py-8">
           <section className="rounded-[2rem] bg-[#25332d] p-7 text-white shadow-xl sm:p-10">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#d9b49d]">Shortlist terminée</p>
             <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">{kept.length} idée{kept.length > 1 ? "s" : ""} retenue{kept.length > 1 ? "s" : ""}.</h1>
@@ -1281,7 +1296,7 @@ function AppContent() {
       )}
 
       {step === "menu" && (
-        <main className="mx-auto max-w-6xl px-5 py-8">
+        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5 sm:py-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-sm font-bold uppercase tracking-[0.18em] text-[#b45f36]">Étape 2 · Le menu</p><h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Compose ta semaine.</h1></div><button type="button" onClick={fillAutomatic} className="rounded-full border border-[#d8ddd3] bg-white px-5 py-2.5 text-sm font-bold">Compléter automatiquement</button></div>
           <section className="mt-6 grid gap-4 rounded-3xl border border-[#e1e5db] bg-white p-5 sm:grid-cols-3">
             <label className="text-sm font-bold">Dîners<input type="number" inputMode="decimal" min="0" max="7" value={dinners} onChange={event => updateConfiguration(Math.max(0, Math.min(7, Number(event.target.value))), lunches, defaultServings)} className="mt-2 w-full rounded-2xl border border-[#d8ddd3] px-4 py-3 text-base" /></label>
@@ -1340,10 +1355,10 @@ function AppContent() {
       )}
 
       {step === "courses" && (
-        <main className="mx-auto max-w-6xl px-5 py-8">
+        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5 sm:py-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start"><div><p className="text-sm font-bold uppercase tracking-[0.18em] text-[#b45f36]">Étape 3 · Les courses</p><h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Ta liste, magasin par magasin.</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-[#617068]">Les quantités sources sont mises à l’échelle des parts. Les formats d’achat sont indicatifs. Renseigne les stocks réels, ajuste les magasins et complète les quantités signalées.</p></div><button type="button" onClick={() => { setStep("menu"); setMenuValidated(false); }} className="shrink-0 rounded-full border border-[#d8ddd3] bg-white px-5 py-2.5 text-sm font-bold">Modifier le menu</button></div>
 
-          {missingRows.length > 0 && <section id="quantites-manquantes" tabIndex={-1} className="mt-6 rounded-3xl border border-[#e4c9bd] bg-[#fff7f3] p-5 outline-none"><h2 className="font-extrabold text-[#8b5545]">À compléter avant l’export ({missingRows.length})</h2><p className="mt-1 text-sm leading-6 text-[#8b6a5d]">La source ne donne pas de quantité pour ces lignes et Nestor n’en invente jamais : indique le <strong>total à acheter pour la semaine</strong> (mets 0 si tu as déjà le stock). L’export vers Keep reste bloqué tant qu’une ligne est vide.</p><div className="mt-4 space-y-3">{missingRows.map(row => <div key={row.rowKey} className="rounded-2xl bg-white p-4"><div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_150px] sm:items-center"><div><p className="text-sm font-extrabold">{row.ingredient.name}</p><p className="mt-1 text-xs text-[#7b867e]">{row.slotLabel} · {row.recipeTitle}</p><p className="mt-2 text-xs leading-5 text-[#8b6a5d]">{row.ingredient.note}</p></div><label className="text-xs font-bold">Quantité pour la semaine<div className="mt-1 flex items-center gap-2"><input type="number" inputMode="decimal" min="0" step="any" placeholder="Total semaine, ou 0" value={customQuantities[row.rowKey] || ""} onChange={event => setCustomQuantities(previous => ({ ...previous, [row.rowKey]: event.target.value }))} className="w-full rounded-xl border border-[#e4c9bd] px-3 py-2 text-sm" /><span className="text-sm font-semibold">{row.ingredient.unit}</span></div></label></div></div>)}</div></section>}
+          {sourceMissingRows.length > 0 && <section id="quantites-manquantes" tabIndex={-1} className={`mt-6 rounded-3xl border p-4 outline-none sm:p-5 ${missingRows.length > 0 ? "border-[#e4c9bd] bg-[#fff7f3]" : "border-[#9fc4ae] bg-[#eef6f0]"}`}><h2 className={`font-extrabold ${missingRows.length > 0 ? "text-[#8b5545]" : "text-[#2f6652]"}`}>{missingRows.length > 0 ? `À compléter avant l’export (${missingRows.length})` : "Quantités complétées"}</h2><p className={`mt-1 text-sm leading-6 ${missingRows.length > 0 ? "text-[#8b6a5d]" : "text-[#2f6652]"}`}>{missingRows.length > 0 ? <span>La source ne donne pas de quantité pour ces lignes et Nestor n’en invente jamais : indique le <strong>total à acheter pour la semaine</strong> (mets 0 si tu as déjà le stock). L’export vers Keep reste bloqué tant qu’une ligne est vide.</span> : <span>Toutes les lignes sans quantité source sont renseignées : tu peux copier la liste.</span>}</p><div className="mt-4 space-y-3">{sourceMissingRows.map(row => <div key={row.rowKey} className="rounded-2xl bg-white p-4"><div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_170px] sm:items-center"><div><p className="text-sm font-extrabold">{row.ingredient.name}</p><p className="mt-1 text-xs text-[#7b867e]">{row.slotLabel} · {row.recipeTitle}</p><p className="mt-2 text-xs leading-5 text-[#8b6a5d]">{row.ingredient.note}</p></div><label className="text-xs font-bold">Quantité pour la semaine<div className="mt-1 flex items-center gap-2"><input type="text" inputMode="decimal" placeholder="ex. 200 ou 0" value={customQuantities[row.rowKey] || ""} onChange={event => setCustomQuantities(previous => ({ ...previous, [row.rowKey]: event.target.value }))} className="w-full rounded-xl border border-[#e4c9bd] px-3 py-3 text-base sm:py-2 sm:text-sm" /><span className="shrink-0 text-sm font-semibold">{row.ingredient.unit}</span></div></label></div></div>)}</div></section>}
 
           <section className="mt-6 rounded-3xl border border-[#e1e5db] bg-white p-5">
             <h2 className="font-extrabold">Stocks et restes</h2>
@@ -1356,7 +1371,7 @@ function AppContent() {
               if (!storeLines.length) return null;
               return <section key={store} className="overflow-hidden rounded-3xl border border-[#e1e5db] bg-white shadow-sm"><div className="bg-[#25332d] px-5 py-4 text-white"><h2 className="text-lg font-black">{store}</h2><p className="text-xs text-white/60">{storeLines.length} ligne{storeLines.length > 1 ? "s" : ""}</p></div><div className="divide-y divide-[#edf0e8]">{storeLines.map(line => {
                 const purchase = purchaseInfo(line, stocks, storeOverrides);
-                return <div key={line.key} className="p-5"><div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_120px_150px_120px_150px] lg:items-center"><div><h3 className="font-extrabold">{line.name}</h3><p className="mt-1 text-xs leading-5 text-[#7b867e]">{line.recipes.join(" · ")}</p><p className="mt-1 text-xs font-semibold text-[#425348]">Besoin calculé : {formatQuantity(line.total, line.unit)}{line.missing.length ? " + à compléter" : ""}</p></div><label className="text-xs font-bold text-[#718074]">Stock<input type="number" inputMode="decimal" min="0" step="any" value={stocks[line.key] || ""} placeholder="0" onChange={event => setStocks(previous => ({ ...previous, [line.key]: event.target.value }))} className="mt-1 w-full rounded-xl border border-[#d8ddd3] px-3 py-2 text-sm" /></label><label className="text-xs font-bold text-[#718074]">Magasin<select value={purchase.store} onChange={event => setStoreOverrides(previous => ({ ...previous, [line.key]: event.target.value }))} className="mt-1 w-full rounded-xl border border-[#d8ddd3] bg-white px-3 py-2 text-sm">{STORES.map(option => <option key={option}>{option}</option>)}</select></label><label className="text-xs font-bold text-[#718074]">Prix format (€)<input type="number" inputMode="decimal" min="0" step="0.01" value={prices[line.key] || ""} placeholder="Facultatif" onChange={event => setPrices(previous => ({ ...previous, [line.key]: event.target.value }))} className="mt-1 w-full rounded-xl border border-[#d8ddd3] px-3 py-2 text-sm" /></label><div className="rounded-2xl bg-[#eef1e9] p-3 text-center"><p className="text-[11px] font-bold uppercase tracking-wider text-[#718074]">À acheter</p><p className="mt-1 text-sm font-black text-[#2f6652]">{purchase.label}</p></div></div></div>;
+                return <div key={line.key} className="p-4 sm:p-5"><div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_120px_150px_120px_150px] lg:items-center"><div><h3 className="font-extrabold">{line.name}</h3><p className="mt-1 text-xs leading-5 text-[#7b867e]">{line.recipes.join(" · ")}</p><p className="mt-1 text-xs font-semibold text-[#425348]">Besoin calculé : {formatQuantity(line.total, line.unit)}{line.missing.length ? " + à compléter" : ""}</p></div><label className="text-xs font-bold text-[#718074]">Stock<input type="number" inputMode="decimal" min="0" step="any" value={stocks[line.key] || ""} placeholder="0" onChange={event => setStocks(previous => ({ ...previous, [line.key]: event.target.value }))} className="mt-1 w-full rounded-xl border border-[#d8ddd3] px-3 py-2 text-sm" /></label><label className="text-xs font-bold text-[#718074]">Magasin<select value={purchase.store} onChange={event => setStoreOverrides(previous => ({ ...previous, [line.key]: event.target.value }))} className="mt-1 w-full rounded-xl border border-[#d8ddd3] bg-white px-3 py-2 text-sm">{STORES.map(option => <option key={option}>{option}</option>)}</select></label><label className="text-xs font-bold text-[#718074]">Prix format (€)<input type="number" inputMode="decimal" min="0" step="0.01" value={prices[line.key] || ""} placeholder="Facultatif" onChange={event => setPrices(previous => ({ ...previous, [line.key]: event.target.value }))} className="mt-1 w-full rounded-xl border border-[#d8ddd3] px-3 py-2 text-sm" /></label><div className="rounded-2xl bg-[#eef1e9] p-3 text-center"><p className="text-[11px] font-bold uppercase tracking-wider text-[#718074]">À acheter</p><p className="mt-1 text-sm font-black text-[#2f6652]">{purchase.label}</p></div></div></div>;
               })}</div></section>;
             })}
           </div>

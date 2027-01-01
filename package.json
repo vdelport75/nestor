@@ -1,6 +1,6 @@
 {
   "name": "nestor-menu-courses",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "private": true,
   "description": "Nestor : menus & courses — canvas Vibe + app.html autonome (18 recettes, historique local)",
   "scripts": {
