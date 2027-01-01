@@ -1150,6 +1150,7 @@ function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }
   const current = deck[Math.min(index, deck.length - 1)];
   const keptCount = Object.values(decisions).filter(value => value === "keep").length;
   const [recipeOpen, setRecipeOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   useEffect(() => { setRecipeOpen(false); }, [current && current.id]);
 
   useEffect(() => {
@@ -1171,13 +1172,34 @@ function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }
     x.set(0);
   }
 
+  const helpPanels = (
+    <div className="space-y-5">
+      <section className="rounded-[1.75rem] border border-[#e5e7df] bg-white p-6 shadow-sm">
+        <p className="text-xs font-black uppercase tracking-[0.16em] text-[#b45f36]">Ce qui se passera ensuite</p>
+        <div className="mt-4 space-y-4 text-sm leading-6 text-[#617068]">
+          <p><strong className="text-[#25332d]">1.</strong> Tu relis ta shortlist.</p>
+          <p><strong className="text-[#25332d]">2.</strong> Nestor assemble 5 dîners + 2 déjeuners pour 2.</p>
+          <p><strong className="text-[#25332d]">3.</strong> Tu valides le menu en une fois, puis vérifies les quantités et les stocks.</p>
+          <p><strong className="text-[#25332d]">4.</strong> La liste est regroupée par Carrefour, Picard et Marché, puis copiable au format Keep.</p>
+        </div>
+      </section>
+      <section className="rounded-[1.75rem] bg-[#25332d] p-6 text-white"><h2 className="font-extrabold">Aucun envoi automatique</h2><p className="mt-3 text-sm leading-6 text-white/70">Drive, Sheets et Keep ne sont jamais modifiés par le swipe. La liste est seulement copiée ou téléchargée après tes validations.</p><p className="mt-3 text-xs leading-5 text-white/50">Sources des recettes : {menuSource && menuSource.weekly ? "menu de la semaine généré via Spoonacular (recettes à licence ouverte, crédit et lien source sur chaque fiche), repli TheMealDB (CC BY)" : "Jow et TheMealDB (base ouverte, licence CC BY, crédit affiché sur chaque fiche et lien source vérifiable)"}. Photos réelles des recettes.{menuSource && menuSource.weekly && <span> Données : <a href="https://spoonacular.com/food-api" target="_blank" rel="noreferrer noopener" className="underline">spoonacular.com/food-api</a>.</span>}</p></section>
+    </div>
+  );
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5 sm:py-8">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div><p className="text-sm font-bold uppercase tracking-[0.18em] text-[#b45f36]">Étape 1 · Tes envies</p><h1 className="mt-2 text-3xl font-black tracking-tight text-[#25332d] sm:text-4xl">Qu’est-ce qui donne envie ?</h1><p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-[#718074]">{menuSource ? menuSource.label : "Catalogue embarqué hors ligne"}</p></div>
-        <p className="text-sm font-semibold text-[#718074]">Carte {index + 1} sur {deck.length} · {keptCount} retenue{keptCount > 1 ? "s" : ""}</p>
+        <div className="flex items-center gap-3">
+          <p className="text-sm font-semibold text-[#718074]">Carte {index + 1} sur {deck.length} · {keptCount} retenue{keptCount > 1 ? "s" : ""}</p>
+          <button type="button" onClick={() => setHelpOpen(value => !value)} aria-expanded={helpOpen} aria-label={helpOpen ? "Fermer l’aide" : "Ouvrir l’aide et le fonctionnement"} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#d8ddd3] bg-white text-[#425348] shadow-sm lg:hidden">
+            {helpOpen ? <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg> : <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>}
+          </button>
+        </div>
       </div>
       <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#e3e7de]"><div className="h-full rounded-full bg-[#d97745] transition-all" style={{ width: `${((index + 1) / deck.length) * 100}%` }} /></div>
+      {helpOpen && <div className="mt-5 lg:hidden">{helpPanels}</div>}
       <div className="mt-7 grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_360px]">
         <section className="mx-auto w-full max-w-[430px]">
           <motion.div key={current.id} drag={reduceMotion ? false : "x"} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.75} dragSnapToOrigin onDragEnd={(_, info) => { if (info.offset.x > 110) swipe("right"); else if (info.offset.x < -110) swipe("left"); }} initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} style={{ x, rotate }} className="relative h-[min(620px,74vh)] cursor-grab overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-2xl shadow-[#d8d4c8] active:cursor-grabbing">
@@ -1220,18 +1242,7 @@ function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }
           <button type="button" onClick={onFinished} className="mx-auto mt-5 flex rounded-full border border-[#2f6652] bg-white px-6 py-3 text-sm font-extrabold text-[#2f6652] shadow-sm">Voir ma shortlist ({keptCount}) →</button>
           <p className="mt-2 text-center text-xs text-[#8a948c]">Deck de {deck.length} cartes mélangées à chaque visite : pas besoin de tout swiper, le menu se complète tout seul ensuite.</p>
         </section>
-        <aside className="space-y-5">
-          <section className="rounded-[1.75rem] border border-[#e5e7df] bg-white p-6 shadow-sm">
-            <p className="text-xs font-black uppercase tracking-[0.16em] text-[#b45f36]">Ce qui se passera ensuite</p>
-            <div className="mt-4 space-y-4 text-sm leading-6 text-[#617068]">
-              <p><strong className="text-[#25332d]">1.</strong> Tu relis ta shortlist.</p>
-              <p><strong className="text-[#25332d]">2.</strong> Nestor assemble 5 dîners + 2 déjeuners pour 2.</p>
-              <p><strong className="text-[#25332d]">3.</strong> Tu valides le menu en une fois, puis vérifies les quantités et les stocks.</p>
-              <p><strong className="text-[#25332d]">4.</strong> La liste est regroupée par Carrefour, Picard et Marché, puis copiable au format Keep.</p>
-            </div>
-          </section>
-          <section className="rounded-[1.75rem] bg-[#25332d] p-6 text-white"><h2 className="font-extrabold">Aucun envoi automatique</h2><p className="mt-3 text-sm leading-6 text-white/70">Drive, Sheets et Keep ne sont jamais modifiés par le swipe. La liste est seulement copiée ou téléchargée après tes validations.</p><p className="mt-3 text-xs leading-5 text-white/50">Sources des recettes : {menuSource && menuSource.weekly ? "menu de la semaine généré via Spoonacular (recettes à licence ouverte, crédit et lien source sur chaque fiche), repli TheMealDB (CC BY)" : "Jow et TheMealDB (base ouverte, licence CC BY, crédit affiché sur chaque fiche et lien source vérifiable)"}. Photos réelles des recettes.{menuSource && menuSource.weekly && <span> Données : <a href="https://spoonacular.com/food-api" target="_blank" rel="noreferrer noopener" className="underline">spoonacular.com/food-api</a>.</span>}</p></section>
-        </aside>
+        <aside className="hidden lg:block">{helpPanels}</aside>
       </div>
     </main>
   );

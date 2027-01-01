@@ -110,3 +110,9 @@ console.log("test-v2.js : lien source traduit en FR OK");
 assert(source.includes("Menus de la semaine · pourquoi ces courses"), "section récap des menus présente à l’étape 3");
 assert(/Étape 3[\s\S]{0,4000}Menus de la semaine/.test(source), "le récap des menus est bien placé au début de l’étape courses");
 console.log("test-v2.js : récap des menus à l’étape courses OK");
+
+// --- burger d’aide sur mobile (étape swipe) ---
+assert(source.includes("Ouvrir l’aide et le fonctionnement"), "bouton burger d’aide présent");
+assert(source.includes('helpOpen && <div className="mt-5 lg:hidden">{helpPanels}</div>'), "panneaux d’aide repliés derrière le burger sur mobile");
+assert(source.includes('<aside className="hidden lg:block">{helpPanels}</aside>'), "panneaux d’aide toujours visibles en colonne sur desktop");
+console.log("test-v2.js : burger d’aide mobile OK");
