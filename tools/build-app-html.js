@@ -1,4 +1,4 @@
-// GÃ©nÃ¨re app.html (version autonome dÃ©ployable sur GitHub Pages) Ã  partir du canvas React.
+// Génère app.html (version autonome déployable sur GitHub Pages) à partir du canvas React.
 // Usage : node tools/build-app-html.js
 const fs = require("fs");
 const path = require("path");
@@ -13,7 +13,7 @@ source = source.split("\n").filter(line => !line.startsWith("import ")).join("\n
 source = source.replace(/export default function NestorApp/, "function NestorApp");
 
 // framer-motion v11 en UMD expose window.Motion (pas window.framerMotion).
-// Repli de secours si le CDN Ã©choue : motion = composant transparent, pour ne jamais avoir de page blanche.
+// Repli de secours si le CDN échoue : motion = composant transparent, pour ne jamais avoir de page blanche.
 const prelude = `const { useEffect, useMemo, useRef, useState } = React;
 const FM = window.Motion || window.framerMotion || {};
 const useMotionValue = FM.useMotionValue || function (v) { return { get: function () { return v; }, set: function () {}, on: function () { return function () {}; } }; };
@@ -63,7 +63,7 @@ const head = `<head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Nestor : menus &amp; courses</title>
-<meta name="description" content="Planification de menus et liste de courses, 100 % locale : aucune donnÃ©e n'est envoyÃ©e." />
+<meta name="description" content="Planification de menus et liste de courses, 100 % locale : aucune donnée n'est envoyée." />
 ${diag}
 <script src="https://cdn.tailwindcss.com"></script>
 <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
@@ -81,7 +81,7 @@ const html = `<!DOCTYPE html>
 ${head}
 <body>
 <div id="diag-banner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#b91c1c;color:#fff;font:12px/1.5 monospace;padding:6px 10px;white-space:pre-wrap"></div>
-<div id="nestor-root"><p style="font-family:sans-serif;padding:2rem;color:#617068">Chargement de Nestorâ¦</p></div>
+<div id="nestor-root"><p style="font-family:sans-serif;padding:2rem;color:#617068">Chargement de Nestor…</p></div>
 <script type="text/babel" data-presets="react">
 ${prelude}${source}${mount}
 </script>
@@ -89,4 +89,4 @@ ${prelude}${source}${mount}
 </html>
 `;
 fs.writeFileSync(outPath, html);
-console.log("app.html gÃ©nÃ©rÃ© :", outPath, "(" + html.length + " octets)");
+console.log("app.html généré :", outPath, "(" + html.length + " octets)");

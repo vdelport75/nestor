@@ -407,137 +407,137 @@ function step(name, fn) {
 console.log("=== montage initial ===");
 dirty = true;
 flush();
-console.log("Ã©tape swipe visible:", hasText("Quâest-ce qui donne envie ?"));
+console.log("étape swipe visible:", hasText("Qu’est-ce qui donne envie ?"));
 console.log("boutons:", "\n" + dumpButtons());
 
-step("swipe: 3 retenir, 1 Ã©carter", () => {
-  click(buttonByText("Retenir â"));
-  click(buttonByText("Retenir â"));
-  click(buttonByText("Retenir â"));
-  click(buttonByText("â Ãcarter"));
+step("swipe: 3 retenir, 1 écarter", () => {
+  click(buttonByText("Retenir →"));
+  click(buttonByText("Retenir →"));
+  click(buttonByText("Retenir →"));
+  click(buttonByText("← Écarter"));
 });
 step("voir la shortlist", () => {
   const b = buttonByText("Voir ma shortlist");
   if (!b) throw new Error("bouton shortlist introuvable. Boutons: " + dumpButtons());
   click(b);
 });
-console.log("Ã©tape review visible:", hasText("idÃ©e") && hasText("Passer au menu de la semaine"));
+console.log("étape review visible:", hasText("idée") && hasText("Passer au menu de la semaine"));
 console.log("boutons:", "\n" + dumpButtons());
 
 step("assembler le menu", () => {
-  const b = buttonByText("Assembler le menu â");
+  const b = buttonByText("Assembler le menu →");
   if (!b) throw new Error("bouton assembler introuvable. Boutons: " + dumpButtons());
   click(b);
 });
-console.log("Ã©tape menu visible:", hasText("Compose ta semaine."));
+console.log("étape menu visible:", hasText("Compose ta semaine."));
 console.log("boutons:", "\n" + dumpButtons());
 
-step("complÃ©ter automatiquement", () => {
-  const b = buttonByText("ComplÃ©ter automatiquement");
+step("compléter automatiquement", () => {
+  const b = buttonByText("Compléter automatiquement");
   if (b) click(b);
 });
 
 step("clic sur le bouton vert de validation", () => {
-  const b = buttonByText("Valider et ouvrir les courses â");
+  const b = buttonByText("Valider et ouvrir les courses →");
   if (!b) throw new Error("bouton vert introuvable. Boutons: " + dumpButtons());
   click(b);
 });
-console.log("Ã©tape courses visible:", hasText("Ta liste, magasin par magasin."));
-console.log("menuError affichÃ©:", hasText("Choisis une recette") || hasText("Ajoute au moins un repas"));
+console.log("étape courses visible:", hasText("Ta liste, magasin par magasin."));
+console.log("menuError affiché:", hasText("Choisis une recette") || hasText("Ajoute au moins un repas"));
 console.log("boutons:", "\n" + dumpButtons());
 console.log("=== texte global (extrait) ===");
 console.log(textOf(tree).slice(0, 600));
 
-// ---------- scÃ©narios supplÃ©mentaires ----------
-console.log("\n=== scÃ©nario B : shortlist vide ===");
+// ---------- scénarios supplémentaires ----------
+console.log("\n=== scénario B : shortlist vide ===");
 step("reset via Recommencer", () => click(buttonByText("Recommencer")));
 step("shortlist sans aucun swipe", () => click(buttonByText("Voir ma shortlist")));
-step("assembler avec shortlist vide", () => click(buttonByText("Assembler le menu â")));
-step("valider directement", () => click(buttonByText("Valider et ouvrir les courses â")));
+step("assembler avec shortlist vide", () => click(buttonByText("Assembler le menu →")));
+step("valider directement", () => click(buttonByText("Valider et ouvrir les courses →")));
 console.log("courses visible:", hasText("Ta liste, magasin par magasin."));
 
-console.log("\n=== scÃ©nario C : export bloquÃ© puis dÃ©bloquÃ© ===");
+console.log("\n=== scénario C : export bloqué puis débloqué ===");
 step("retour menu", () => click(buttonByText("Modifier le menu")));
 step("revalider puis cliquer Copier (attendu: message de blocage explicite)", () => {
-  click(buttonByText("Valider et ouvrir les courses â"));
-  const copy = buttonByText("Stocks vÃ©rifiÃ©s Â· Copier la liste");
+  click(buttonByText("Valider et ouvrir les courses →"));
+  const copy = buttonByText("Stocks vérifiés · Copier la liste");
   console.log("  bouton copier aria-disabled:", copy && copy.props["aria-disabled"]);
   click(copy);
-  console.log("  message de blocage visible:", hasText("Ã  confirmer dans la section orange"));
+  console.log("  message de blocage visible:", hasText("à confirmer dans la section orange"));
 });
-step("remplir une quantitÃ© manquante via champ", () => {
+step("remplir une quantité manquante via champ", () => {
   const inputs = [];
   walk(tree, n => { if (n.type === "input" && n.props.type === "number") inputs.push(n); });
-  console.log("  champs numÃ©riques trouvÃ©s:", inputs.length);
-  // remplir tous les champs de quantitÃ©s manquantes (section orange) avec 200
+  console.log("  champs numériques trouvés:", inputs.length);
+  // remplir tous les champs de quantités manquantes (section orange) avec 200
   const missing = [];
   walk(tree, n => { if (n.type === "section" && n.props.id === "quantites-manquantes") missing.push(n); });
-  console.log("  section quantites-manquantes trouvÃ©e:", missing.length > 0);
+  console.log("  section quantites-manquantes trouvée:", missing.length > 0);
 });
-console.log("texte contient alerte quantitÃ©s:", hasText("quantitÃ©") && hasText("confirmer"));
+console.log("texte contient alerte quantités:", hasText("quantité") && hasText("confirmer"));
 
-console.log("\n=== scÃ©nario D : avertissements mÃ©tier visibles Ã  l'Ã©tape menu ===");
-step("retour menu et vÃ©rification panneau Ã noter", () => {
+console.log("\n=== scénario D : avertissements métier visibles à l'étape menu ===");
+step("retour menu et vérification panneau À noter", () => {
   click(buttonByText("Modifier le menu"));
-  console.log("  panneau avertissements:", hasText("Ã noter avant validation") ? "prÃ©sent" : "absent (normal si aucun avertissement)");
+  console.log("  panneau avertissements:", hasText("À noter avant validation") ? "présent" : "absent (normal si aucun avertissement)");
 });
 
-console.log("\n=== scÃ©nario E : dÃ©blocage complet de l'export ===");
-step("remplir toutes les quantitÃ©s manquantes", () => {
-  // repartir de l'Ã©tape courses
-  if (!hasText("Ta liste, magasin par magasin.")) click(buttonByText("Valider et ouvrir les courses â"));
+console.log("\n=== scénario E : déblocage complet de l'export ===");
+step("remplir toutes les quantités manquantes", () => {
+  // repartir de l'étape courses
+  if (!hasText("Ta liste, magasin par magasin.")) click(buttonByText("Valider et ouvrir les courses →"));
   const section = [];
   walk(tree, n => { if (n.type === "section" && n.props.id === "quantites-manquantes") section.push(n); });
   if (!section.length) throw new Error("section manquante introuvable");
   const inputs = [];
   walk(section[0], n => { if (n.type === "input") inputs.push(n); });
-  console.log("  champs Ã  remplir:", inputs.length);
+  console.log("  champs à remplir:", inputs.length);
   inputs.forEach((input, k) => input.props.onChange({ target: { value: "200" } }));
   flush();
 });
-step("copier la liste dÃ©bloquÃ©e", () => {
-  const copy = buttonByText("Stocks vÃ©rifiÃ©s Â· Copier la liste");
+step("copier la liste débloquée", () => {
+  const copy = buttonByText("Stocks vérifiés · Copier la liste");
   console.log("  aria-disabled:", copy.props["aria-disabled"]);
-  if (copy.props["aria-disabled"]) throw new Error("export encore bloquÃ© aprÃ¨s remplissage");
+  if (copy.props["aria-disabled"]) throw new Error("export encore bloqué après remplissage");
   click(copy);
-  console.log("  statut copie:", hasText("Liste copiÃ©e") ? "copiÃ©e" : "autre");
+  console.log("  statut copie:", hasText("Liste copiée") ? "copiée" : "autre");
 });
-console.log("badge prÃªt:", hasText("PrÃªte Ã  exporter"));
+console.log("badge prêt:", hasText("Prête à exporter"));
 
 (async () => {
   for (let i = 0; i < 10; i++) await Promise.resolve();
   flush();
-  console.log("statut copie aprÃ¨s microtasks:", hasText("Liste copiÃ©e") ? "Liste copiÃ©e OK" : "INCONNU: " + textOf(tree).match(/Liste copiÃ©e[^.]*|Copie bloquÃ©e[^.]*/)?.[0]);
+  console.log("statut copie après microtasks:", hasText("Liste copiée") ? "Liste copiée OK" : "INCONNU: " + textOf(tree).match(/Liste copiée[^.]*|Copie bloquée[^.]*/)?.[0]);
 })();
 
-console.log("\n=== scÃ©nario F : panneau historique Ã  lâÃ©tape shortlist ===");
+console.log("\n=== scénario F : panneau historique à l’étape shortlist ===");
 step("reset puis shortlist", () => {
   click(buttonByText("Recommencer"));
   click(buttonByText("Voir ma shortlist"));
 });
 console.log("  panneau historique visible:", hasText("Historique local"));
-console.log("  entrÃ©e de semaine visible:", hasText("Semaine du"));
-console.log("  boutons export/import/effacer:", Boolean(buttonByText("Exporter lâhistorique (.json)")) && Boolean(buttonByText("Importer un historiqueâ¦")) && Boolean(buttonByText("Effacer lâhistorique local")));
-console.log("  localStorage alimentÃ©:", storageData.has("nestor.history.v1"));
+console.log("  entrée de semaine visible:", hasText("Semaine du"));
+console.log("  boutons export/import/effacer:", Boolean(buttonByText("Exporter l’historique (.json)")) && Boolean(buttonByText("Importer un historique…")) && Boolean(buttonByText("Effacer l’historique local")));
+console.log("  localStorage alimenté:", storageData.has("nestor.history.v1"));
 
-console.log("\n=== scÃ©nario G : effacement en deux clics ===");
-step("effacer lâhistorique (2 clics)", () => {
-  click(buttonByText("Effacer lâhistorique local"));
-  click(buttonByText("Confirmer lâeffacement ?"));
+console.log("\n=== scénario G : effacement en deux clics ===");
+step("effacer l’historique (2 clics)", () => {
+  click(buttonByText("Effacer l’historique local"));
+  click(buttonByText("Confirmer l’effacement ?"));
 });
-console.log("  message effacement:", hasText("Historique local effacÃ©"));
-console.log("  panneau vide:", hasText("Aucune semaine mÃ©morisÃ©e"));
-console.log("  localStorage vidÃ©:", !storageData.has("nestor.history.v1"));
+console.log("  message effacement:", hasText("Historique local effacé"));
+console.log("  panneau vide:", hasText("Aucune semaine mémorisée"));
+console.log("  localStorage vidé:", !storageData.has("nestor.history.v1"));
 
-console.log("\n=== scÃ©nario H : import dâun historique JSON ===");
+console.log("\n=== scénario H : import d’un historique JSON ===");
 step("importer un fichier JSON", () => {
   const fileInputs = [];
   walk(tree, n => { if (n.type === "input" && n.props.type === "file") fileInputs.push(n); });
   if (!fileInputs.length) throw new Error("input fichier introuvable");
-  const payload = { app: "nestor", version: 1, weeks: [{ week: "2026-12-21", at: "2026-12-27T10:00:00.000Z", slots: [{ type: "DÃ®ner", label: "Lundi soir", recipeId: "one-pot-poulet-orzo", servings: 2 }] }] };
+  const payload = { app: "nestor", version: 1, weeks: [{ week: "2026-12-21", at: "2026-12-27T10:00:00.000Z", slots: [{ type: "Dîner", label: "Lundi soir", recipeId: "one-pot-poulet-orzo", servings: 2 }] }] };
   fileInputs[0].props.onChange({ target: { files: [{ content: JSON.stringify(payload) }], value: "" } });
   flush();
 });
-console.log("  statut import:", hasText("Historique importÃ© : 1 semaine"));
-console.log("  entrÃ©e importÃ©e affichÃ©e:", hasText("21 dÃ©cembre 2026"));
+console.log("  statut import:", hasText("Historique importé : 1 semaine"));
+console.log("  entrée importée affichée:", hasText("21 décembre 2026"));
 console.log("  persistance localStorage:", storageData.has("nestor.history.v1") && storageData.get("nestor.history.v1").includes("2026-12-21"));

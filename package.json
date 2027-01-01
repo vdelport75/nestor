@@ -1,8 +1,8 @@
 {
   "name": "nestor-menu-courses",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "private": true,
-  "description": "Nestor : menus & courses â canvas Vibe + app.html autonome (18 recettes, historique local)",
+  "description": "Nestor : menus & courses — canvas Vibe + app.html autonome (18 recettes, historique local)",
   "scripts": {
     "test": "node tests/menu-courses.test.js && node tests/quality-v2.test.js && node tests/history.test.js && node tests/click-test.js && node tests/headless-flow.test.js",
     "build:app": "node tools/build-app-html.js"
