@@ -41,7 +41,7 @@ function run(args, env, cwd, script) {
 console.log("Scénario A : Spoonacular OK (dry-run)");
 {
   const weekBefore = fs.readFileSync(path.join(ROOT, "data", "week.json"), "utf8");
-  const r = run(["--dry-run"], { SPOONACULAR_KEY: "TESTKEY", MOCK_SCENARIO: "spoonacular-ok" });
+  const r = run(["--dry-run"], { SPOONACULAR_KEY: "TESTKEY", MISTRAL_API_KEY: "MOCK", MOCK_SCENARIO: "spoonacular-ok" });
   ok(r.status === 0, `exit 0 (stderr: ${(r.stderr || "").slice(0, 300)})`);
   ok(r.stdout.includes("Spoonacular : 16 recettes interrogées, 6 dîners et 4 déjeuners retenus"), "16 recettes interrogées, 6 dîners + 4 déjeuners retenus après filtres");
   ok(r.stdout.includes("Semaine du 2027-01-04 (spoonacular) : 7 repas = 5 dîners + 2 déjeuners"), "7 repas = 5 dîners + 2 déjeuners pour la semaine du 2027-01-04");
@@ -50,9 +50,12 @@ console.log("Scénario A : Spoonacular OK (dry-run)");
   ok(/rejets : .*lait de vache/.test(r.stdout), "rejet lait de vache compté");
   ok(/rejets : .*omelette/.test(r.stdout), "rejet omelette compté");
   ok(/rejets : .*trop long \(45 min/.test(r.stdout), "garde-fou client > 30 min appliqué malgré un score de 99");
-  ok(r.stdout.includes("Saumon grillé et riz (id sp-107"), "saumon (meilleur score) retenu");
-  ok(r.stdout.includes("Crumble de soja protéiné aux légumes (id sp-109, score 70, 15 min)") && r.stdout.includes("[dinner, PST]"), "1 seul repas PST visé et atteint");
-  ok(r.stdout.includes("Salade de quinoa aux herbes (id sp-302") && r.stdout.includes("Soupe de légumes du jardin (id sp-201"), "2 déjeuners retenus (soupe + salade)");
+  ok(r.stdout.includes("FR::Saumon grillé et riz (id sp-107"), "saumon (meilleur score) retenu, titre traduit en FR");
+  ok(r.stdout.includes("FR::Crumble de soja protéiné aux légumes (id sp-109, score 70, 15 min)") && r.stdout.includes("[dinner, PST]"), "1 seul repas PST visé et atteint");
+  ok(r.stdout.includes("FR::Salade de quinoa aux herbes (id sp-302") && r.stdout.includes("FR::Soupe de légumes du jardin (id sp-201"), "2 déjeuners retenus (soupe + salade)");
+  ok(/Traduction FR : \d+ recette\(s\) traduite\(s\) via Mistral\./.test(r.stdout), "recettes réseau traduites via Mistral (menu + réserve)");
+  ok(r.urls.includes("api.mistral.ai/v1/chat/completions"), "API Mistral appelée pour la traduction");
+  ok(r.stdout.includes("[dinner, signature, gluten] One pot crémeux au poulet & orzo"), "signature locale déjà en FR, non traduite");
   ok(!r.stdout.includes("Bœuf bourguignon") && !r.stdout.includes("Omelette") && !r.stdout.includes("Gratin dauphinois") && !r.stdout.includes("Soupe à l'ail"), "recettes interdites absentes du menu");
   ok(r.urls.includes("license=true"), "paramètre license=true envoyé (licence ouverte)");
   ok(r.urls.includes("maxReadyTime=30"), "paramètre maxReadyTime=30 envoyé");
@@ -66,7 +69,7 @@ console.log("Scénario A : Spoonacular OK (dry-run)");
 
 console.log("Scénario B : Spoonacular 401 -> repli TheMealDB");
 {
-  const r = run(["--dry-run"], { SPOONACULAR_KEY: "BADKEY", MOCK_SCENARIO: "spoonacular-401" });
+  const r = run(["--dry-run"], { SPOONACULAR_KEY: "BADKEY", MISTRAL_API_KEY: "", NESTOR_TRANSLATE: "0", MOCK_SCENARIO: "spoonacular-401" });
   ok(r.status === 0, "exit 0");
   ok(r.all.includes("Spoonacular indisponible (HTTP 401"), "401 remonté proprement");
   ok(r.all.includes("repli sur TheMealDB"), "message de repli TheMealDB");
@@ -95,7 +98,7 @@ console.log("Scénario D : écriture réelle (bac à sable tmp) + signature {spo
     signatures: [sigs.signatures[0], { spoonacularId: 555, id: "sig-sp-555", title: "Poulet coco façon basquaise (mock)" }],
   }, null, 2));
 
-  const r = run([], { SPOONACULAR_KEY: "TESTKEY", MOCK_SCENARIO: "spoonacular-ok" }, tmp, path.join(tmp, "tools", "weekly-recipes.js"));
+  const r = run([], { SPOONACULAR_KEY: "TESTKEY", MISTRAL_API_KEY: "MOCK", MOCK_SCENARIO: "spoonacular-ok" }, tmp, path.join(tmp, "tools", "weekly-recipes.js"));
   ok(r.status === 0, "exit 0");
   ok(r.stdout.includes("Écrit : data/week.json, data/history.json"), "fichiers écrits");
   ok(r.urls.includes("informationBulk") && r.urls.includes("ids=555"), "informationBulk appelé pour la signature Spoonacular");
@@ -108,15 +111,18 @@ console.log("Scénario D : écriture réelle (bac à sable tmp) + signature {spo
   ok(Array.isArray(week.signatures) && week.signatures.length === 2 && week.signatures.includes("sp-555"), "2 signatures dont sp-555 résolue via informationBulk");
   const spSig = week.meals.find(m => m.id === "sp-555");
   ok(spSig && spSig.isSignature === true && spSig.instructions.length === 3, "signature Spoonacular : isSignature + 3 étapes d'instructions");
+  ok(spSig && spSig.title.startsWith("FR::"), "signature Spoonacular traduite en FR");
   const sp101 = week.meals.find(m => m.id === "sp-101");
-  ok(!!sp101, "sp-101 présent dans le menu");
+  ok(!!sp101 && sp101.title.startsWith("FR::"), "sp-101 présent et traduit (id inchangé, titre FR)");
   if (sp101) {
-    const chicken = sp101.ingredients.find(i => i.name === "chicken breast");
-    const oil = sp101.ingredients.find(i => i.name === "olive oil");
-    const thyme = sp101.ingredients.find(i => i.name === "thyme");
-    ok(chicken && chicken.amount === 84 && chicken.unit === "g", "conversion 3 oz -> 84 g");
-    ok(oil && oil.amount === 15 && oil.unit === "ml", "conversion 1 tbsp -> 15 ml");
-    ok(thyme && thyme.amount === 10 && thyme.unit === "ml", "conversion 2 tsp -> 10 ml");
+    ok(sp101.instructions[0] && sp101.instructions[0].startsWith("FR::"), "étapes traduites, structure conservée");
+    const chicken = sp101.ingredients.find(i => i.amount === 84 && i.unit === "g");
+    const oil = sp101.ingredients.find(i => i.amount === 15 && i.unit === "ml");
+    const thyme = sp101.ingredients.find(i => i.amount === 10 && i.unit === "ml");
+    ok(!!chicken, "conversion 3 oz -> 84 g (montant/unité intacts malgré la traduction)");
+    ok(!!oil, "conversion 1 tbsp -> 15 ml");
+    ok(!!thyme, "conversion 2 tsp -> 10 ml");
+    ok(sp101.ingredients.every(i => typeof i.name === "string" && i.name.startsWith("FR::")), "noms d'ingrédients traduits (classement courses en FR)");
   }
   ok(week.meals.every(m => typeof m.id === "string" && typeof m.title === "string" && Array.isArray(m.ingredients) && typeof m.slot === "string"), "forme de chaque repas valide (id/titre/ingrédients/slot)");
   ok(week.meals.filter(m => m.pst).length <= 1, "max 1 repas PST");
@@ -128,4 +134,23 @@ console.log("Scénario D : écriture réelle (bac à sable tmp) + signature {spo
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 
-console.log(`\n${passed} assertions OK : pipeline hebdomadaire validé (spoonacular, replis, filtres, écriture).`);
+console.log("Scénario E : sans clé Mistral -> repli MyMemory (gratuit, sans clé)");
+{
+  const r = run(["--dry-run"], { SPOONACULAR_KEY: "TESTKEY", MISTRAL_API_KEY: "", MOCK_SCENARIO: "spoonacular-ok" });
+  ok(r.status === 0, "exit 0");
+  ok(r.urls.includes("api.mymemory.translated.net"), "MyMemory appelé en repli");
+  ok(!r.urls.includes("api.mistral.ai"), "Mistral non appelé sans clé");
+  ok(r.stdout.includes("via MyMemory"), "log de repli MyMemory");
+  ok(r.stdout.includes("FRMM::Saumon grillé et riz (id sp-107"), "titre traduit via MyMemory");
+}
+
+console.log("Scénario F : traduction désactivée (NESTOR_TRANSLATE=0)");
+{
+  const r = run(["--dry-run"], { SPOONACULAR_KEY: "TESTKEY", MISTRAL_API_KEY: "MOCK", NESTOR_TRANSLATE: "0", MOCK_SCENARIO: "spoonacular-ok" });
+  ok(r.status === 0, "exit 0");
+  ok(!r.urls.includes("api.mistral.ai") && !r.urls.includes("api.mymemory.translated.net"), "aucun appel traducteur");
+  ok(r.stdout.includes("Saumon grillé et riz (id sp-107"), "titres conservés en anglais");
+  ok(!r.stdout.includes("Traduction FR"), "pas de log de traduction");
+}
+
+console.log(`\n${passed} assertions OK : pipeline hebdomadaire validé (spoonacular, replis, filtres, traduction FR, écriture).`);

@@ -92,12 +92,26 @@ const MEALDB_FULL = {
 
 let mealdbCursor = 0;
 
-globalThis.fetch = async function mockFetch(url) {
+globalThis.fetch = async function mockFetch(url, opts) {
   const u = String(url);
   log(u);
 
   if (scenario === "all-down") {
     throw new Error("network down (mock)");
+  }
+
+  // Traducteur Mistral : renvoie un tableau JSON "FR::<texte>" de même longueur
+  if (u.includes("api.mistral.ai/v1/chat/completions")) {
+    const body = JSON.parse(opts && opts.body ? opts.body : "{}");
+    const userMsg = (body.messages || []).find(m => m.role === "user");
+    const texts = userMsg ? JSON.parse(userMsg.content) : [];
+    return json({ choices: [{ message: { content: JSON.stringify(texts.map(t => "FR::" + t)) } }] });
+  }
+
+  // Repli MyMemory : traduit la query en "FRMM::<texte>"
+  if (u.includes("api.mymemory.translated.net/get")) {
+    const q = new URL(u).searchParams.get("q") || "";
+    return json({ responseData: { translatedText: "FRMM::" + q }, responseStatus: 200 });
   }
 
   if (u.includes("api.spoonacular.com/recipes/informationBulk")) {

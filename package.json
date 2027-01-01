@@ -1,6 +1,6 @@
 {
   "name": "nestor-menu-courses",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "private": true,
   "description": "Nestor : menus & courses — canvas Vibe + app.html autonome, menu hebdomadaire généré depuis une banque de recettes (Spoonacular/TheMealDB), historique et notes en localStorage",
   "scripts": {

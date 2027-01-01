@@ -60,6 +60,21 @@ embarqué. Un repli manuel est possible : `workflow_dispatch` sur le workflow.
 
 Sans la clé, le pipeline tourne déjà avec TheMealDB (photos + CC BY, sans notes).
 
+### Traduction en français (optionnel)
+
+Les recettes Spoonacular/TheMealDB arrivent en anglais : le script traduit en
+français les repas retenus (titre, ingrédients, étapes, tags) avant d'écrire
+`data/week.json`, pour que l'app et la liste de courses restent homogènes
+(le classement des courses se fait sur des mots-clés français).
+
+- Avec le secret `MISTRAL_API_KEY` (même manip que `SPOONACULAR_KEY` : ta clé
+  Mistral existante suffit) : traduction via l'API Mistral, meilleure qualité.
+- Sans ce secret : repli gratuit [MyMemory](https://mymemory.translated.net) (aucune clé).
+- Pour désactiver : `NESTOR_TRANSLATE=0` dans le workflow, ou `--no-translate` en local.
+
+La traduction n'est jamais bloquante : en cas de panne du traducteur, le texte
+anglais est conservé et le menu est quand même généré et commité.
+
 ### Recettes signatures
 
 `data/signatures.json` liste les plats « signatures » (lasagnes épinards-chèvre,
@@ -89,7 +104,7 @@ lien retour vers spoonacular.com/food-api (condition du plan gratuit).
 ## Développement
 
 ```bash
-npm test                          # lance les 5 suites de tests
+npm test                          # lance les 7 suites de tests
 node tools/build-app-html.js      # régénère app.html depuis le canvas
 node tools/export-embedded.js    # ré-exporte le catalogue embarqué
 node tools/weekly-recipes.js --source=embedded   # seed de data/week.json hors ligne

@@ -25,6 +25,9 @@ jobs:
       - name: "Génère data/week.json"
         env:
           SPOONACULAR_KEY: ${{ secrets.SPOONACULAR_KEY }}
+          # optionnel : si renseigné, les recettes retenues sont traduites en FR via l'API Mistral
+          # (sinon repli gratuit MyMemory ; NESTOR_TRANSLATE=0 ou --no-translate pour désactiver)
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
         run: node tools/weekly-recipes.js
       - name: "Commit si changement"
         run: |

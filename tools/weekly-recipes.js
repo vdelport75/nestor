@@ -18,6 +18,14 @@
  *   node tools/weekly-recipes.js                 # auto : spoonacular si clé, sinon themealdb
  *   node tools/weekly-recipes.js --source=embedded   # 100 % hors ligne (seed/test)
  *   node tools/weekly-recipes.js --dry-run       # affiche le menu sans écrire
+ *   node tools/weekly-recipes.js --no-translate  # garde l'anglais (recettes réseau)
+ *
+ * Traduction FR : les recettes Spoonacular/TheMealDB sont en anglais. Les repas
+ * retenus (menu + réserve) sont traduits en français avant écriture, pour que
+ * l'app (et la liste de courses, classée sur des mots-clés français) soit
+ * homogène. Traducteur : API Mistral si le secret MISTRAL_API_KEY est renseigné,
+ * sinon repli gratuit MyMemory (sans clé), sinon texte anglais conservé.
+ * Le catalogue embarqué et les signatures locales sont déjà en français.
  */
 const fs = require("fs");
 const path = require("path");
@@ -234,6 +242,100 @@ async function searchMealDB() {
     } catch (error) { /* ignore */ }
   }
   return detailed;
+}
+
+// ---------- Traduction FR ----------
+const TRANSLATE_ENABLED = process.env.NESTOR_TRANSLATE !== "0" && !args.includes("--no-translate");
+const mistralKey = () => process.env.MISTRAL_API_KEY || "";
+// seules les recettes réseau (anglaises) sont traduites ; le catalogue embarqué
+// et les signatures locales sont déjà en français
+const needsTranslation = id => TRANSLATE_ENABLED && /^(sp|mealdb)-/.test(String(id));
+
+function decodeEntities(s) {
+  return String(s)
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+}
+
+async function translateTextsMistral(texts) {
+  const body = {
+    model: "mistral-small-latest",
+    temperature: 0,
+    messages: [
+      {
+        role: "system",
+        content: "Tu es un traducteur professionnel anglais -> français. On te donne un tableau JSON de textes de recettes (titre, noms d'ingrédients, lignes d'ingrédients, étapes, tags). Traduis chaque texte en français naturel et concis, en conservant les nombres, les unités et la ponctuation. Ne traduis pas les noms propres de marques. Réponds UNIQUEMENT par un tableau JSON de chaînes de même longueur, dans le même ordre, sans commentaire ni markdown.",
+      },
+      { role: "user", content: JSON.stringify(texts) },
+    ],
+  };
+  const resp = await fetch("https://api.mistral.ai/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${mistralKey()}`, Accept: "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!resp.ok) throw new Error(`Mistral HTTP ${resp.status}`);
+  const data = await resp.json();
+  const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+  if (!content) throw new Error("Mistral : réponse vide");
+  const m = String(content).match(/\[[\s\S]*\]/);
+  const arr = m ? JSON.parse(m[0]) : null;
+  if (!Array.isArray(arr) || arr.length !== texts.length) throw new Error("Mistral : tableau de traduction mal formé");
+  return arr.map(String);
+}
+
+async function translateTextsMyMemory(texts) {
+  // repli gratuit sans clé ; un texte par requête, tolérant aux échecs
+  const out = [];
+  for (const t of texts) {
+    try {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(t)}&langpair=en|fr`;
+      const data = await fetchJson(url, 2, 120);
+      const tr = data && data.responseData && data.responseData.translatedText;
+      if (!tr || typeof tr !== "string") throw new Error("réponse vide");
+      out.push(decodeEntities(tr));
+    } catch (e) {
+      out.push(t); // texte anglais conservé pour ce champ
+    }
+  }
+  return out;
+}
+
+async function translateTexts(texts) {
+  if (!texts.length) return texts;
+  if (mistralKey()) {
+    try {
+      return await translateTextsMistral(texts);
+    } catch (e) {
+      console.warn(`  traduction Mistral indisponible (${e.message}) : repli MyMemory.`);
+    }
+  }
+  return translateTextsMyMemory(texts);
+}
+
+async function translateRecipe(r) {
+  if (!needsTranslation(r.id)) return r;
+  const ing = Array.isArray(r.ingredients) ? r.ingredients : [];
+  const texts = [];
+  const slots = [];
+  const push = (t, apply) => {
+    if (t != null && String(t).trim() !== "") {
+      slots.push({ i: texts.length, apply });
+      texts.push(String(t));
+    }
+  };
+  push(r.title, v => { r.title = v; });
+  ing.forEach((it, idx) => {
+    push(it.name, v => { ing[idx].name = v; });
+    push(it.original, v => { ing[idx].original = v; });
+  });
+  (Array.isArray(r.instructions) ? r.instructions : []).forEach((s, idx) => push(s, v => { r.instructions[idx] = v; }));
+  (Array.isArray(r.dishTypes) ? r.dishTypes : []).forEach((s, idx) => push(s, v => { r.dishTypes[idx] = v; }));
+  if (!texts.length) return r;
+  const translated = await translateTexts(texts);
+  slots.forEach(s => s.apply(translated[s.i]));
+  return r;
 }
 
 // ---------- Divers ----------
@@ -478,6 +580,21 @@ async function generate() {
   const pool = [...dinnerCandidates, ...lunchCandidates]
     .filter(c => !used.has(c.id) && !recentIds.has(c.id))
     .slice(0, POOL_EXTRA);
+
+  // Traduction FR des recettes réseau retenues (menu + réserve + signatures Spoonacular)
+  if (TRANSLATE_ENABLED) {
+    let done = 0;
+    for (const m of [...meals, ...pool]) {
+      if (!needsTranslation(m.id)) continue;
+      try {
+        await translateRecipe(m);
+        done += 1;
+      } catch (e) {
+        console.warn(`  traduction échouée pour ${m.id} : ${e.message} (anglais conservé)`);
+      }
+    }
+    if (done) console.log(`Traduction FR : ${done} recette(s) traduite(s) via ${mistralKey() ? "Mistral" : "MyMemory"}.`);
+  }
 
   const ordered = [
     ...meals.filter(m => m.isSignature),
