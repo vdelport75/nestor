@@ -1112,7 +1112,7 @@ function AppHeader({ step, onReset }) {
     <header className="border-b border-[#e4e7de] bg-[#f7f5ef]/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#d97745] text-xl font-black text-white">n</div>
+          <img src="__NESTOR_LOGO_ICON__" alt="Nestor" className="h-11 w-11 rounded-2xl object-cover" />
           <div><p className="font-extrabold tracking-tight text-[#25332d]">nestor</p><p className="text-xs text-[#7b867e]">Des envies aux courses</p></div>
         </div>
         <div className="flex flex-wrap items-center gap-2">

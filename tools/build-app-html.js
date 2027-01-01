@@ -64,6 +64,8 @@ const head = `<head>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Nestor : menus &amp; courses</title>
 <meta name="description" content="Planification de menus et liste de courses, 100 % locale : aucune donnée n'est envoyée." />
+<link rel="icon" type="image/png" sizes="32x32" href="__NESTOR_FAVICON__" />
+<link rel="apple-touch-icon" sizes="192x192" href="__NESTOR_LOGO_ICON__" />
 ${diag}
 <script src="https://cdn.tailwindcss.com"></script>
 <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
@@ -76,9 +78,16 @@ ${diag}
 <script>window.__diag.push("babel:" + typeof window.Babel);</script>
 </head>`;
 
+const b64icon = fs.readFileSync(path.join(__dirname, "logo-icon192.b64"), "utf8").trim();
+const b64fav = fs.readFileSync(path.join(__dirname, "logo-favicon32.b64"), "utf8").trim();
+const iconUri = "data:image/png;base64," + b64icon;
+const favUri = "data:image/png;base64," + b64fav;
+source = source.split("__NESTOR_LOGO_ICON__").join(iconUri);
+const headFinal = head.split("__NESTOR_FAVICON__").join(favUri).split("__NESTOR_LOGO_ICON__").join(iconUri);
+
 const html = `<!DOCTYPE html>
 <html lang="fr">
-${head}
+${headFinal}
 <body>
 <div id="diag-banner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#b91c1c;color:#fff;font:12px/1.5 monospace;padding:6px 10px;white-space:pre-wrap"></div>
 <div id="nestor-root"><p style="font-family:sans-serif;padding:2rem;color:#617068">Chargement de Nestor…</p></div>

@@ -116,3 +116,10 @@ assert(source.includes("Ouvrir l’aide et le fonctionnement"), "bouton burger d
 assert(source.includes('helpOpen && <div className="mt-5 lg:hidden">{helpPanels}</div>'), "panneaux d’aide repliés derrière le burger sur mobile");
 assert(source.includes('<aside className="hidden lg:block">{helpPanels}</aside>'), "panneaux d’aide toujours visibles en colonne sur desktop");
 console.log("test-v2.js : burger d’aide mobile OK");
+
+// --- logo Nestor intégré (en-tête + favicon) ---
+const buildScript = fs.readFileSync(path.join(__dirname, "..", "tools", "build-app-html.js"), "utf8");
+assert(source.includes('<img src="__NESTOR_LOGO_ICON__" alt="Nestor"'), "logo image dans l’en-tête de l’app");
+assert(buildScript.includes("__NESTOR_FAVICON__") && buildScript.includes('rel="icon"'), "favicon injecté dans le head à la génération");
+assert(fs.existsSync(path.join(__dirname, "..", "tools", "logo-icon192.b64")) && fs.existsSync(path.join(__dirname, "..", "tools", "logo-favicon32.b64")), "assets logo présents dans tools/");
+console.log("test-v2.js : logo intégré (en-tête + favicon) OK");
