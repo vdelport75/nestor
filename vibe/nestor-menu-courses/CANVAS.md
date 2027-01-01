@@ -1179,6 +1179,7 @@ function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }
               <div className="absolute bottom-5 left-5 right-5 text-white"><p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-white/70">{current.source}</p><h2 className="text-3xl font-black leading-tight">{current.title}</h2></div>
             </div>
             <div className={`flex ${recipeOpen ? "h-[66%]" : "h-[44%]"} flex-col p-5`}>
+              <div className="min-h-0 flex-1 overflow-y-auto pr-1">
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="rounded-2xl bg-[#f5f6f1] p-3"><p className="text-lg font-extrabold">{current.time}</p><p className="mt-1 text-[11px] text-[#7b867e]">Temps total</p></div>
                 <div className="rounded-2xl bg-[#f5f6f1] p-3"><p className="text-sm font-extrabold leading-5">{current.servingsLabel}</p><p className="mt-1 text-[11px] text-[#7b867e]">Base source</p></div>
@@ -1192,7 +1193,8 @@ function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }
               ) : (
                 <div className="mt-4 rounded-2xl bg-[#fff5ee] p-4"><p className="text-xs font-black uppercase tracking-wider text-[#b45f36]">Adaptation à valider</p><p className="mt-2 text-sm leading-6 text-[#725c50]">{current.adaptation}</p></div>
               )}
-              <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+              </div>
+              <div className="flex shrink-0 items-center justify-between gap-2 pt-3">
                 <button type="button" onClick={() => setRecipeOpen(value => !value)} aria-expanded={recipeOpen} className="rounded-full border border-[#2f6652] bg-white px-3 py-1.5 text-xs font-extrabold text-[#2f6652]">{recipeOpen ? "Masquer la recette" : "Voir la recette"}</button>
                 <SourceLink url={current.url} label="Voir la recette source" />
               </div>
