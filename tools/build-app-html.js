@@ -41,6 +41,7 @@ ReactDOM.createRoot(rootElement).render(React.createElement(NestorApp));
 const diag = `<script>
 window.__diag = [];
 window.addEventListener("error", function (e) {
+  if (e && e.target && e.target.tagName === "IMG") { window.__diag.push("img:" + (e.target.currentSrc || e.target.src)); return; }
   var msg = (e && e.message) ? e.message : "error";
   var where = (e && e.filename) ? (e.filename.split("/").pop() + ":" + e.lineno) : "";
   var res = (e && e.target && e.target.src) ? (" ressource:" + e.target.src) : "";
