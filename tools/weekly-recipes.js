@@ -399,6 +399,9 @@ async function generate() {
       all.forEach(r => {
         const f = flagRecipe(r);
         if (!f.ok) { countRejected(f.reason); return; }
+        // Garde-fou client : jamais plus de 30 min hors signatures, même si l'API
+        // laissait passer une recette longue (maxReadyTime est un filtre serveur).
+        if (r.readyInMinutes != null && r.readyInMinutes > MAX_READY_MINUTES) { countRejected(`trop long (${r.readyInMinutes} min > ${MAX_READY_MINUTES} min)`); return; }
         r.gluten = f.gluten; r.pst = f.pst;
         (r.slot === "lunch" ? lunchCandidates : dinnerCandidates).push(r);
       });
