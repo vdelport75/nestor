@@ -99,3 +99,9 @@ const themaldb = api.recipes.filter(r => r.source.includes("TheMealDB"));
 assert.strictEqual(themaldb.length, 6, '6 recettes TheMealDB intégrées avec crédit CC BY');
 themaldb.forEach(r => assert(r.url.includes("themealdb.com/meal/"), `lien TheMealDB vérifiable: ${r.id}`));
 console.log("test-v2.js : hygiène des sources OK (" + api.recipes.length + " recettes, " + themaldb.length + " TheMealDB)");
+
+// --- lien vers la fiche source ouvert en français (proxy translate.goog) ---
+assert(source.includes("translatedSourceUrl"), "helper translatedSourceUrl présent");
+assert(source.includes("translate.goog"), "proxy Google Translate utilisé pour ouvrir la fiche source en FR");
+assert(source.includes("(FR)"), "libellés des liens source marqués (FR)");
+console.log("test-v2.js : lien source traduit en FR OK");

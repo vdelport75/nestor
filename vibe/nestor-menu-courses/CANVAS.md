@@ -1079,11 +1079,22 @@ function Pill({ children, tone = "neutral" }) {
   return <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${tones[tone]}`}>{children}</span>;
 }
 
-function SourceLink({ url, label }) {
+function translatedSourceUrl(url) {
+  try {
+    const u = new URL(url);
+    if (!u.hostname) return url;
+    const sep = u.search ? "&" : "?";
+    return `https://${u.hostname.replace(/\./g, "-")}.translate.goog${u.pathname}${u.search}${sep}_x_tr_sl=auto&_x_tr_tl=fr&_x_tr_hl=fr`;
+  } catch (error) {
+    return url;
+  }
+}
+
+function SourceLink({ url, href, label }) {
   const [copied, setCopied] = useState(false);
   return (
     <span className="inline-flex flex-wrap items-center gap-3">
-      <a href={url} target="_blank" rel="noreferrer noopener" className="text-sm font-bold text-[#b45f36] underline decoration-[#d9a58d] underline-offset-4">{label}</a>
+      <a href={href || url} target="_blank" rel="noreferrer noopener" className="text-sm font-bold text-[#b45f36] underline decoration-[#d9a58d] underline-offset-4">{label}</a>
       <button type="button" onClick={async () => setCopied(await copyText(url))} className="text-xs font-semibold text-[#617068] underline underline-offset-4">{copied ? "Lien copié" : "Copier le lien"}</button>
     </span>
   );
@@ -1188,6 +1199,7 @@ function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }
               {recipeOpen ? (
                 <div className="mt-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-[#f5f6f1] p-3">
                   <p className="mb-1 shrink-0 text-[11px] font-black uppercase tracking-wider text-[#b45f36]">Recette · {current.title}</p>
+                  {current.weekly && <p className="mb-1 shrink-0 text-[10px] font-semibold text-[#8a948c]">Ingrédients et étapes traduits automatiquement en français.</p>}
                   <RecipeDetails recipe={current} />
                 </div>
               ) : (
@@ -1196,7 +1208,7 @@ function SwipeStep({ decisions, onDecision, onFinished, pool, menuSource, favs }
               </div>
               <div className="flex shrink-0 items-center justify-between gap-2 pt-3">
                 <button type="button" onClick={() => setRecipeOpen(value => !value)} aria-expanded={recipeOpen} className="rounded-full border border-[#2f6652] bg-white px-3 py-1.5 text-xs font-extrabold text-[#2f6652]">{recipeOpen ? "Masquer la recette" : "Voir la recette"}</button>
-                <SourceLink url={current.url} label="Voir la recette source" />
+                <SourceLink url={current.url} href={translatedSourceUrl(current.url)} label="Voir la recette source (FR)" />
               </div>
             </div>
           </motion.div>
@@ -1529,7 +1541,7 @@ function AppContent() {
               <article key={recipe.id} className={`rounded-3xl border bg-white p-5 shadow-sm ${decisions[recipe.id] === "keep" ? "border-[#9fc4ae]" : "border-[#e5e7df] opacity-70"}`}>
                 <div className="flex items-start justify-between gap-3"><div><div className="flex flex-wrap gap-2"><Pill tone={decisions[recipe.id] === "keep" ? "green" : "neutral"}>{decisions[recipe.id] === "keep" ? "Retenue" : "Écartée"}</Pill>{(recipe.isSignature || favs[recipe.id]) && <Pill tone="orange">★ Signature</Pill>}</div><h2 className="mt-3 text-lg font-extrabold leading-tight">{recipe.title}</h2></div><RecipeImage recipe={recipe} className="h-16 w-16 shrink-0 rounded-2xl object-cover" /></div>
                 <p className="mt-3 text-sm leading-6 text-[#617068]">{recipe.adaptation}</p>
-                <div className="mt-4 flex items-center justify-between gap-3"><SourceLink url={recipe.url} label="Source" /><button type="button" onClick={() => setDecisions(previous => ({ ...previous, [recipe.id]: decisions[recipe.id] === "keep" ? "skip" : "keep" }))} className="rounded-full border border-[#d8ddd3] px-4 py-2 text-xs font-bold">{decisions[recipe.id] === "keep" ? "Écarter" : "Retenir"}</button></div>
+                <div className="mt-4 flex items-center justify-between gap-3"><SourceLink url={recipe.url} href={translatedSourceUrl(recipe.url)} label="Source (FR)" /><button type="button" onClick={() => setDecisions(previous => ({ ...previous, [recipe.id]: decisions[recipe.id] === "keep" ? "skip" : "keep" }))} className="rounded-full border border-[#d8ddd3] px-4 py-2 text-xs font-bold">{decisions[recipe.id] === "keep" ? "Écarter" : "Retenir"}</button></div>
               </article>
             ))}
           </div>
@@ -1589,7 +1601,7 @@ function AppContent() {
                       <p className="mt-3 text-sm leading-6 text-[#617068]">{recipe.adaptation}</p>
                       <div className="mt-2"><button type="button" onClick={() => setOpenDetails(previous => ({ ...previous, [recipe.id]: !previous[recipe.id] }))} aria-expanded={Boolean(openDetails[recipe.id])} className="rounded-full border border-[#d8ddd3] bg-white px-3 py-1.5 text-xs font-bold text-[#425348]">{openDetails[recipe.id] ? "Masquer la recette" : "Voir la recette"}</button></div>
                       {openDetails[recipe.id] && <div className="mt-3 max-h-72 overflow-y-auto rounded-2xl bg-white p-3"><RecipeDetails recipe={recipe} /></div>}
-                      <SourceLink url={recipe.url} label="Vérifier la fiche source" />
+                      <SourceLink url={recipe.url} href={translatedSourceUrl(recipe.url)} label="Vérifier la fiche source (FR)" />
                       <RecipeActions recipe={recipe} ratings={ratings} favs={favs} onRate={rateRecipe} onToggleFav={toggleFav} />
                       {recipe.exception && <p className="mt-3 rounded-2xl bg-[#fff0e7] p-3 text-sm leading-6 text-[#8b5545]"><strong>Exception :</strong> {recipe.exception} Elle sera confirmée par le bouton global ci-dessous.</p>}
                     </div>
