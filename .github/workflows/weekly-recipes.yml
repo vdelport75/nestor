@@ -3,7 +3,14 @@ name: "Menu hebdomadaire (recettes)"
 # Génère data/week.json chaque mercredi (courses planifiables le jeudi) :
 # interroge Spoonacular (secret SPOONACULAR_KEY) ou TheMealDB en repli,
 # applique les contraintes alimentaires, évite les répétitions récentes,
-# fait revenir 2 recettes signatures, puis commit le résultat.
+# fait revenir 2 recettes signatures, traduit en FR (secret MISTRAL_API_KEY
+# optionnel), puis commit le résultat.
+#
+# Le déploiement GitHub Pages est fait DANS ce workflow (job deploy) et non
+# via pages.yml : un push effectué avec le GITHUB_TOKEN (comme celui du job
+# generate) ne déclenche pas les autres workflows, donc pages.yml ne verrait
+# jamais les nouveaux menus. Le job deploy utilise le token runtime Actions
+# (id-token: write), lui, bien pris en compte par l'action deploy-pages.
 on:
   schedule:
     - cron: "0 17 * * 3" # mercredi 17h00 UTC (18h/19h à Paris)
@@ -11,6 +18,12 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
 
 jobs:
   generate:
@@ -40,3 +53,22 @@ jobs:
             git commit -m "chore: menu de la semaine du $(date -u +%F) (génération auto)"
             git push
           fi
+
+  deploy:
+    needs: generate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v6
+      - name: "Configure Pages"
+        uses: actions/configure-pages@v5
+      - name: "Upload site (racine du dépôt)"
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+      - name: "Deploy to GitHub Pages"
+        id: deployment
+        uses: actions/deploy-pages@v4
